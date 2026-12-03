@@ -54,7 +54,7 @@ modId="jei"
 mandatory=true
 versionRange="[15,)"
 ordering="NONE"
-side="BOTH"
+side="CLIENT"
 
 # Optional compatibility mods
 

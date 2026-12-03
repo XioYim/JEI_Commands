@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.xioyim.jeicommands.mixin",
+  "plugin": "com.xioyim.jeicommands.mixin.JeiMixinPlugin",
+  "refmap": "jei_commands.refmap.json",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "RecipeManagerInternalMixin",
+    "AnvilRecipeMakerMixin",
+    "RecipeGuiLogicMixin",
+    "RecipeLayoutWithButtonsGhostButtonMixin",
+    "RecipeGuiLayoutsGhostMixin",
+    "ClientLanguageMixin",
+    "JeedEffectTooltipMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

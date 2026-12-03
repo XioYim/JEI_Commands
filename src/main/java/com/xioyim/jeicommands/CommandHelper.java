@@ -12,43 +12,26 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraftforge.registries.ForgeRegistries;
 
-/**
- * Server-side command executors.
- *
- * Each method validates the requested id, then sends a {@link PacketOpenJei}
- * to the executing player's client.  Because commands are registered via
- * {@link net.minecraftforge.event.RegisterCommandsEvent} with permission level 0,
- * they work for all players regardless of OP status, including:
- * <ul>
- *   <li>{@code /execute at @a run jeiitemr minecraft:diamond}</li>
- *   <li>tellraw {@code run_command} click events</li>
- *   <li>Command blocks targeting a player</li>
- * </ul>
- * No JEI imports here — all JEI work happens client-side in
- * {@link ClientCommandHelper}.
- */
 public class CommandHelper {
 
-    // /jeiitemr <item>
+    // /jeiitemr <item> [category <categoryId>]
     public static int executeItemRecipe(CommandContext<CommandSourceStack> ctx) {
-        ResourceLocation id = ResourceLocationArgument.getId(ctx, "item");
-        Item item = ForgeRegistries.ITEMS.getValue(id);
-        if (item == null || item == Items.AIR) {
-            ctx.getSource().sendFailure(Component.literal("Item not found: " + id));
-            return 0;
-        }
-        return sendToPlayer(ctx.getSource(), new PacketOpenJei(PacketOpenJei.Action.RECIPE, id));
+        return sendItem(ctx, new PacketOpenJei(PacketOpenJei.Action.RECIPE, itemId(ctx)));
     }
 
-    // /jeiitemu <item>
+    public static int executeItemRecipeAtCategory(CommandContext<CommandSourceStack> ctx) {
+        return sendItem(ctx, new PacketOpenJei(PacketOpenJei.Action.RECIPE, itemId(ctx),
+                ResourceLocationArgument.getId(ctx, "category")));
+    }
+
+    // /jeiitemu <item> [category <categoryId>]
     public static int executeItemUsage(CommandContext<CommandSourceStack> ctx) {
-        ResourceLocation id = ResourceLocationArgument.getId(ctx, "item");
-        Item item = ForgeRegistries.ITEMS.getValue(id);
-        if (item == null || item == Items.AIR) {
-            ctx.getSource().sendFailure(Component.literal("Item not found: " + id));
-            return 0;
-        }
-        return sendToPlayer(ctx.getSource(), new PacketOpenJei(PacketOpenJei.Action.USAGE, id));
+        return sendItem(ctx, new PacketOpenJei(PacketOpenJei.Action.USAGE, itemId(ctx)));
+    }
+
+    public static int executeItemUsageAtCategory(CommandContext<CommandSourceStack> ctx) {
+        return sendItem(ctx, new PacketOpenJei(PacketOpenJei.Action.USAGE, itemId(ctx),
+                ResourceLocationArgument.getId(ctx, "category")));
     }
 
     // /jeiiteme <effect>
@@ -56,7 +39,7 @@ public class CommandHelper {
         ResourceLocation id = ResourceLocationArgument.getId(ctx, "effect");
         MobEffect effect = ForgeRegistries.MOB_EFFECTS.getValue(id);
         if (effect == null) {
-            ctx.getSource().sendFailure(Component.literal("Effect not found: " + id));
+            ctx.getSource().sendFailure(Component.translatable("jei_commands.command.effect_not_found", id.toString()));
             return 0;
         }
         return sendToPlayer(ctx.getSource(), new PacketOpenJei(PacketOpenJei.Action.EFFECT, id));
@@ -64,13 +47,25 @@ public class CommandHelper {
 
     // -------------------------------------------------------------------------
 
+    private static ResourceLocation itemId(CommandContext<CommandSourceStack> ctx) {
+        return ResourceLocationArgument.getId(ctx, "item");
+    }
+
+    private static int sendItem(CommandContext<CommandSourceStack> ctx, PacketOpenJei pkt) {
+        Item item = ForgeRegistries.ITEMS.getValue(pkt.id);
+        if (item == null || item == Items.AIR) {
+            ctx.getSource().sendFailure(Component.translatable("jei_commands.command.item_not_found", pkt.id.toString()));
+            return 0;
+        }
+        return sendToPlayer(ctx.getSource(), pkt);
+    }
+
     private static int sendToPlayer(CommandSourceStack source, PacketOpenJei pkt) {
         try {
             ServerPlayer player = source.getPlayerOrException();
             Network.sendToPlayer(player, pkt);
             return 1;
         } catch (CommandSyntaxException e) {
-            // Non-player source (command block without target, etc.) — silently skip.
             return 0;
         }
     }
