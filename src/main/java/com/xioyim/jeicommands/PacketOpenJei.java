@@ -1,48 +1,82 @@
 package com.xioyim.jeicommands;
 
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-import java.util.function.Supplier;
+import javax.annotation.Nullable;
 
-/**
- * Server→Client packet that tells the client which JEI view to open.
- *
- * The server validates the item/effect id and sends this packet to the
- * target player. {@link ClientCommandHelper} (client-only) then opens the
- * appropriate JEI screen. Using {@link DistExecutor#unsafeRunWhenOn} prevents
- * {@link ClientCommandHelper} from being class-loaded on a dedicated server.
- */
-public class PacketOpenJei {
+public class PacketOpenJei implements CustomPacketPayload {
+
+    public static final Type<PacketOpenJei> TYPE =
+            new Type<>(JeiCommandsMod.rl(JeiCommandsMod.MOD_ID, "open_jei"));
+    public static final StreamCodec<RegistryFriendlyByteBuf, PacketOpenJei> STREAM_CODEC =
+            StreamCodec.of(PacketOpenJei::encode, PacketOpenJei::decode);
+
+    @Override
+    public Type<PacketOpenJei> type() {
+        return TYPE;
+    }
 
     public enum Action { RECIPE, USAGE, EFFECT }
 
+    public enum TabMode {
+        DEFAULT,
+        CATEGORY
+    }
+
     public final Action action;
     public final ResourceLocation id;
+    public final TabMode tabMode;
+    @Nullable
+    public final ResourceLocation tabTarget;
 
     public PacketOpenJei(Action action, ResourceLocation id) {
         this.action = action;
         this.id = id;
+        this.tabMode = TabMode.DEFAULT;
+        this.tabTarget = null;
     }
 
-    public void encode(FriendlyByteBuf buf) {
-        buf.writeEnum(action);
-        buf.writeResourceLocation(id);
+    public PacketOpenJei(Action action, ResourceLocation id, ResourceLocation categoryId) {
+        this.action = action;
+        this.id = id;
+        this.tabMode = TabMode.CATEGORY;
+        this.tabTarget = categoryId;
     }
 
-    public static PacketOpenJei decode(FriendlyByteBuf buf) {
-        return new PacketOpenJei(buf.readEnum(Action.class), buf.readResourceLocation());
+    public static void encode(RegistryFriendlyByteBuf buf, PacketOpenJei pkt) {
+        buf.writeEnum(pkt.action);
+        buf.writeResourceLocation(pkt.id);
+        buf.writeEnum(pkt.tabMode);
+        if (pkt.tabMode == TabMode.CATEGORY) {
+            buf.writeResourceLocation(pkt.tabTarget);
+        }
     }
 
-    public void handle(Supplier<NetworkEvent.Context> ctxSupplier) {
-        NetworkEvent.Context ctx = ctxSupplier.get();
-        // enqueueWork runs on the client game thread — safe to call JEI here.
-        ctx.enqueueWork(() ->
-                DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
-                        () -> () -> ClientCommandHelper.execute(action, id)));
-        ctx.setPacketHandled(true);
+    public static PacketOpenJei decode(RegistryFriendlyByteBuf buf) {
+        Action action = buf.readEnum(Action.class);
+        ResourceLocation id = buf.readResourceLocation();
+        TabMode tabMode = buf.readEnum(TabMode.class);
+        if (tabMode == TabMode.CATEGORY) {
+            return new PacketOpenJei(action, id, buf.readResourceLocation());
+        }
+        return new PacketOpenJei(action, id);
+    }
+
+    public static void handle(PacketOpenJei pkt, IPayloadContext ctx) {
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            ctx.enqueueWork(() -> ClientHandler.execute(pkt));
+        }
+    }
+
+    private static final class ClientHandler {
+        private static void execute(PacketOpenJei pkt) {
+            ClientCommandHelper.execute(pkt.action, pkt.id, pkt.tabMode, pkt.tabTarget);
+        }
     }
 }

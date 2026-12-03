@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.xioyim.jeicommands.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "RecipeManagerInternalMixin",
+    "RecipeGuiLogicMixin",
+    "ClientLanguageMixin",
+    "JeedEffectTooltipMixin",
+    "EmptyStackTooltipImageMixin",
+    "ObscureTooltipsCompatMixin",
+    "RecipeLayoutWithButtonsGhostButtonMixin",
+    "RecipeGuiLayoutsGhostMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

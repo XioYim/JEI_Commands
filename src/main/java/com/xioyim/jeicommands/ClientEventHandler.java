@@ -3,48 +3,41 @@ package com.xioyim.jeicommands;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.ResourceLocationArgument;
-import net.minecraftforge.event.RegisterCommandsEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 import java.util.concurrent.CompletableFuture;
 
-/**
- * Registers the three JEI commands on the SERVER dispatcher so they work with:
- * <ul>
- *   <li>Direct player input: {@code /jeiitemr minecraft:diamond}</li>
- *   <li>Execute: {@code /execute at @a run jeiitemr minecraft:diamond}</li>
- *   <li>Tellraw click: {@code "clickEvent":{"action":"run_command","value":"/jeiitemr minecraft:diamond"}}</li>
- *   <li>Command blocks targeting a player</li>
- * </ul>
- *
- * No {@code Dist.CLIENT} restriction — {@link RegisterCommandsEvent} fires on
- * both the integrated server and dedicated server, so commands are registered
- * in all environments.  Permission level 0 allows any player (no OP required).
- */
-@Mod.EventBusSubscriber(modid = JeiCommandsMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+@EventBusSubscriber(modid = JeiCommandsMod.MOD_ID)
 public class ClientEventHandler {
 
     @SubscribeEvent
     public static void onRegisterCommands(RegisterCommandsEvent event) {
         var dispatcher = event.getDispatcher();
 
-        // /jeiitemr <item>  — open recipe/source view (equivalent to R key in JEI)
+        // /jeiitemr <item> [category <categoryId>]
         dispatcher.register(Commands.literal("jeiitemr")
                 .requires(src -> src.hasPermission(0))
                 .then(Commands.argument("item", ResourceLocationArgument.id())
                         .suggests((ctx, builder) -> suggestItems(builder))
-                        .executes(CommandHelper::executeItemRecipe)));
+                        .executes(CommandHelper::executeItemRecipe)
+                        .then(Commands.literal("category")
+                                .then(Commands.argument("category", ResourceLocationArgument.id())
+                                        .executes(CommandHelper::executeItemRecipeAtCategory)))));
 
-        // /jeiitemu <item>  — open usage view (equivalent to U key in JEI)
+        // /jeiitemu <item> [category <categoryId>]
         dispatcher.register(Commands.literal("jeiitemu")
                 .requires(src -> src.hasPermission(0))
                 .then(Commands.argument("item", ResourceLocationArgument.id())
                         .suggests((ctx, builder) -> suggestItems(builder))
-                        .executes(CommandHelper::executeItemUsage)));
+                        .executes(CommandHelper::executeItemUsage)
+                        .then(Commands.literal("category")
+                                .then(Commands.argument("category", ResourceLocationArgument.id())
+                                        .executes(CommandHelper::executeItemUsageAtCategory)))));
 
-        // /jeiiteme <effect>  — open JEED effect description page
+        // /jeiiteme <effect>
         dispatcher.register(Commands.literal("jeiiteme")
                 .requires(src -> src.hasPermission(0))
                 .then(Commands.argument("effect", ResourceLocationArgument.id())
@@ -55,7 +48,7 @@ public class ClientEventHandler {
     private static CompletableFuture<com.mojang.brigadier.suggestion.Suggestions> suggestItems(
             SuggestionsBuilder builder) {
         String remaining = builder.getRemaining().toLowerCase();
-        ForgeRegistries.ITEMS.getKeys().stream()
+        BuiltInRegistries.ITEM.keySet().stream()
                 .map(net.minecraft.resources.ResourceLocation::toString)
                 .filter(s -> s.contains(remaining))
                 .sorted()
@@ -67,7 +60,7 @@ public class ClientEventHandler {
     private static CompletableFuture<com.mojang.brigadier.suggestion.Suggestions> suggestEffects(
             SuggestionsBuilder builder) {
         String remaining = builder.getRemaining().toLowerCase();
-        ForgeRegistries.MOB_EFFECTS.getKeys().stream()
+        BuiltInRegistries.MOB_EFFECT.keySet().stream()
                 .map(net.minecraft.resources.ResourceLocation::toString)
                 .filter(s -> s.contains(remaining))
                 .sorted()

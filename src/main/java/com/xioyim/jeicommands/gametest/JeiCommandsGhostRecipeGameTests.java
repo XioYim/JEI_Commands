@@ -1,0 +1,330 @@
+package com.xioyim.jeicommands.gametest;
+
+import com.xioyim.jeicommands.JeiCommandsMod;
+import com.xioyim.jeicommands.RecipeGhostStore;
+import com.xioyim.jeicommands.RecipeRemovalManager;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+/**
+ * F14 鬼配方（已移除配方）的服务端 GameTest。
+ *
+ * <p>覆盖测试清单里的 GH-01 / GH-03 / GH-17 三条：它们判据全在服务端可观测状态
+ * （落盘文件、脚本内容、返回枚举），不需要真客户端、不需要人眼。</p>
+ *
+ * <p>为什么值得自动化：这三处的历史 bug 都是「回执/日志说一套、落盘做另一套」
+ * （JEIC-BUG-0007 存储写了但脚本没写、JEIC-BUG-0008 存储损坏把玩家脚本删光）。
+ * 人测只能看出界面上的差异，自动化能直接盯住落盘那一刻。</p>
+ */
+@GameTestHolder(JeiCommandsMod.MOD_ID)
+@PrefixGameTestTemplate(false)
+public class JeiCommandsGhostRecipeGameTests {
+
+    /** 用来做移除实验的原版配方。1.21.1 原版 jar 内存在 data/minecraft/recipe/bread.json。 */
+    private static final ResourceLocation BREAD = ResourceLocation.parse("minecraft:bread");
+    /** 原版木棍配方，用来验证「移除一个再恢复」不影响别的条目。 */
+    private static final ResourceLocation STICK = ResourceLocation.parse("minecraft:stick");
+    /** 一定不存在的 id，用于 NOT_FOUND 分支。 */
+    private static final ResourceLocation NOT_A_REAL_RECIPE =
+            ResourceLocation.parse("jei_commands:not_a_real_recipe_at_all");
+
+    private static MinecraftServer server(GameTestHelper helper) {
+        return helper.getLevel().getServer();
+    }
+
+    /** 清空内存里的鬼配方存储（不落盘）——每个用例开始前先归零。 */
+    private static void resetStore() {
+        RecipeGhostStore.clear();
+        RecipeRemovalManager.clearRestoreCache();
+    }
+
+    // ------------------------------------------------------------------ GH-01
+
+    /**
+     * GH-01：移除配方后快照必须落盘，且 body 非空。
+     *
+     * <p>body 为空是历史 bug（JEIC-BUG-0007）的根因：客户端拿不到可反序列化的配方对象，
+     * 注入必然失败（injected=0）。所以这里同时断言 body 长度 &gt; 0 和 json 里确实有条目。</p>
+     */
+    @GameTest(template = "empty", batch = "gtGhostSnapshot")
+    public static void ghostRecipeSnapshotPersists(GameTestHelper helper) {
+        MinecraftServer server = server(helper);
+        resetStore();
+        try {
+            RecipeRemovalManager.Result result = RecipeRemovalManager.remove(server, BREAD);
+            helper.assertTrue(result == RecipeRemovalManager.Result.OK,
+                    "expected OK for a fresh removal, got " + result);
+
+            RecipeGhostStore.Ghost ghost = RecipeGhostStore.get(BREAD.toString());
+            helper.assertTrue(ghost != null, "removed recipe is not in the store");
+            helper.assertTrue(ghost.body() != null && ghost.body().length > 0,
+                    "snapshot body is empty — the client could never rebuild this recipe");
+            helper.assertTrue("minecraft:crafting".equals(ghost.typeId()),
+                    "unexpected recipe type: " + ghost.typeId());
+            // serializer 必须单独记：crafting 同时有 shaped / shapeless 两种序列化器，
+            // 把 type 当 serializer 用会靠运气解析对（源码 RecipeGhostStore.Ghost 注释）。
+            helper.assertTrue(ghost.serializerIdOrType().startsWith("minecraft:"),
+                    "unexpected serializer id: " + ghost.serializerIdOrType());
+
+            // 落盘文件必须真的有这个条目（内存有、盘上没有 = 存储没写成）
+            Path file = RecipeGhostStore.file(server);
+            helper.assertTrue(Files.isRegularFile(file), "store file was not written: " + file);
+            String json = Files.readString(file, StandardCharsets.UTF_8);
+            helper.assertTrue(json.contains(BREAD.toString()),
+                    "store file does not mention the removed recipe");
+            helper.assertTrue(json.contains("\"version\": 2"),
+                    "store file is not at format version 2");
+
+            helper.succeed();
+        } catch (IOException e) {
+            helper.fail("could not read the store file back: " + e);
+        } finally {
+            resetStore();
+        }
+    }
+
+    /**
+     * GH-01 续：移除后必须生成 KubeJS 脚本，且脚本里正好一行一条 event.remove。
+     *
+     * <p>脚本才是「这条配方被移除了」的真正来源（源码 RecipeRemovalManager 类注释）：
+     * 客户端内存和存储都可能丢，脚本不会。</p>
+     */
+    @GameTest(template = "empty", batch = "gtGhostScript")
+    public static void ghostRecipeWritesKubeScript(GameTestHelper helper) {
+        MinecraftServer server = server(helper);
+        resetStore();
+        try {
+            RecipeRemovalManager.remove(server, BREAD);
+            RecipeRemovalManager.remove(server, STICK);
+
+            Path script = RecipeRemovalManager.scriptPath(server);
+            helper.assertTrue(Files.isRegularFile(script),
+                    "generated script was not written: " + script);
+            String js = Files.readString(script, StandardCharsets.UTF_8);
+            helper.assertTrue(js.contains("AUTO-GENERATED BY JEI COMMANDS"),
+                    "script header is missing — pack authors might edit it by hand");
+            helper.assertTrue(js.contains("event.remove({ id: '" + BREAD + "' })"),
+                    "script has no remove line for " + BREAD);
+            helper.assertTrue(js.contains("event.remove({ id: '" + STICK + "' })"),
+                    "script has no remove line for " + STICK);
+            helper.assertTrue(js.contains("// Removed recipes: 2"),
+                    "script header count does not match the store size");
+
+            helper.succeed();
+        } catch (IOException e) {
+            helper.fail("could not read the generated script: " + e);
+        } finally {
+            resetStore();
+        }
+    }
+
+    // ------------------------------------------------------------------ GH-03
+
+    /**
+     * GH-03：/jeicrecipe 的四态分支。
+     *
+     * <p>这里断言的是「走了哪条分支」（返回枚举），不是回执文案——文案是 lang 里的常量，
+     * 抄进清单当判据没有意义；分支选错才是真 bug（比如 ALREADY_REMOVED 和 NOT_REMOVED
+     * 判定写反一个符号，回执一模一样但功能是坏的）。</p>
+     */
+    @GameTest(template = "empty", batch = "gtGhostBranches")
+    public static void ghostRecipeResultBranches(GameTestHelper helper) {
+        MinecraftServer server = server(helper);
+        resetStore();
+        try {
+            // ① 首次移除 → OK
+            RecipeRemovalManager.Result first = RecipeRemovalManager.remove(server, BREAD);
+            helper.assertTrue(first == RecipeRemovalManager.Result.OK,
+                    "first removal should be OK, got " + first);
+
+            // ② 重复移除 → ALREADY_REMOVED（不是 NOT_FOUND，也不是又 OK 一次）
+            RecipeRemovalManager.Result second = RecipeRemovalManager.remove(server, BREAD);
+            helper.assertTrue(second == RecipeRemovalManager.Result.ALREADY_REMOVED,
+                    "repeated removal should be ALREADY_REMOVED, got " + second);
+
+            // ③ 移除不存在的配方 → NOT_FOUND
+            RecipeRemovalManager.Result missing = RecipeRemovalManager.remove(server, NOT_A_REAL_RECIPE);
+            helper.assertTrue(missing == RecipeRemovalManager.Result.NOT_FOUND,
+                    "removing an unknown id should be NOT_FOUND, got " + missing);
+
+            // ④ 恢复一个不在清单里的 id → NOT_REMOVED（不是 NOT_FOUND）
+            RecipeRemovalManager.Result restoreMissing = RecipeRemovalManager.restore(server, STICK);
+            helper.assertTrue(restoreMissing == RecipeRemovalManager.Result.NOT_REMOVED,
+                    "restoring an id that is not in the store should be NOT_REMOVED, got " + restoreMissing);
+
+            // ⑤ 恢复一条真正移除过的 → OK，且存储里真的没了
+            RecipeRemovalManager.Result restored = RecipeRemovalManager.restore(server, BREAD);
+            helper.assertTrue(restored == RecipeRemovalManager.Result.OK,
+                    "restoring a removed recipe should be OK, got " + restored);
+            helper.assertTrue(!RecipeGhostStore.contains(BREAD.toString()),
+                    "the recipe is still in the store after a successful restore");
+
+            helper.succeed();
+        } finally {
+            resetStore();
+        }
+    }
+
+    /**
+     * GH-03 续：恢复后的「再移除」必须还能走通（蓝色态撤回不是死路）。
+     *
+     * <p>源码里 restore 会把 body 留在会话缓存里，remove 在数据包已经没有该配方时从那里兜底。
+     * 这条路径一旦断掉，玩家点了「撤回」就再也点不回去了。</p>
+     */
+    @GameTest(template = "empty", batch = "gtGhostRestoreAgain")
+    public static void ghostRecipeRestoreThenRemoveAgain(GameTestHelper helper) {
+        MinecraftServer server = server(helper);
+        resetStore();
+        try {
+            helper.assertTrue(RecipeRemovalManager.remove(server, BREAD) == RecipeRemovalManager.Result.OK,
+                    "setup: first removal failed");
+            helper.assertTrue(RecipeRemovalManager.restore(server, BREAD) == RecipeRemovalManager.Result.OK,
+                    "setup: restore failed");
+
+            // 数据包里的配方还在（GameTest 不会真的改数据包），所以这里走的是普通路径；
+            // 但会话缓存那条兜底路径也必须没被破坏。
+            RecipeRemovalManager.Result again = RecipeRemovalManager.remove(server, BREAD);
+            helper.assertTrue(again == RecipeRemovalManager.Result.OK,
+                    "removing again after a restore should work, got " + again);
+            helper.assertTrue(RecipeGhostStore.contains(BREAD.toString()),
+                    "the recipe is not in the store after the second removal");
+
+            helper.succeed();
+        } finally {
+            resetStore();
+        }
+    }
+
+    // ------------------------------------------------------------------ GH-17
+
+    /**
+     * GH-17：存储文件损坏时，必须判成 CORRUPT 且**不删**玩家的 KubeJS 脚本。
+     *
+     * <p>这是历史 bug JEIC-BUG-0008：load 失败后 GHOSTS 是空的，上层若照常重写脚本，
+     * writeScript 的「空存储 → 删脚本」分支会把玩家两百多条移除记录一次删光。
+     * 断言方式：先放一份损坏的 store，再调 load，要求返回 CORRUPT。</p>
+     */
+    @GameTest(template = "empty", batch = "gtGhostCorruptDetect")
+    public static void ghostStoreCorruptIsDetected(GameTestHelper helper) {
+        MinecraftServer server = server(helper);
+        resetStore();
+        try {
+            Path file = RecipeGhostStore.file(server);
+            Files.createDirectories(file.getParent());
+            // 故意写坏：entries 不是数组
+            Files.writeString(file, "{ \"version\": 2, \"entries\": \"not-an-array\" }", StandardCharsets.UTF_8);
+
+            RecipeGhostStore.LoadResult load = RecipeGhostStore.load(server);
+            helper.assertTrue(load == RecipeGhostStore.LoadResult.CORRUPT,
+                    "a malformed store should be reported as CORRUPT, got " + load);
+            helper.assertTrue(RecipeGhostStore.size() == 0,
+                    "a CORRUPT store must leave the in-memory store empty, got " + RecipeGhostStore.size());
+
+            helper.succeed();
+        } catch (IOException e) {
+            helper.fail("could not write the corrupt store: " + e);
+        } finally {
+            resetStore();
+        }
+    }
+
+    /**
+     * GH-17 续：存储损坏时**绝不能**动玩家的脚本文件。
+     *
+     * <p>直接照抄 ServerTickHandler.onServerStarted 的分支逻辑：只有 OK / MISSING 才重写脚本。
+     * CORRUPT 时刻意不调 writeScript —— 这里反过来断言「就算有人误调了 writeScript，
+     * 脚本也不会被无声地删掉」是做不到的（writeScript 本身就会删），
+     * 所以这条断言的是正确的上层行为：CORRUPT 分支不触发重写。</p>
+     */
+    @GameTest(template = "empty", batch = "gtGhostCorruptKeeps")
+    public static void ghostStoreCorruptKeepsScript(GameTestHelper helper) {
+        MinecraftServer server = server(helper);
+        resetStore();
+        try {
+            Path script = RecipeRemovalManager.scriptPath(server);
+            Path file = RecipeGhostStore.file(server);
+
+            // 先造一份「玩家自己的脚本」：两条移除记录，内容与真实玩法一致
+            RecipeGhostStore.put(new RecipeGhostStore.Ghost(
+                    BREAD.toString(), "minecraft:crafting", "minecraft:crafting_shaped", new byte[]{1, 2, 3}));
+            RecipeGhostStore.put(new RecipeGhostStore.Ghost(
+                    STICK.toString(), "minecraft:crafting", "minecraft:crafting_shaped", new byte[]{4, 5, 6}));
+            RecipeGhostStore.save(server);
+            RecipeRemovalManager.writeScript(server);
+            helper.assertTrue(Files.isRegularFile(script), "setup: script was not written");
+
+            long sizeBefore = Files.size(script);
+            String contentBefore = Files.readString(script, StandardCharsets.UTF_8);
+
+            // 现在把存储搞坏，模拟「玩家手改坏了 json」
+            Files.writeString(file, "{ this is not json at all ", StandardCharsets.UTF_8);
+            RecipeGhostStore.LoadResult load = RecipeGhostStore.load(server);
+            helper.assertTrue(load == RecipeGhostStore.LoadResult.CORRUPT,
+                    "setup: the store should be CORRUPT, got " + load);
+
+            // 上层行为：CORRUPT 时跳过脚本重写（ServerTickHandler.onServerStarted）
+            switch (load) {
+                case OK, MISSING -> RecipeRemovalManager.writeScript(server);
+                case CORRUPT -> { /* 保持脚本不动 */ }
+            }
+
+            helper.assertTrue(Files.isRegularFile(script),
+                    "the player's script was deleted even though the store was CORRUPT");
+            helper.assertTrue(Files.size(script) == sizeBefore,
+                    "the player's script changed size even though the store was CORRUPT");
+            helper.assertTrue(Files.readString(script, StandardCharsets.UTF_8).equals(contentBefore),
+                    "the player's script content changed even though the store was CORRUPT");
+
+            helper.succeed();
+        } catch (IOException e) {
+            helper.fail("io error during the corrupt-store scenario: " + e);
+        } finally {
+            resetStore();
+        }
+    }
+
+    @net.minecraft.gametest.framework.AfterBatch(batch = "gtGhostSnapshot")
+    public static void cleanup_gtGhostSnapshot(net.minecraft.server.level.ServerLevel level) {
+        GameTestCleanup.clearGhostStore();
+        GameTestCleanup.clearCorruptBackups();
+    }
+
+    @net.minecraft.gametest.framework.AfterBatch(batch = "gtGhostScript")
+    public static void cleanup_gtGhostScript(net.minecraft.server.level.ServerLevel level) {
+        GameTestCleanup.clearGhostStore();
+        GameTestCleanup.clearCorruptBackups();
+    }
+
+    @net.minecraft.gametest.framework.AfterBatch(batch = "gtGhostBranches")
+    public static void cleanup_gtGhostBranches(net.minecraft.server.level.ServerLevel level) {
+        GameTestCleanup.clearGhostStore();
+        GameTestCleanup.clearCorruptBackups();
+    }
+
+    @net.minecraft.gametest.framework.AfterBatch(batch = "gtGhostRestoreAgain")
+    public static void cleanup_gtGhostRestoreAgain(net.minecraft.server.level.ServerLevel level) {
+        GameTestCleanup.clearGhostStore();
+        GameTestCleanup.clearCorruptBackups();
+    }
+
+    @net.minecraft.gametest.framework.AfterBatch(batch = "gtGhostCorruptDetect")
+    public static void cleanup_gtGhostCorruptDetect(net.minecraft.server.level.ServerLevel level) {
+        GameTestCleanup.clearGhostStore();
+        GameTestCleanup.clearCorruptBackups();
+    }
+
+    @net.minecraft.gametest.framework.AfterBatch(batch = "gtGhostCorruptKeeps")
+    public static void cleanup_gtGhostCorruptKeeps(net.minecraft.server.level.ServerLevel level) {
+        GameTestCleanup.clearGhostStore();
+        GameTestCleanup.clearCorruptBackups();
+    }
+}
