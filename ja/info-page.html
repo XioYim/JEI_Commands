@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>情報ページ作成 · JEI Commands 機能ガイド</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/info-page.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/info-page.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/info-page.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/info-page.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/info-page.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/info-page.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/info-page.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>機能ガイド</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="チャプターナビゲーション">
+        <a href="index.html">概要</a><a href="introduction.html">紹介とインストール</a><a href="quick-start.html">はじめかた</a><a href="open-page.html">レシピページを開く</a><a href="copy-id.html">ID をコピー</a><a href="tooltip.html">Tooltip 管理</a><a href="category.html">カテゴリ管理</a><a href="visibility.html">可視性ルール</a><a href="info-page.html" aria-current="page">情報ページの作成</a><a href="fuel.html">燃料管理</a><a href="effect.html">ポーション効果</a><a href="recipe-remove.html">レシピ削除</a><a href="arcane-anvil.html">魔術鉄砧</a><a href="commands.html">コマンド早見表</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="チャプターナビゲーションを開く">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">06 / INFO PAGE</span><h1>情報ページ作成。</h1><p>アイテムに自分の説明を書いて，JEI の情報ページに欲しい内容を表示させましょう。</p><div class="tags"><span class="tag">サーバーが正</span><span class="tag">3つのモード</span><span class="tag">ワールドに入り直す必要あり</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>このページの内容</h2><ol><a href="#what">情報ページとは</a><a href="#modes">3つのモード</a><a href="#howto">書き方</a><a href="#hd">HD との関係</a></ol><p class="toc-note">各ページで、誰が使えるか・いつ反映されるか・元の JEI とどう違うかを明記しています。</p></nav>
+      <article>
+        <section class="page-section" id="what"><h2><span class="num">01</span>情報ページとは</h2><p>JEI では各アイテムに「Information」のページがあり，Mod 作者の説明文が置かれます。JEI Commands を使うと <strong>あらゆるアイテム</strong> に自分の説明を追加できます。他の Mod のアイテムでも同様です。</p>
+<p>よくある使い方：Mod パック内のカスタムアイテムに入手方法を書く，ある仕組みに一言の注意書きを添える，作者の説明を自分の版に置き換える。</p>
+<div class="mock-panel"><div class="mock-head"><b>JEI 情報ページ</b><span>イメージ</span></div><div class="mock-rows"><div class="mock-row" style="--c:#89b4fa;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">ダイヤモンド</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#a6adc8;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">この Mod パックでは，</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#a6adc8;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">先に第3章の</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#a6adc8;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">「深淵探索」クエストを完了する必要があります。</span><span class="mock-track"></span><span class="mock-pct"></span></div></div></div></section>
+<section class="page-section" id="modes"><h2><span class="num">02</span>3つのモード</h2><p>各アイテムの情報ページでは，処理方法を選べます。モードを切り替えても書いた文章は消えないので，いつでも戻せます。</p>
+<div class="table-wrap"><table><thead><tr><th>モード</th><th>効果</th><th>向いている場面</th></tr></thead><tbody><tr><td>非表示</td><td>JEI でこのアイテムの情報ページを見られない</td><td>バニラの説明が長くてうざいので，まとめて隠す</td></tr><tr><td>併存</td><td>作者の説明はそのまま，自分の説明が後ろに追記される</td><td>補足として足す。作者の内容を上書きしない</td></tr><tr><td>上書き</td><td>自分の説明だけ表示し，作者の説明は表示されない</td><td>Mod パック独自の説明に完全に置き換える</td></tr></tbody></table></div>
+<div class="callout good"><strong>説明文は常に残ります</strong>。どのモードに切り替えても書いた文章は <span class="inline-code">jei_info/</span> フォルダに残っており，モード変更で消えることはありません。</div></section>
+<section class="page-section" id="howto"><h2><span class="num">03</span>書き方</h2><ul class="rules"><li><span class="n">1</span><span><strong>ゲームに入って <span class="inline-code">/jeic</span> と入力</strong>し，「情報ページ管理」を選びます。</span></li><li><span class="n">2</span><span><strong>「＋ アイテムを追加／検索」をクリック</strong>して，インベントリからアイテムを選びます。</span></li><li><span class="n">3</span><span><strong>「＋ 行を追加」をクリック</strong>して書き始めます。1行に1文。空行は無視されます。</span></li><li><span class="n">4</span><span><strong>処理方法を選ぶ</strong>：非表示 / 併存 / 上書き</span></li><li><span class="n">5</span><span><strong>保存をクリック</strong></span></li></ul>
+<div class="callout warn"><strong>説明文はワールドに入り直さないと表示されません</strong>。保存後に「説明文にはワールドへの再入が必要です」と表示されます。これは本当に入り直す必要があります。更新するだけでは無理です。ただし非表示リストは即時に反映されます。</div>
+<p>書いた説明は <span class="inline-code">config/jei_command/jei_info/</span> フォルダに保存されます。1アイテム1つの json ファイルで，状態は別に <span class="inline-code">jeic_info_state.json</span> に保存されます。</p>
+<details><summary>ファイルを手で編集してもよい</summary><p>フォルダ内の json は1ファイル1アイテムで，アイテム ID で命名します。編集して保存し，ワールドに入り直すと反映されます。</p>
+<div class="callout">このフォルダ内のファイルは<strong>ファイル名順に全部まとめて読み込まれ</strong>ます。独自のファイルを追加しても構いませんが，他の Mod と同じファイル名にしないようにしてください。</div></details></section>
+<section class="page-section" id="hd"><h2><span class="num">04</span>HD との関係</h2><p>Healthy Diets（HD）も JEI の情報ページに書き込みを行います。JEI Commands とは固定の協調ルールがあり，互いに干渉しません。</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>HD は <span class="inline-code">hd_</span> で始まるファイル名で説明を書き</strong>，JEI Commands はその命名を認識します。</span></li><li><span class="n">2</span><span><strong>HD の「固定解除」は完全に元に戻せます</strong>。JEI Commands が <span class="inline-code">hd_</span> 以外の古いファイルを <span class="inline-code">jeic_custom.json</span> にまとめ，その元ファイルを削除するからです。</span></li><li><span class="n">3</span><span><strong>HD は保存後に <span class="inline-code">/jeireload silent</span> を呼び出します</strong>。クライアント設定を静かに再読み込みします。このコマンドの挙動は固定化されていて変更できません。</span></li><li><span class="n">4</span><span><strong>HD 以外を書き足したいとき</strong>は，設定画面で普通に書けばOK。HD のファイルには影響しません。</span></li></ul>
+<div class="callout"><strong>両方のファイルは共存できます</strong>。HD は <span class="inline-code">hd_*.json</span> を，自分で書いた内容は <span class="inline-code">jeic_custom.json</span> に入り，読み込み時にまとめられます。</div></section>
+        <footer class="page-footer"><span>JEI Commands · 機能ガイド</span><span>現在のソースに基づいて執筆 · 実際の挙動はサーバー設定に従います</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

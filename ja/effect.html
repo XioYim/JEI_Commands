@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ポーション効果 · JEI Commands 機能ガイド</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/effect.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/effect.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/effect.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/effect.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/effect.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/effect.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/effect.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>機能ガイド</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="チャプターナビゲーション">
+        <a href="index.html">概要</a><a href="introduction.html">紹介とインストール</a><a href="quick-start.html">はじめかた</a><a href="open-page.html">レシピページを開く</a><a href="copy-id.html">ID をコピー</a><a href="tooltip.html">Tooltip 管理</a><a href="category.html">カテゴリ管理</a><a href="visibility.html">可視性ルール</a><a href="info-page.html">情報ページの作成</a><a href="fuel.html">燃料管理</a><a href="effect.html" aria-current="page">ポーション効果</a><a href="recipe-remove.html">レシピ削除</a><a href="arcane-anvil.html">魔術鉄砧</a><a href="commands.html">コマンド早見表</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="チャプターナビゲーションを開く">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">08 / EFFECT</span><h1>ポーション効果。</h1><p>3段階でポーション効果を管理：隠すだけ，自分だけ，サーバー全体で無効化。</p><div class="tags"><span class="tag">JEED が必要</span><span class="tag">サーバーが正</span><span class="tag">3状態管理</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>このページの内容</h2><ol><a href="#three-states">3つの状態</a><a href="#manage">管理方法</a><a href="#page">ポーション効果ページ</a><a href="#edit">説明文を書き換える</a></ol><p class="toc-note">各ページで、誰が使えるか・いつ反映されるか・元の JEI とどう違うかを明記しています。</p></nav>
+      <article>
+        <section class="page-section" id="three-states"><h2><span class="num">01</span>3つの状態</h2><p>同じポーション効果でも3つの状態に管理できます。この3つを区別すれば，あとの話も理解できます。</p>
+<div class="table-wrap"><table><thead><tr><th>状態</th><th>JEI での表示</th><th>ゲーム内で使えるか</th><th>誰に影響するか</th></tr></thead><tbody><tr><td>正常</td><td>表示</td><td>使える</td><td>全員</td></tr><tr><td>非表示</td><td>非表示</td><td>使える</td><td>自分だけ</td></tr><tr><td>無効</td><td>非表示</td><td><strong>使えない</strong></td><td><strong>サーバー全体</strong></td></tr></tbody></table></div>
+<div class="callout warn"><strong>「無効」は本当に無効</strong>です。ポーション，食べ物，コマンド，すべて効きません。どの経路でもその効果は得られません。サーバー全体で有効で，個々のプレイヤーだけ解除することはできません。</div>
+<p>無効化には副作用もあります。JEED は次回起動時にこの効果を登録しなくなるので，JEI から見えなくなります。戻すには <span class="inline-code">restore</span> を使ってください。</p></section>
+<section class="page-section" id="manage"><h2><span class="num">02</span>管理方法</h2><p>方法は2つ。コマンドはスクリプトに向いていて，設定画面はクリック操作に向いています。</p>
+<div class="table-wrap"><table><thead><tr><th>コマンド</th><th>権限</th><th>作用</th></tr></thead><tbody><tr><td><span class="inline-code">/jeedeffect hide &lt;効果&gt;</span></td><td>全員</td><td>この効果を JEI で隠す（自分だけに影響）</td></tr><tr><td><span class="inline-code">/jeedeffect show &lt;効果&gt;</span></td><td>全員</td><td>非表示を解除する</td></tr><tr><td><span class="inline-code">/jeedeffect list</span></td><td>全員</td><td>非表示・無効にした効果の一覧</td></tr><tr><td><span class="inline-code">/jeedeffect remove &lt;効果&gt;</span></td><td>OP2</td><td>この効果を<strong>サーバー全体で無効化</strong>する</td></tr><tr><td><span class="inline-code">/jeedeffect restore &lt;効果&gt;</span></td><td>OP2</td><td>無効化した効果を元に戻す</td></tr></tbody></table></div>
+<p><span class="inline-code">hide</span> と <span class="inline-code">remove</span> の違いに注意してください。<span class="inline-code">hide</span> はクライアント側の挙動で，見た目だけを隠します。<span class="inline-code">remove</span> はサーバー側の挙動で本当に無効化します。名前は似ているのに権限はまったく違います。</p>
+<details><summary>設定画面で管理</summary><p><span class="inline-code">/jeic</span> の設定画面を開いて，「ポーション効果管理」グループを探します。</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>「＋ 効果を選択」</strong>——効果セレクターが開きます。日本語名，英語名，効果 ID で検索できます。複数の語はスペースで区切り，すべて一致する必要があります。</span></li><li><span class="n">2</span><span><strong>スイッチをクリック</strong>して「非表示」と「無効」を切り替えます。追加した効果は既定では自分の JEI でのみ非表示になります。</span></li><li><span class="n">3</span><span><strong>保存</strong>——無効化には OP レベル2 の権限が必要です。保存後，サーバーが全体へ配信します。</span></li></ul>
+<div class="callout"><strong>追加した効果は既定で「非表示」で「無効」ではありません</strong>。安全側の既定値なので，いきなり大量に無効化しないでください。</div></details>
+<p>効果セレクターには「合計 N 件」という数も表示されます。「リストを更新」をクリックすると効果と説明を取り直します。</p></section>
+<section class="page-section" id="page"><h2><span class="num">03</span>ポーション効果ページ</h2><p>JEED を入れると，JEI に「ポーション効果」カテゴリのページが加わります。JEI Commands はこのページを引き受けて，より使いやすくできます。</p>
+<div class="mock-panel"><div class="mock-head"><b>ポーション効果ページ</b><span>1効果1行</span></div><div class="mock-rows"><div class="mock-row" style="--c:#a6e3a1;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">俊速</span><span class="mock-track"></span><span class="mock-pct">正常</span></div><div class="mock-row" style="--c:#7f849c;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">減速</span><span class="mock-track"></span><span class="mock-pct">非表示</span></div><div class="mock-row" style="--c:#f38ba8;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">毒</span><span class="mock-track"></span><span class="mock-pct">無効</span></div></div></div>
+<p>引き受けた後の効果ページには，次のような改善があります。</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>1効果1行</strong>で，各行が独立。アイコンと文字の配置も整っています。</span></li><li><span class="n">2</span><span><strong>色で状態がわかる</strong>——正常，非表示，無効でそれぞれ違う色なので，一目で状態が分かります。</span></li><li><span class="n">3</span><span><strong>行末に状態ボタン</strong>——緑／オレンジ／赤の3色で，クリックで状態を切り替えます。ボタンはクリエイティブモードかつ OP 権限があるときだけ表示されます。</span></li><li><span class="n">4</span><span><strong>効果名の色は JEED と同じ</strong>なので，バニラポーション画面と見た目が統一されます。</span></li><li><span class="n">5</span><span><strong>1画面に表示する件数は JEI 自身が計算</strong>します。ウィンドウをリサイズすると即座に並び替わり，ゲームの再起動は不要です。</span></li></ul>
+<details><summary>引き受けの有効化方法</summary><p><span class="inline-code">/jeic</span> の設定画面 → 「ポーション効果ページを代理」のスイッチを見つけて有効にします。</p>
+<p>設定ファイルは <span class="inline-code">config/jei_command/jei_jeed_page.toml</span> で，中に <span class="inline-code">proxy</span> フィールドが1つ。<span class="inline-code">true</span> で引き受け，<span class="inline-code">false</span> で JEED に戻します。</p>
+<div class="callout"><strong>2状態だけ</strong>：オン／オフ。「削除」選択肢はありません。ポーション効果ページは JEED 自身が登録するもので，登録前に止める方法がないからです。</div></details></section>
+<section class="page-section" id="edit"><h2><span class="num">04</span>説明文を書き換える</h2><p>JEED の効果説明が長くてうざいとき，あるいは自分のサーバー向けに書き換えたいときは，効果ページで<strong>右クリック</strong>すれば編集できます。</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>効果ページで右クリック</strong>して，効果アイコンか名前を選びます。</span></li><li><span class="n">2</span><span><strong>編集ウィンドウが開き</strong>，現在の言語キーとテキスト内容が表示されます。</span></li><li><span class="n">3</span><span><strong>1行に1文</strong>で書き換えます。空行は無視されます。</span></li><li><span class="n">4</span><span><strong>保存をクリック</strong>すれば即座に反映。ゲームに入り直す必要はありません。</span></li><li><span class="n">5</span><span><strong>「既定値に戻す」</strong>で JEED 元の文面にもう一度戻せます。</span></li></ul>
+<div class="callout good"><strong>変更されるのは自分のPC上の上書きレイヤー</strong>で，<span class="inline-code">config/jei_commands_desc_overrides.json</span> に保存されます。他のプレイヤーには影響せず，元ファイルも書き換えられません。</div>
+<p>バニラ鉄砧のエンチャント説明も同じ方法で書き換えられます。鉄砧早見表でエンチャント項目を右クリックしてください。</p></section>
+        <footer class="page-footer"><span>JEI Commands · 機能ガイド</span><span>現在のソースに基づいて執筆 · 実際の挙動はサーバー設定に従います</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

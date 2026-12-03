@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>資訊頁編寫 · JEI Commands 功能指南</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/info-page.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/info-page.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/info-page.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/info-page.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/info-page.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/info-page.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/info-page.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>功能指南</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="章節導覽">
+        <a href="index.html">總覽</a><a href="introduction.html">介紹與安裝</a><a href="quick-start.html">玩家入門</a><a href="open-page.html">開啟配方頁</a><a href="copy-id.html">複製 ID</a><a href="tooltip.html">Tooltip 管理</a><a href="category.html">分類管理</a><a href="visibility.html">可見性規則</a><a href="info-page.html" aria-current="page">資訊頁撰寫</a><a href="fuel.html">燃料管理</a><a href="effect.html">藥水效果</a><a href="recipe-remove.html">配方移除</a><a href="arcane-anvil.html">奧術鐵砧</a><a href="commands.html">指令速查</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="開啟章節導覽">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">06 / INFO PAGE</span><h1>資訊頁編寫。</h1><p>幫物品寫一段自己的說明，讓 JEI 的資訊頁顯示你想顯示的內容。</p><div class="tags"><span class="tag">伺服器端權威</span><span class="tag">三種寫法</span><span class="tag">需要重新進世界</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>本頁目錄</h2><ol><a href="#what">資訊頁是什麼</a><a href="#modes">三種寫法</a><a href="#howto">怎麼寫</a><a href="#hd">跟 HD 的關係</a></ol><p class="toc-note">每頁都標明誰能用、什麼時候生效、和原版 JEI 的差別。</p></nav>
+      <article>
+        <section class="page-section" id="what"><h2><span class="num">01</span>資訊頁是什麼</h2><p>JEI 裡每個物品可以有一頁「Information」，用來放模組作者寫的說明文字。JEI Commands 讓你能幫<strong>任何物品</strong>補上自己的說明，包括其他模組的物品。</p>
+<p>典型用途：幫你整合包裡的自訂物品寫取得方式說明、幫某個機制加一句提示，或是把原作者的說明換成自己的版本。</p>
+<div class="mock-panel"><div class="mock-head"><b>JEI 資訊頁</b><span>示意</span></div><div class="mock-rows"><div class="mock-row" style="--c:#89b4fa;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">鑽石</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#a6adc8;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">在本整合包中，</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#a6adc8;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">需要先完成第三章</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#a6adc8;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">「深淵探索」任務。</span><span class="mock-track"></span><span class="mock-pct"></span></div></div></div></section>
+<section class="page-section" id="modes"><h2><span class="num">02</span>三種寫法</h2><p>每個物品的資訊頁可以選一種處理方式。切換方式不會刪掉你寫的文字，隨時能切回來。</p>
+<div class="table-wrap"><table><thead><tr><th>寫法</th><th>效果</th><th>適合</th></tr></thead><tbody><tr><td>隱藏</td><td>JEI 裡看不到這個物品的資訊頁</td><td>原版說明很長很囉嗦，直接藏掉</td></tr><tr><td>並存</td><td>原作者的說明照舊，你寫的追加在後面</td><td>補充說明，不覆蓋原作者內容</td></tr><tr><td>覆寫</td><td>只顯示你寫的，原作者的說明不顯示</td><td>完全換成整合包自己的說明</td></tr></tbody></table></div>
+<div class="callout good"><strong>說明文字永遠保留</strong>。不管你切到哪種寫法，寫好的文字都還在 <span class="inline-code">jei_info/</span> 目錄裡，不會因為切換狀態被清掉。</div></section>
+<section class="page-section" id="howto"><h2><span class="num">03</span>怎麼寫</h2><ul class="rules"><li><span class="n">1</span><span><strong>進遊戲輸 <span class="inline-code">/jeic</span></strong>，選「資訊頁管理」。</span></li><li><span class="n">2</span><span><strong>點「＋ 增加／查詢物品」</strong>，從背包裡挑一個物品。</span></li><li><span class="n">3</span><span><strong>點「＋ 新增行」</strong>開始寫，一行一條。空行會被忽略。</span></li><li><span class="n">4</span><span><strong>選處理方式</strong>：隱藏／並存／覆寫。</span></li><li><span class="n">5</span><span><strong>點儲存。</strong></span></li></ul>
+<div class="callout warn"><strong>說明文字要重新進世界才會顯示</strong>。儲存後介面會告訴你「說明文字需重新進入世界」——這是真的得重進，不是重新整理一下就好。隱藏名單倒是立即生效。</div>
+<p>寫好的說明存在 <span class="inline-code">config/jei_command/jei_info/</span> 目錄，一個物品一個 json 檔案。狀態另外存在 <span class="inline-code">jeic_info_state.json</span>。</p>
+<details><summary>手改檔案也行</summary><p>目錄下的 json 一個一個物品，用物品 ID 命名。改完存檔，重新進世界生效。</p>
+<div class="callout">這個目錄下的檔案<strong>會依檔名排序全部合併載入</strong>，所以你可以塞自己的檔案進去，但要注意別跟其他模組寫的檔名撞名。</div></details></section>
+<section class="page-section" id="hd"><h2><span class="num">04</span>跟 HD 的關係</h2><p>Healthy Diets（HD）也會往 JEI 資訊頁寫東西。JEI Commands 跟它有一套固定的配合約定，兩邊不會打架。</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>HD 寫說明用 <span class="inline-code">hd_</span> 開頭的檔名</strong>，JEI Commands 認這套命名。</span></li><li><span class="n">2</span><span><strong>HD 的「取消固定設定」能完整復原</strong>，因為 JEI Commands 會把非 <span class="inline-code">hd_</span> 的舊檔案合併成一個 <span class="inline-code">jeic_custom.json</span>，再把來源檔案刪掉。</span></li><li><span class="n">3</span><span><strong>HD 那邊存完會呼叫 <span class="inline-code">/jeireload silent</span></strong>——無聲重新載入你的客戶端設定。這個指令的行為被鎖死了，不能改。</span></li><li><span class="n">4</span><span><strong>想加 HD 以外的東西</strong>，在設定介面裡正常寫就行，不會影響 HD 的檔案。</span></li></ul>
+<div class="callout"><strong>兩邊的檔案可以共存</strong>。HD 管 <span class="inline-code">hd_*.json</span>，你寫的東西進 <span class="inline-code">jeic_custom.json</span>，載入時會合併。</div></section>
+        <footer class="page-footer"><span>JEI Commands · 功能指南</span><span>根據目前原始碼整理 · 實際行為以你的伺服器設定為準</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

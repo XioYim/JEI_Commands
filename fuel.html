@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>燃料管理 · JEI Commands 功能指南</title>
+  <link rel="stylesheet" href="assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/fuel.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/fuel.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/fuel.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/fuel.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/fuel.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/fuel.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/fuel.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>功能指南</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="章节导航">
+        <a href="index.html">总览</a><a href="introduction.html">介绍与安装</a><a href="quick-start.html">玩家入门</a><a href="open-page.html">打开配方页</a><a href="copy-id.html">复制 ID</a><a href="tooltip.html">Tooltip 管理</a><a href="category.html">分类管理</a><a href="visibility.html">可见性规则</a><a href="info-page.html">信息页编写</a><a href="fuel.html" aria-current="page">燃料管理</a><a href="effect.html">药水效果</a><a href="recipe-remove.html">配方移除</a><a href="arcane-anvil.html">奥术铁砧</a><a href="commands.html">指令速查</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="打开章节导航">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">07 / FUEL</span><h1>燃料管理。</h1><p>改燃料的燃烧时间，把没用的燃料条目从燃料页里藏掉。</p><div class="tags"><span class="tag">服务端权威燃烧值</span><span class="tag">客户端显示过滤</span><span class="tag">两套分开</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>本页目录</h2><ol><a href="#split">两件事要分清</a><a href="#burn">改燃烧时间</a><a href="#hide">隐藏燃料条目</a><a href="#export">导出燃料表</a></ol><p class="toc-note">每页都标明谁能用、什么时候生效、和原版 JEI 的区别。</p></nav>
+      <article>
+        <section class="page-section" id="split"><h2><span class="num">01</span>两件事要分清</h2><p>燃料相关有两个独立的功能，一个管<strong>游戏里的实际燃烧时间</strong>（服务端说了算），一个管<strong>JEI 页面上显示什么</strong>（只管显示）。</p>
+<div class="table-wrap"><table><thead><tr><th>功能</th><th>影响</th><th>存在哪</th><th>文件</th></tr></thead><tbody><tr><td>自定义燃烧时间</td><td>真的能烧多久</td><td>服务端</td><td><span class="inline-code">jei_burn_times.toml</span></td></tr><tr><td>燃料页显示过滤</td><td>只影响你在 JEI 里看到什么</td><td>客户端</td><td><span class="inline-code">jei_fuel_hide.toml</span></td></tr></tbody></table></div>
+<div class="callout warn"><strong>显示过滤不改实际燃烧时间</strong>。你把煤块从燃料页藏了，它照样能烧 1600 tick。这就是为什么这两个功能分开放两个文件。</div></section>
+<section class="page-section" id="burn"><h2><span class="num">02</span>改燃烧时间</h2><p>原版有些燃料的时间不太合你服务器的节奏——比如想让废料桶也能烧，但只烧一小会儿。在配置界面里改就行。</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>进 <span class="inline-code">/jeic</span> 配置界面</strong>，找到燃料管理分组。</span></li><li><span class="n">2</span><span><strong>点「＋ 增加/查询物品」</strong>，从背包里挑一个物品当燃料。</span></li><li><span class="n">3</span><span><strong>填燃烧时间</strong>。单位是 tick——20 tick 是一秒，所以 1600 tick 就是 80 秒。</span></li><li><span class="n">4</span><span><strong>点保存</strong>，服务端会收到并广播给全服。</span></li></ul>
+<div class="example"><span class="label">tick 换算</span><p>1 秒 = 20 tick · 1 分钟 = 1200 tick · 煤炭 1600 tick = 80 秒 · 木头 300 tick = 15 秒</p></div>
+<div class="callout"><strong>在 JEI 燃料页上能看到对比</strong>。鼠标悬停在燃料上，提示会写「服务端燃烧值：1600 tick（本地：300），以服务端为准」。</div>
+<p>改完服务端配置后，服务端执行 <span class="inline-code">/jeireload server</span> 重新推送快照，全服同步。</p></section>
+<section class="page-section" id="hide"><h2><span class="num">03</span>隐藏燃料条目</h2><p>有些燃料（比如各种边角料）你根本不想在 JEI 里看到，可以直接藏。</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>同一个配置界面</strong>，燃料管理分组里。</span></li><li><span class="n">2</span><span><strong>点「＋ 增加/查询物品」</strong>加进列表。</span></li><li><span class="n">3</span><span><strong>切状态</strong>：显示中 → 隐藏中。</span></li><li><span class="n">4</span><span><strong>还可以设阈值</strong>——只有燃烧时间低于某个值的才隐藏，把所有杂鱼燃料一次性清掉。</span></li></ul>
+<div class="callout good"><strong>纯本地</strong>。只影响你自己在 JEI 里看到的燃料页，别人照旧。</div></section>
+<section class="page-section" id="export"><h2><span class="num">04</span>导出燃料表</h2><p>想知道服务器上所有燃料的燃烧值，或者想把这份表拿去备份，导出来就行。</p>
+<div class="example"><span class="label">命令</span><p><span class="inline-code">/jeiexport fuel</span> → 导出到 <span class="inline-code">fuel_values.txt</span>，按燃烧值从低到高排。</p></div>
+<p>导出完聊天框会给一条消息，点「点击复制导出路径」就能把文件位置复制下来。</p>
+<details><summary>配置界面里也能导</summary><p><span class="inline-code">/jeic</span> → 「功能合集」分组 → 「导出燃料燃烧时间」。行为和指令一样，也会自动复制路径。</p></details></section>
+        <footer class="page-footer"><span>JEI Commands · 功能指南</span><span>基于当前源码整理 · 具体行为以你的服务器配置为准</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="assets/guide.js"></script>
+</body>
+</html>

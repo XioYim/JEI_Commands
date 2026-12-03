@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Open JEI Pages · JEI Commands Feature Guide</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/open-page.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/open-page.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/open-page.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/open-page.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/open-page.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/open-page.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/open-page.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>FEATURE GUIDE</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="Chapter navigation">
+        <a href="index.html">Overview</a><a href="introduction.html">Intro &amp; Install</a><a href="quick-start.html">Getting Started</a><a href="open-page.html" aria-current="page">Open Recipe Page</a><a href="copy-id.html">Copy ID</a><a href="tooltip.html">Tooltip Management</a><a href="category.html">Category Management</a><a href="visibility.html">Visibility Rules</a><a href="info-page.html">Info Pages</a><a href="fuel.html">Fuel Management</a><a href="effect.html">Potion Effects</a><a href="recipe-remove.html">Recipe Removal</a><a href="arcane-anvil.html">Arcane Anvil</a><a href="commands.html">Command Reference</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="Open chapter navigation">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">01 / OPEN PAGE</span><h1>Open JEI pages.</h1><p>Three commands, three JEI pages, plus the trap everybody hits.</p><div class="tags"><span class="tag">Registered server side</span><span class="tag">Runs client side</span><span class="tag">Everyone can use it</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>On this page</h2><ol><a href="#recipe">Recipe page — how this is made</a><a href="#usage">Usage page — what this is for</a><a href="#effect-page">Effect page — what the potion does</a><a href="#pitfall">Nothing happened?</a></ol><p class="toc-note">Every page states who can use it, when it takes effect, and how it differs from vanilla JEI.</p></nav>
+      <article>
+        <section class="page-section" id="recipe"><h2><span class="num">01</span>Recipe page — how this is made</h2><p>JEI's recipe page (the one you open with R) tells you <strong>what an item is crafted from</strong>. <span class="inline-code">/jeiitemr</span> opens that page directly.</p>
+<div class="example"><span class="label">Command</span><p><span class="inline-code">/jeiitemr minecraft:diamond</span> → opens diamond's crafting page.</p></div>
+<div class="mock-panel"><div class="mock-head"><b>JEI recipe page</b><span>Mock-up</span></div><div class="mock-rows"><div class="mock-row" style="--c:#89b4fa;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">Diamond</span><span class="mock-track"><span class="mock-fill" style="--gradient:linear-gradient(90deg,#89b4fa,#cba6f7)"></span><span class="mock-seg" title="Smelting"></span><span class="mock-seg" title="Compacting"></span><span class="mock-seg" title="Stonecutting"></span></span><span class="mock-pct">1</span></div></div></div>
+<p>When an item has several recipe categories, JEI turns them into tabs. The command opens the first tab by default.</p>
+<details><summary>Pick the tab</summary><p>Add <span class="inline-code">category &lt;category ID&gt;</span> at the end of the command to jump to that tab.</p>
+<div class="example"><span class="label">Example</span><p><span class="inline-code">/jeiitemr minecraft:iron_ingot category minecraft:smelting</span></p></div></details></section>
+<section class="page-section" id="usage"><h2><span class="num">02</span>Usage page — what this is for</h2><p>The page you open with U tells you <strong>what an item can do</strong> — which tools it makes, which things it crafts. Useful for both finished items and raw materials.</p>
+<div class="example"><span class="label">Command</span><p><span class="inline-code">/jeiitemu minecraft:diamond</span> → opens diamond's usage page.</p></div>
+<p>Recipe page and usage page pair up nicely: <span class="inline-code">-r</span> shows where it comes from, <span class="inline-code">-u</span> shows where it goes. Great when you are planning a production line.</p></section>
+<section class="page-section" id="effect-page"><h2><span class="num">03</span>Effect page — what the potion does</h2><p>Once JEED (Just Enough Effect Descriptions) is installed, JEI gains a page describing potion effects. That is the page <span class="inline-code">/jeiiteme</span> opens.</p>
+<div class="example"><span class="label">Command</span><p><span class="inline-code">/jeiiteme minecraft:speed</span> → opens the description of Speed.</p></div>
+<div class="callout warn"><strong>Without JEED this command does not exist.</strong> JEED is an optional dependency, and JEI Commands only registers the command once it detects JEED.</div>
+<p>Effect IDs autocomplete with Tab too.</p></section>
+<section class="page-section" id="pitfall"><h2><span class="num">04</span>Nothing happened?</h2><p>The command is registered on the server and executed on the client, so there are a few usual reasons it fails.</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>JEI is not installed.</strong> The server receives the command, but a client without JEI cannot open the page.</span></li><li><span class="n">2</span><span><strong>The item ID is wrong.</strong> The command answers "Item not found: xxx" — check the spelling.</span></li><li><span class="n">3</span><span><strong>The server does not have JEI Commands.</strong> Commands are registered on the server, so without it nobody handles the command.</span></li><li><span class="n">4</span><span><strong>The client is too old on a multiplayer server.</strong> When the server is newer than the client, the sync fails and it hangs.</span></li></ul>
+<div class="callout">The error tells you the reason, for example "Item not found: minecraft:diamnod" — a typo stands out immediately.</div></section>
+        <footer class="page-footer"><span>JEI Commands · Feature Guide</span><span>Written from the current source · actual behaviour depends on your server config</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

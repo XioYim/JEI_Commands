@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Управление топливом · Гайд по JEI Commands</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/fuel.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/fuel.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/fuel.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/fuel.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/fuel.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/fuel.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/fuel.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>РУКОВОДСТВО</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="Навигация по разделам">
+        <a href="index.html">Обзор</a><a href="introduction.html">Описание и установка</a><a href="quick-start.html">Быстрый старт</a><a href="open-page.html">Открыть страницу рецепта</a><a href="copy-id.html">Копирование ID</a><a href="tooltip.html">Управление Tooltip</a><a href="category.html">Управление категориями</a><a href="visibility.html">Правила видимости</a><a href="info-page.html">Страницы информации</a><a href="fuel.html" aria-current="page">Управление топливом</a><a href="effect.html">Эффекты зелий</a><a href="recipe-remove.html">Удаление рецептов</a><a href="arcane-anvil.html">Арканная наковальня</a><a href="commands.html">Сводка команд</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="Открыть навигацию по разделам">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">07 / FUEL</span><h1>Управление топливом.</h1><p>Меняй время горения топлива и прячь ненужные записи со страницы топлива.</p><div class="tags"><span class="tag">Значение горения решает сервер</span><span class="tag">Фильтр показа — на клиенте</span><span class="tag">Две отдельные штуки</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>На этой странице</h2><ol><a href="#split">Два разных дела</a><a href="#burn">Поменять время горения</a><a href="#hide">Скрыть записи топлива</a><a href="#export">Выгрузить таблицу топлива</a></ol><p class="toc-note">На каждой странице указано, кто может использовать функцию, когда она действует и чем отличается от ванильного JEI.</p></nav>
+      <article>
+        <section class="page-section" id="split"><h2><span class="num">01</span>Два разных дела</h2><p>Про топливо есть две независимые функции: одна — <strong>реальное время горения в игре</strong> (решает сервер), вторая — <strong>что показано на странице JEI</strong> (только отображение).</p>
+<div class="table-wrap"><table><thead><tr><th>Функция</th><th>Что затрагивает</th><th>Где живёт</th><th>Файл</th></tr></thead><tbody><tr><td>Своё время горения</td><td>Сколько реально горит</td><td>Сервер</td><td><span class="inline-code">jei_burn_times.toml</span></td></tr><tr><td>Фильтр страницы топлива</td><td>Только то, что ты видишь в JEI</td><td>Клиент</td><td><span class="inline-code">jei_fuel_hide.toml</span></td></tr></tbody></table></div>
+<div class="callout warn"><strong>Фильтр показа не меняет реальное время горения</strong>. Спрятал угольные блоки со страницы топлива — они всё равно горят 1600 tick. Поэтому эти две функции и лежат в разных файлах.</div></section>
+<section class="page-section" id="burn"><h2><span class="num">02</span>Поменять время горения</h2><p>У некоторых ванильных видов топлива время горения не вписывается в ритм твоего сервера — например, хочется, чтобы пустая бутылка тоже горела, но недолго. Всё меняется в экране настроек.</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>Зайди в экран <span class="inline-code">/jeic</span></strong>, найди группу управления топливом.</span></li><li><span class="n">2</span><span><strong>Нажми «＋ Добавить/найти предмет»</strong> и выбери предмет из инвентаря как топливо.</span></li><li><span class="n">3</span><span><strong>Впиши время горения</strong>. Единица — tick: 20 tick это секунда, так что 1600 tick — 80 секунд.</span></li><li><span class="n">4</span><span><strong>Нажми «Сохранить»</strong> — сервер получит значение и разошлёт всем.</span></li></ul>
+<div class="example"><span class="label">Пересчёт tick</span><p>1 сек = 20 tick · 1 мин = 1200 tick · уголь 1600 tick = 80 сек · дерево 300 tick = 15 сек</p></div>
+<div class="callout"><strong>Сравнение видно прямо на странице топлива в JEI</strong>. Наведи курсор на топливо — в подсказке будет «Значение горения с сервера: 1600 tick (локально: 300), главное — с сервера».</div>
+<p>После правки серверных настроек выполни на сервере <span class="inline-code">/jeireload server</span> — сервер перешлёт снимок и всё синхронизируется.</p></section>
+<section class="page-section" id="hide"><h2><span class="num">03</span>Скрыть записи топлива</h2><p>Некоторые виды топлива (всякая мелочь из обрезков) тебе в JEI видеть не нужно — просто спрячь.</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>Тот же экран настроек</strong>, группа управления топливом.</span></li><li><span class="n">2</span><span><strong>Нажми «＋ Добавить/найти предмет»</strong>, чтобы добавить в список.</span></li><li><span class="n">3</span><span><strong>Переключи статус</strong>: отображается → скрыто.</span></li><li><span class="n">4</span><span><strong>Можно задать порог</strong> — прятать только то, у чего время горения ниже заданного, и разом вычистить всю мелочь.</span></li></ul>
+<div class="callout good"><strong>Чисто локально</strong>. Влияет только на твою страницу топлива в JEI, у остальных всё как было.</div></section>
+<section class="page-section" id="export"><h2><span class="num">04</span>Выгрузить таблицу топлива</h2><p>Хочешь узнать значения горения всех видов топлива на сервере или забрать таблицу в бэкап — выгрузи.</p>
+<div class="example"><span class="label">Команда</span><p><span class="inline-code">/jeiexport fuel</span> → выгружает в <span class="inline-code">fuel_values.txt</span>, отсортировано по значению горения по возрастанию.</p></div>
+<p>После выгрузки в чате появится сообщение — кликни «Нажми, чтобы скопировать путь выгрузки», и путь скопируется.</p>
+<details><summary>Из экрана настроек тоже можно</summary><p><span class="inline-code">/jeic</span> → группа «Общие функции» → «Выгрузить время горения топлива». Работает так же, как команда, путь тоже копируется.</p></details></section>
+        <footer class="page-footer"><span>JEI Commands · Руководство</span><span>Составлено по текущему исходному коду · реальное поведение зависит от настроек сервера</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

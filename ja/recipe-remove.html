@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>レシピ削除 · JEI Commands 機能ガイド</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/recipe-remove.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/recipe-remove.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/recipe-remove.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/recipe-remove.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/recipe-remove.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/recipe-remove.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/recipe-remove.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>機能ガイド</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="チャプターナビゲーション">
+        <a href="index.html">概要</a><a href="introduction.html">紹介とインストール</a><a href="quick-start.html">はじめかた</a><a href="open-page.html">レシピページを開く</a><a href="copy-id.html">ID をコピー</a><a href="tooltip.html">Tooltip 管理</a><a href="category.html">カテゴリ管理</a><a href="visibility.html">可視性ルール</a><a href="info-page.html">情報ページの作成</a><a href="fuel.html">燃料管理</a><a href="effect.html">ポーション効果</a><a href="recipe-remove.html" aria-current="page">レシピ削除</a><a href="arcane-anvil.html">魔術鉄砧</a><a href="commands.html">コマンド早見表</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="チャプターナビゲーションを開く">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">09 / RECIPE REMOVE</span><h1>レシピ削除。</h1><p>ゲーム内で1クリック，某のレシピをサーバー全体から削除します。</p><div class="tags"><span class="tag">KubeJS が必要</span><span class="tag">OP レベル2 が必要</span><span class="tag">クリエイティブモード</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>このページの内容</h2><ol><a href="#idea">何をする機能か</a><a href="#button">画面上のボタン</a><a href="#state">4つの状態</a><a href="#cmd">コマンドで操作する</a><a href="#how">実際の流れ</a></ol><p class="toc-note">各ページで、誰が使えるか・いつ反映されるか・元の JEI とどう違うかを明記しています。</p></nav>
+      <article>
+        <section class="page-section" id="idea"><h2><span class="num">01</span>何をする機能か</h2><p>この機能により，「レシピを変更する」が「数据包を編集してサーバーを再起動」から「ゲーム内で1クリック」に変わります。サーバー管理者がクリエイティブモードで JEI を開き，プレイヤーに合成させたくないレシピをクリックすると，そのレシピは消えます。</p>
+<div class="grid-2"><div class="mini-card"><b>本当に削除される</b><span>レシピはプレイヤーの合成リストから消えます。隠すだけとは違います。</span></div><div class="mini-card"><b>スクリプトを自動生成</b><span>JEI Commands が KubeJS スクリプトを生成します。恒久的に効くので，手で保守する必要はありません。</span></div><div class="mini-card"><b>すぐ確認できる</b><span>削除したレシピは JEI にグレーのマスクとして残るので，何を消したか確認できます。</span></div><div class="mini-card"><b>取り消せる</b><span>もう一度クリックすれば元に戻り，スクリプトも書き直されます。</span></div></div>
+<div class="callout warn"><strong>この機能には KubeJS が必要</strong>です。入れていないとボタンが表示されず，コマンドも「レシピが見つかりません」と返します。</div></section>
+<section class="page-section" id="button"><h2><span class="num">02</span>画面上のボタン</h2><p>JEI のレシピページでは，レシピごとに右上に 13×13 の小さなボタンが現れます。このボタンは<strong>クリエイティブモードかつ OP レベル2</strong>のプレイヤーにだけ見えます。</p>
+<div class="mock-panel"><div class="mock-head"><b>レシピボタン</b><span>右上</span></div><div class="mock-rows"><div class="mock-row" style="--c:#3FB950;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">棒のレシピ</span><span class="mock-track"><span class="mock-fill" style="--gradient:linear-gradient(90deg,#3FB950,#3FB950)"></span><span class="mock-seg" title="正常"></span></span><span class="mock-pct">緑</span></div><div class="mock-row" style="--c:#E3802A;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">ダイヤモンドのレシピ</span><span class="mock-track"><span class="mock-fill" style="--gradient:linear-gradient(90deg,#E3802A,#E3802A)"></span><span class="mock-seg" title="削除予定"></span></span><span class="mock-pct">オレンジ</span></div><div class="mock-row" style="--c:#D24B3E;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">鉄ブロックのレシピ</span><span class="mock-track"><span class="mock-fill" style="--gradient:linear-gradient(90deg,#D24B3E,#D24B3E)"></span><span class="mock-seg" title="削除済み"></span></span><span class="mock-pct">赤</span></div></div></div>
+<ul class="rules"><li><span class="n">1</span><span><strong>左クリック</strong>——このレシピの削除状態を切り替えます。</span></li><li><span class="n">2</span><span><strong>右クリック</strong>——再読み込みを実行して，さっきの変更を実際に反映します。3秒のクールダウンがあります。</span></li><li><span class="n">3</span><span><strong>ボタンの見た目</strong>——黒い細い枠の中に 9×9 の状態色ブロック。カーソルを合わせると外枠が白に変わります。</span></li></ul>
+<div class="callout"><strong>クールダウンは右クリックだけです</strong>。右クリックはレシピ表をまるごと作り直す必要があるので，左クリックは状態を変えるだけなら何回でも押せます。</div></section>
+<section class="page-section" id="state"><h2><span class="num">03</span>4つの状態</h2><p>ボタンの色がそのままレシピの現在の状態です。4つの色が分かれば，この機能のすべてが理解できます。</p>
+<div class="table-wrap"><table><thead><tr><th>色</th><th>状態</th><th>意味</th></tr></thead><tbody><tr><td>緑</td><td>正常</td><td>レシピは残っており，普通に合成できます</td></tr><tr><td>オレンジ</td><td>削除予定</td><td>すでにマーク済み。再読み込み後に消えます。今はまだ合成できます</td></tr><tr><td>赤</td><td>削除済み</td><td>すでに消えていて，レシピの位置にはマスクが残っています</td></tr><tr><td>青</td><td>復元予定</td><td>復元をマーク済み。再読み込み後に戻ります。今はまだ合成できません</td></tr></tbody></table></div>
+<p>オレンジは「まだ効いていない」，赤は「すでに効いている」です。クリック前に確認しましょう。</p>
+<details><summary>カーソルを合わせると次にどうなるか表示されます</summary><p>ボタンのツールチップに現在の状態，再読み込み後の状態，左クリックで何に変わるか，右クリックで何をするかが記載されます。</p>
+<div class="example"><span class="label">ツールチップ内容</span><p>クリックで状態を切り替え / 現在の状態：削除予定 · まだ合成できます / 再読み込み後：削除済み · 参考表示のみ / 左クリックで：正常 · 合成可能 に切り替わる / 右クリックで再読み込み（3秒クールダウン）</p></div></details></section>
+<section class="page-section" id="cmd"><h2><span class="num">04</span>コマンドで操作する</h2><p>ボタンを使いたくない場合は，サーバーにも対応するコマンドがあります。</p>
+<div class="table-wrap"><table><thead><tr><th>コマンド</th><th>作用</th></tr></thead><tbody><tr><td><span class="inline-code">/jeicrecipe remove &lt;レシピID&gt;</span></td><td>レシピ1件を削除予定にマーク</td></tr><tr><td><span class="inline-code">/jeicrecipe restore &lt;レシピID&gt;</span></td><td>削除マークを取り消し</td></tr><tr><td><span class="inline-code">/jeicrecipe list</span></td><td>削除済みのレシピを一覧表示</td></tr></tbody></table></div>
+<div class="callout warn"><strong>コマンド自体では再読み込みは走りません</strong>。データパックの再読み込みはプレイヤーを切断するため，スクリプトを先に書き，削除は次の再読み込みで反映されます。応答が再読み込みを促してくれます。</div>
+<p>応答に出る <span class="inline-code">ALREADY_REMOVED</span> と <span class="inline-code">NOT_REMOVED</span> は冪等な結果で，エラーではありません。同じコマンドを繰り返すと当然に出る結果です。</p></section>
+<section class="page-section" id="how"><h2><span class="num">05</span>実際の流れ</h2><div class="flow"><div class="flow-node"><b>マーク</b>クリエイティブモード＋OP で左クリック，またはコマンド</div><div class="flow-arrow">→</div><div class="flow-node"><b>スクリプト作成</b>サーバーが KubeJS の削除スクリプトを自動生成</div><div class="flow-arrow">→</div><div class="flow-node"><b>再読み込み</b>ボタンを右クリック，またはサーバーの再読み込みを実行</div><div class="flow-arrow">→</div><div class="flow-node"><b>反映</b>レシピが消え，JEI に赤い枠が残る</div></div>
+<p>この一連の情報は2か所に保存されます：</p>
+<div class="table-wrap"><table><thead><tr><th>ファイル</th><th>保存される内容</th></tr></thead><tbody><tr><td><span class="inline-code">config/jei_command/removed_recipes.json</span></td><td>削除スナップショット（レシピの完全なデータ）</td></tr><tr><td><span class="inline-code">kubejs/server_scripts/jeic_removals_generated_do_not_edit_a7f3c9/jeic_removals.js</span></td><td>生成された1行1件の削除スクリプト</td></tr></tbody></table></div>
+<div class="callout warn"><strong>あのスクリプトのフォルダ名が長いのはわざとです</strong>。<span class="inline-code">do_not_edit</span> が入っているのは手滑りを防ぐため。編集しても次の再読み込みで上書きされます。</div>
+<p>もう1点。<strong>非表示にできるけど非表示にすべきでないレシピは優先的に保護</strong>されます。表示ルールで既に隠したレシピは，この機能では「削除予定」として扱われません。</p></section>
+        <footer class="page-footer"><span>JEI Commands · 機能ガイド</span><span>現在のソースに基づいて執筆 · 実際の挙動はサーバー設定に従います</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

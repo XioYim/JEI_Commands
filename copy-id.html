@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Alt 复制 ID · JEI Commands 功能指南</title>
+  <link rel="stylesheet" href="assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/copy-id.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/copy-id.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/copy-id.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/copy-id.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/copy-id.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/copy-id.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/copy-id.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>功能指南</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="章节导航">
+        <a href="index.html">总览</a><a href="introduction.html">介绍与安装</a><a href="quick-start.html">玩家入门</a><a href="open-page.html">打开配方页</a><a href="copy-id.html" aria-current="page">复制 ID</a><a href="tooltip.html">Tooltip 管理</a><a href="category.html">分类管理</a><a href="visibility.html">可见性规则</a><a href="info-page.html">信息页编写</a><a href="fuel.html">燃料管理</a><a href="effect.html">药水效果</a><a href="recipe-remove.html">配方移除</a><a href="arcane-anvil.html">奥术铁砧</a><a href="commands.html">指令速查</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="打开章节导航">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">02 / COPY ID</span><h1>Alt 复制 ID。</h1><p>按住 Alt 悬停物品，完整 ID 自动进剪贴板。</p><div class="tags"><span class="tag">客户端功能</span><span class="tag">默认关闭</span><span class="tag">需要手动开启</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>本页目录</h2><ol><a href="#use">怎么用</a><a href="#toggle">开关在哪</a><a href="#where-use">什么时候用得上</a></ol><p class="toc-note">每页都标明谁能用、什么时候生效、和原版 JEI 的区别。</p></nav>
+      <article>
+        <section class="page-section" id="use"><h2><span class="num">01</span>怎么用</h2><ul class="rules"><li><span class="n">1</span><span><strong>打开开关</strong>。<span class="inline-code">/jeicopyid on</span>，或者在 <span class="inline-code">/jeic</span> 配置界面里打开。</span></li><li><span class="n">2</span><span><strong>在 JEI 里悬停</strong>任意物品或流体，鼠标停在上面别动。</span></li><li><span class="n">3</span><span><strong>按住 Alt</strong>。这时候物品 ID 就复制好了。</span></li><li><span class="n">4</span><span><strong>直接粘贴</strong>。聊天框里 Ctrl+V 就是完整的 <span class="inline-code">命名空间:物品ID</span>。</span></li></ul>
+<div class="example"><span class="label">结果</span><p>复制出来的是 <span class="inline-code">minecraft:diamond</span> 这种完整格式，带命名空间，直接能用在指令或者 KubeJS 脚本里。</p></div>
+<div class="callout good"><strong>只有你自己能用</strong>。这是纯客户端功能，开关状态存你本机，不会影响别人。</div></section>
+<section class="page-section" id="toggle"><h2><span class="num">02</span>开关在哪</h2><div class="table-wrap"><table><thead><tr><th>指令</th><th>作用</th></tr></thead><tbody><tr><td><span class="inline-code">/jeicopyid</span></td><td>看当前是开还是关</td></tr><tr><td><span class="inline-code">/jeicopyid on</span></td><td>打开</td></tr><tr><td><span class="inline-code">/jeicopyid off</span></td><td>关掉</td></tr><tr><td><span class="inline-code">/jeicopyid toggle</span></td><td>切换</td></tr></tbody></table></div>
+<p>也可以在 <span class="inline-code">/jeic</span> 配置界面的「功能合集」分组里找到「Alt 复制 ID」，点一下就切换，<strong>立即生效</strong>。</p>
+<p>开关存在 <span class="inline-code">config/jei_copy_id.toml</span>，重启游戏还在。想给别人一键配置的话，改这个文件就行。</p>
+<div class="flow"><div class="flow-node"><b>打开开关</b><span class="inline-code">/jeicopyid on</span> 或配置界面点一下</div><div class="flow-arrow">→</div><div class="flow-node"><b>悬停物品</b>JEI 界面里或背包里都行</div><div class="flow-arrow">→</div><div class="flow-node"><b>按住 Alt</b>ID 进剪贴板</div><div class="flow-arrow">→</div><div class="flow-node"><b>粘贴使用</b>聊天框 Ctrl+V</div></div></section>
+<section class="page-section" id="where-use"><h2><span class="num">03</span>什么时候用得上</h2><div class="grid-3"><div class="mini-card"><b>写指令</b><span>给服主发求助消息时，附上准确 ID，省得对方猜。</span></div><div class="mini-card"><b>做脚本</b><span>写 KubeJS 或者数据包时需要精确 ID，复制粘贴比手打快。</span></div><div class="mini-card"><b>配 JEI</b><span>配置界面里加物品时，需要填 ID 才能加进去。</span></div><div class="mini-card"><b>报 bug</b><span>给作者反馈问题时附上 ID，定位问题快得多。</span></div><div class="mini-card"><b>做地图</b><span>开创造模式拿指令时，直接复制省事。</span></div><div class="mini-card"><b>查资料</b><span>查 wiki 或者搜攻略时需要英文 ID。</span></div></div>
+<div class="callout"><strong>它还能用在流体上</strong>。JEI 里悬停流体，按住 Alt 一样能复制流体 ID。</div></section>
+        <footer class="page-footer"><span>JEI Commands · 功能指南</span><span>基于当前源码整理 · 具体行为以你的服务器配置为准</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="assets/guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>비전 대장간 요약 · JEI Commands 기능 가이드</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/arcane-anvil.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/arcane-anvil.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/arcane-anvil.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/arcane-anvil.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/arcane-anvil.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/arcane-anvil.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/arcane-anvil.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>기능 안내서</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="챕터 탐색">
+        <a href="index.html">개요</a><a href="introduction.html">소개와 설치</a><a href="quick-start.html">시작하기</a><a href="open-page.html">레시피 페이지 열기</a><a href="copy-id.html">ID 복사</a><a href="tooltip.html">Tooltip 관리</a><a href="category.html">카테고리 관리</a><a href="visibility.html">가시성 규칙</a><a href="info-page.html">정보 페이지 작성</a><a href="fuel.html">연료 관리</a><a href="effect.html">물약 효과</a><a href="recipe-remove.html">레시피 제거</a><a href="arcane-anvil.html" aria-current="page">비전 대장간</a><a href="commands.html">명령어 요약</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="챕터 탐색 열기">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">10 / ARCANE ANVIL</span><h1>비전 대장간 요약.</h1><p>아이언 매직 유저를 위한 8페이지 요약표. 업그레이드 경로를 한 번에 정리.</p><div class="tags"><span class="tag">아이언 매직 필요</span><span class="tag">1.20.1이 기능 제일 많음</span><span class="tag">8페이지 카테고리</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>이 페이지의 목차</h2><ol><a href="#what">이 기능이 뭐 하는 건데</a><a href="#pages">8페이지 뭐가 들어있냐면</a><a href="#proxy">프록시 스위치</a><a href="#require">사용 조건</a></ol><p class="toc-note">각 페이지는 누가 쓸 수 있는지, 언제 적용되는지, 기본 JEI와 어떻게 다른지 알려줍니다.</p></nav>
+      <article>
+        <section class="page-section" id="what"><h2><span class="num">01</span>이 기능이 뭐 하는 건데</h2><p>아이언 매직의 비전 대장간 업그레이드 시스템은 복잡합니다: 잉크가 몇 레벨인지, 스크롤이 몇 레벨인지, 업그레이드 구슬로 어떤 속성을 붙일 수 있는지, 장비끼리 서로 수리되는지…… 정품 레시피 페이지 뒤지다 지치죠.</p>
+<p>이 기능은 대장간에 <strong>요약 페이지</strong>를 붙여서, 「이거 다음 레벨로 어떻게 올리냐」를 바로 보여줍니다.</p>
+<div class="grid-3"><div class="mini-card"><b>페이지 넘김 절약</b><span>카테고리 탭 8개로 업그레이드 방식별로 나눠둬서, 정품 대장간 페이지에서 하나씩 찾을 필요 없음.</span></div><div class="mini-card"><b>레벨 계산 절약</b><span>각 칸에 무슨 잉크, 무슨 스크롤로 몇 레벨인지 바로 적혀 있음.</span></div><div class="mini-card"><b>역방향 조회</b><span>장비에 U 누르면 어떤 스크롤과 장비가 지원하는지 바로 보임.</span></div></div></section>
+<section class="page-section" id="pages"><h2><span class="num">02</span>8페이지 뭐가 들어있냐면</h2><p>요약 페이지는 탭 하나 아래에 있는 8개 카테고리입니다.</p>
+<div class="table-wrap"><table><thead><tr><th>페이지</th><th>내용</th></tr></thead><tbody><tr><td>잉크 페이지 ×5</td><td>다섯 종류 잉크 각각 한 페이지, 각 잉크로 스크롤을 몇 레벨까지 올릴 수 있는지</td></tr><tr><td>반지 &amp; 전 스크롤 시리즈</td><td>주문을 반지에 어떻게 붙이는지, 레벨별 스크롤이 어떻게 생겼는지</td></tr><tr><td>업그레이드 구슬 &amp; 호환 장비</td><td>어떤 업그레이드 구슬이 어떤 장비에 어떤 속성을 붙여주는지</td></tr><tr><td>서로 지원하는 장비 &amp; 스크롤</td><td>역방향 조회: 장비나 스크롤에 U 눌러서 무엇을 지원하는지 확인</td></tr></tbody></table></div>
+<details><summary>잉크 페이지 사용법</summary><p>칸에 적힌 건 「한 단계 낮은 같은 주문 스크롤에 이 잉크를 발라서 비전 대장간에서 1레벨 올린다」입니다. 즉 업그레이드는 <strong>한 단계씩 쌓아서</strong> 올라가고, 2레벨 스크롤은 1레벨 스크롤에 잉크를 발라서 만들어야 합니다.</p>
+<p>탭 순서가 그냥 있는 게 아니라 — <strong>이미 획득한 업그레이드 산출물이 첫 칸에 먼저 뜹니다</strong>, 레시피 더미에서 찾을 필요 없도록.</p></details>
+<details><summary>반지 페이지 사용법</summary><p>큰 칸은 빈 반지 + 9개 학파 샘플 반지(샘플 반지는 텍스처만 있고 효과는 0이라 실제 능력은 없고, 그냥 생김만 보기 위한 거).</p>
+<p>칸 안에서 모든 레벨의 스크롤이 순환해서 표시됩니다. 주문이랑 연결되면 <strong>좌클릭 R로 요약 페이지에서 그 반지를 볼 수 있어요</strong>.</p>
+<p>규칙은 간단합니다: 아무 종속 반지 + 아무 레벨 스크롤 = 해당 주문으로 바인딩, 레벨 +1. 기존 바인딩은 덮어써짐.</p></details>
+<details><summary>지원 페이지(역방향 조회) 사용법</summary><p><strong>이게 제일 편한 페이지</strong>입니다. 스크롤이나 장비를 들고 U 누르면 바로 지원 페이지로 점프.</p>
+<p>지원 관계는 <strong>실제 대장간 레시피</strong>에서 읽어온 거라, 하드코딩된 게 아닙니다. 장비를 조회하면 주문별로 묶여서 같은 주문의 레벨별 스크롤이 같이 뜨고, 스크롤을 조회하면 장비마다 각자 칸이 나뉩니다.</p>
+<div class="callout"><strong>손상된 장비, 이미 마법 부여된 장비도 조회 가능</strong>. 아이템 ID로 찾기 때문에 장비에 붙어있는 주문 데이터는 영향 안 줍니다.</div></details></section>
+<section class="page-section" id="proxy"><h2><span class="num">03</span>프록시 스위치</h2><p>요약 페이지가 생겼는데 정품 대장간 레시피 페이지가 오히려 거슬릴 때가 있죠. 프록시 스위치가 둘이 어떻게 같이 있을지 정해줍니다.</p>
+<div class="table-wrap"><table><thead><tr><th>상태</th><th>정품 페이지</th><th>요약 페이지</th></tr></thead><tbody><tr><td>끄기</td><td>정상 표시</td><td>그냥 쓸 수 있음, 정품 페이지와 병존</td></tr><tr><td>켜기</td><td><strong>숨겨짐</strong></td><td>정상 표시</td></tr><tr><td>켜기 + 제거</td><td><strong>숨겨지고, 다음 실행 때 등록 안 됨</strong></td><td>정상 표시</td></tr></tbody></table></div>
+<p><span class="inline-code">/jeic</span> 설정 화면에서 클릭하면 됩니다. <strong>좌클릭</strong>은 스위치 상태, <strong>우클릭</strong>은 표시 모드 전환(하이라이트 / 단독 표시).</p>
+<div class="grid-2"><div class="mini-card"><b>하이라이트 모드</b><span>요약 페이지가 다루는 레시피가 정품 페이지에서 하이라이트돼서 비교하기 편함.</span></div><div class="mini-card"><b>단독 표시 모드</b><span>요약 페이지가 다루는 레시피만 보여주고 나머진 다 숨겨서 화면이 깔끔.</span></div></div>
+<div class="callout"><strong>「켜기 + 제거」는 다음 실행 때에야 완전히 적용</strong>됩니다. JEI가 레시피를 등록하는 순간에 막아야 정품 페이지가 먼저 한 번 등록해버려서 버퍼링이 생기지 않습니다.</div>
+<p>설정 파일은 <span class="inline-code">config/jei_command/jei_arcane_anvil_page.toml</span>이고, 필드 세 개: <span class="inline-code">proxy</span>, <span class="inline-code">remove_registered</span>, <span class="inline-code">display_mode</span>.</p></section>
+<section class="page-section" id="require"><h2><span class="num">04</span>사용 조건</h2><ul class="rules"><li><span class="n">1</span><span><strong>아이언 매직(Iron's Spellbooks) 설치 필수</strong>. 없으면 이 8페이지가 아예 존재하지 않고, 다른 기능은 정상 동작.</span></li><li><span class="n">2</span><span><strong>1.20.1이 기능이 제일 많고</strong>, 1.21.1 버전 라인은 아직 채워가는 중.</span></li><li><span class="n">3</span><span><strong>아이언 매직 버전이 맞아야 함</strong>. 어떤 버전은 레시피 데이터 구조가 달라서 탭이 안 만들어질 수 있음.</span></li></ul>
+<div class="callout"><strong>요약 페이지는 요약 페이지로 완전히 표현할 수 있는 것만 보여줍니다</strong>. 「추가 잉크」 「혼합 주문 반지」 「복수 재료 업그레이드」 같은 레시피는 정품 페이지에 남고, 숨겨지지 않습니다 — 양쪽 다 안 보이면 더 나쁘니까.</div>
+<p>한 가지 더 있는 케이스: 레시피 데이터 자체가 손상돼서 JEI가 빨간 「이 레시피는 깨졌습니다」만 그릴 수 있을 때가 있어요. 이런 깨진 레시피는 「켜기」 상태에서 같이 숨겨집니다. 어차피 두 페이지 어디서도 안 보이기 때문입니다.</p></section>
+        <footer class="page-footer"><span>JEI Commands · 기능 안내서</span><span>현재 소스를 기준으로 정리 · 실제 동작은 서버 설정에 따릅니다</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

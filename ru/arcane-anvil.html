@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Шпаргалка по арканной наковальне · Гайд по JEI Commands</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/arcane-anvil.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/arcane-anvil.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/arcane-anvil.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/arcane-anvil.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/arcane-anvil.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/arcane-anvil.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/arcane-anvil.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>РУКОВОДСТВО</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="Навигация по разделам">
+        <a href="index.html">Обзор</a><a href="introduction.html">Описание и установка</a><a href="quick-start.html">Быстрый старт</a><a href="open-page.html">Открыть страницу рецепта</a><a href="copy-id.html">Копирование ID</a><a href="tooltip.html">Управление Tooltip</a><a href="category.html">Управление категориями</a><a href="visibility.html">Правила видимости</a><a href="info-page.html">Страницы информации</a><a href="fuel.html">Управление топливом</a><a href="effect.html">Эффекты зелий</a><a href="recipe-remove.html">Удаление рецептов</a><a href="arcane-anvil.html" aria-current="page">Арканная наковальня</a><a href="commands.html">Сводка команд</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="Открыть навигацию по разделам">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">10 / ARCANE ANVIL</span><h1>Шпаргалка по арканной наковальне.</h1><p>Шпаргалка на 8 страниц для игроков Iron's Spellbooks: сразу видно все пути прокачки.</p><div class="tags"><span class="tag">Нужен Iron's Spellbooks</span><span class="tag">На 1.20.1 всё есть</span><span class="tag">8 страниц</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>На этой странице</h2><ol><a href="#what">Зачем эта штука</a><a href="#pages">Что на восьми страницах</a><a href="#proxy">Переключатель прокси</a><a href="#require">Что нужно</a></ol><p class="toc-note">На каждой странице указано, кто может использовать функцию, когда она действует и чем отличается от ванильного JEI.</p></nav>
+      <article>
+        <section class="page-section" id="what"><h2><span class="num">01</span>Зачем эта штука</h2><p>Система прокачки арканной наковальни в Iron's Spellbooks мудрёная: сколько уровней чернил, сколько уровней свитка, какие статы добавляет шар улучшения, чинится ли броня друг другом… Листать ванильные страницы рецептов до тошноты.</p>
+<p>Функция делает для наковальни набор <strong>шпаргалок</strong> и прямо показывает, «как довести это до следующего уровня».</p>
+<div class="grid-3"><div class="mini-card"><b>Не надо листать</b><span>8 вкладок категорий, разбитых по способу прокачки — не надо искать по одной в ванильной странице наковальни.</span></div><div class="mini-card"><b>Не надо считать уровни</b><span>В каждой ячейке сразу написано, какие чернила и какой свиток и до какого уровня.</span></div><div class="mini-card"><b>Обратный поиск</b><span>Нажми U на броне — сразу видно, какие свитки и какая броня её поддерживают.</span></div></div></section>
+<section class="page-section" id="pages"><h2><span class="num">02</span>Что на восьми страницах</h2><p>Шпаргалка — это 8 категорий внутри одной вкладки.</p>
+<div class="table-wrap"><table><thead><tr><th>Страница</th><th>Содержимое</th></tr></thead><tbody><tr><td>Чернила ×5</td><td>По странице на каждый вид чернил: на сколько уровней поднимает свиток</td></tr><tr><td>Кольца и все свитки</td><td>Как привязать заклинание к кольцу и как выглядят свитки разных уровней</td></tr><tr><td>Шары улучшения и совместимая броня</td><td>Какие шары улучшения какие статы добавляют какой броне</td></tr><tr><td>Взаимная поддержка брони и свитков</td><td>Обратный поиск: нажми U на броню или свиток — видно, кого они поддерживают</td></tr></tbody></table></div>
+<details><summary>Как пользоваться страницей чернил</summary><p>В ячейке написано «возьми свиток того же заклинания на уровень ниже, добавь эти чернила, подними на 1 уровень на арканной наковальне». То есть уровни <strong>нарастают по одному</strong>: свиток 2-го уровня получается из свитка 1-го плюс чернила.</p>
+<p>Порядок вкладок не случаен — <strong>уже полученные улучшения попадают в первую ячейку</strong>, не надо искать среди кучи рецептов.</p></details>
+<details><summary>Как пользоваться страницей колец</summary><p>Большой слот — пустое кольцо и 9 колец-образцов по школам (у образцов только текстура, бонус 0 и никакого эффекта — чисто посмотреть на вид).</p>
+<p>В ячейке по очереди показываются свитки всех уровней. После привязки <strong>нажми R — и кольцо появится в шпаргалке</strong>.</p>
+<p>Правило простое: любое кольцо аффинити + свиток любого уровня = заклинание привязано, уровень +1. Старая привязка перезаписывается.</p></details>
+<details><summary>Как пользоваться страницей поддержки (обратный поиск)</summary><p><strong>Это самая простая страница</strong>. Возьми свиток или броню, нажми U — и попадёшь прямо на страницу поддержки.</p>
+<p>Данные о поддержке берутся из <strong>настоящих рецептов наковальни</strong>, а не вписаны вручную. Смотришь броню — сгруппировано по заклинанию, и свитки всех уровней рядом; смотришь свиток — у каждой брони своя ячейка.</p>
+<div class="callout"><strong>Повреждённая и зачарованная броня тоже находится</strong>. Поиск идёт по ID предмета и не зависит от заклинания на самой броне.</div></details></section>
+<section class="page-section" id="proxy"><h2><span class="num">03</span>Переключатель прокси</h2><p>Шпаргалка готова, и иногда ванильная страница наковальни начинает мешать. Переключатель решает, как им ужиться.</p>
+<div class="table-wrap"><table><thead><tr><th>Состояние</th><th>Ванильная страница</th><th>Шпаргалка</th></tr></thead><tbody><tr><td>Выключено</td><td>Показывается как обычно</td><td>Работает как раньше, просто рядом с ванильной страницей</td></tr><tr><td>Включено</td><td><strong>Прячется</strong></td><td>Показывается как обычно</td></tr><tr><td>Включено и удаление</td><td><strong>Прячется и при следующем запуске больше не регистрируется</strong></td><td>Показывается как обычно</td></tr></tbody></table></div>
+<p>Переключается в экране <span class="inline-code">/jeic</span>. <strong>Левая кнопка</strong> — вкл/выкл, <strong>правая</strong> — режим показа (подсветка / только своё).</p>
+<div class="grid-2"><div class="mini-card"><b>Режим подсветки</b><span>Рецепты, которые покрывает шпаргалка, подсвечиваются на ванильной странице — удобно сверять.</span></div><div class="mini-card"><b>Режим «только своё»</b><span>Показываются только рецепты, покрытые шпаргалкой, остальные скрыты — интерфейс чистый.</span></div></div>
+<div class="callout"><strong>«Включено и удаление» в полную силу вступает только при следующем запуске</strong>. Нужно перехватить момент регистрации рецептов, иначе ванильная страница зарегистрируется первой и начнёт подтормаживать.</div>
+<p>Файл настроек — <span class="inline-code">config/jei_command/jei_arcane_anvil_page.toml</span>, в нём три поля: <span class="inline-code">proxy</span>, <span class="inline-code">remove_registered</span>, <span class="inline-code">display_mode</span>.</p></section>
+<section class="page-section" id="require"><h2><span class="num">04</span>Что нужно</h2><ul class="rules"><li><span class="n">1</span><span><strong>Обязательно нужен Iron's Spellbooks</strong>. Без него этих 8 страниц просто не будет, остальное работает как обычно.</span></li><li><span class="n">2</span><span><strong>На 1.20.1 всё работает полностью</strong>, ветка 1.21.1 ещё допиливается.</span></li><li><span class="n">3</span><span><strong>Версия Iron's Spellbooks должна подходить</strong>. В некоторых версиях структура данных рецептов другая, и вкладки не создаются.</span></li></ul>
+<div class="callout"><strong>Шпаргалка показывает только то, что может выразить целиком</strong>. Рецепты вроде «дополнительные чернила», «смешанные заклинания на кольце» и «улучшение из нескольких ингредиентов» остаются на ванильной странице и не прячутся — если не показывать их вообще, выйдет хуже.</div>
+<p>Бывает и так: в данных самого рецепта дыра, и JEI рисует красное «рецепт сломан». Такие битые рецепты тоже прячутся в режиме «Включено» — на обеих страницах они всё равно не показываются.</p></section>
+        <footer class="page-footer"><span>JEI Commands · Руководство</span><span>Составлено по текущему исходному коду · реальное поведение зависит от настроек сервера</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

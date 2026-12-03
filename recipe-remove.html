@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>配方移除 · JEI Commands 功能指南</title>
+  <link rel="stylesheet" href="assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/recipe-remove.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/recipe-remove.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/recipe-remove.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/recipe-remove.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/recipe-remove.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/recipe-remove.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/recipe-remove.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>功能指南</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="章节导航">
+        <a href="index.html">总览</a><a href="introduction.html">介绍与安装</a><a href="quick-start.html">玩家入门</a><a href="open-page.html">打开配方页</a><a href="copy-id.html">复制 ID</a><a href="tooltip.html">Tooltip 管理</a><a href="category.html">分类管理</a><a href="visibility.html">可见性规则</a><a href="info-page.html">信息页编写</a><a href="fuel.html">燃料管理</a><a href="effect.html">药水效果</a><a href="recipe-remove.html" aria-current="page">配方移除</a><a href="arcane-anvil.html">奥术铁砧</a><a href="commands.html">指令速查</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="打开章节导航">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">09 / RECIPE REMOVE</span><h1>配方移除。</h1><p>在游戏里点一下，就把某条配方从整个服务器删掉。</p><div class="tags"><span class="tag">需要 KubeJS</span><span class="tag">需要 OP 2</span><span class="tag">创造模式</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>本页目录</h2><ol><a href="#idea">它做什么</a><a href="#button">界面上的按钮</a><a href="#state">四种状态</a><a href="#cmd">用指令操作</a><a href="#how">实际流程</a></ol><p class="toc-note">每页都标明谁能用、什么时候生效、和原版 JEI 的区别。</p></nav>
+      <article>
+        <section class="page-section" id="idea"><h2><span class="num">01</span>它做什么</h2><p>这个功能把「改配方」从「改数据包 + 重启服务器」变成了「在游戏里点一下」。服主在创造模式打开 JEI，对不想让玩家合成的配方点一下，那条配方就消失了。</p>
+<div class="grid-2"><div class="mini-card"><b>真的删掉</b><span>配方从玩家的合成列表里消失，不是藏起来那么简单。</span></div><div class="mini-card"><b>自动写脚本</b><span>JEI Commands 会生成一份 KubeJS 脚本，永久生效，不依赖手动维护。</span></div><div class="mini-card"><b>实时看到</b><span>被删的配方在 JEI 里留个灰色遮罩，让你知道自己删了什么。</span></div><div class="mini-card"><b>能反悔</b><span>再点一下就恢复，脚本也跟着重写。</span></div></div>
+<div class="callout warn"><strong>这个功能需要 KubeJS</strong>。没装的话按钮不会出现，指令也会报「找不到配方」。</div></section>
+<section class="page-section" id="button"><h2><span class="num">02</span>界面上的按钮</h2><p>在 JEI 的配方页上，每条配方右上角会出现一个 13×13 的小按钮。这个按钮只有<strong>创造模式 + OP 2 权限</strong>的玩家能看到。</p>
+<div class="mock-panel"><div class="mock-head"><b>配方按钮</b><span>右上角</span></div><div class="mock-rows"><div class="mock-row" style="--c:#3FB950;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">木棍配方</span><span class="mock-track"><span class="mock-fill" style="--gradient:linear-gradient(90deg,#3FB950,#3FB950)"></span><span class="mock-seg" title="正常"></span></span><span class="mock-pct">绿</span></div><div class="mock-row" style="--c:#E3802A;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">钻石配方</span><span class="mock-track"><span class="mock-fill" style="--gradient:linear-gradient(90deg,#E3802A,#E3802A)"></span><span class="mock-seg" title="待移除"></span></span><span class="mock-pct">橙</span></div><div class="mock-row" style="--c:#D24B3E;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">铁块配方</span><span class="mock-track"><span class="mock-fill" style="--gradient:linear-gradient(90deg,#D24B3E,#D24B3E)"></span><span class="mock-seg" title="已移除"></span></span><span class="mock-pct">红</span></div></div></div>
+<ul class="rules"><li><span class="n">1</span><span><strong>左键</strong>——切换这条配方的移除状态。</span></li><li><span class="n">2</span><span><strong>右键</strong>——执行重载，让刚才的改动真正生效。有 3 秒冷却。</span></li><li><span class="n">3</span><span><strong>按钮外观</strong>——黑色细框套一个 9×9 的状态色块，悬停时外框变白。</span></li></ul>
+<div class="callout"><strong>左键没有冷却，右键才有</strong>。因为右键要重建整张配方表，左键只是改个状态，随便点。</div></section>
+<section class="page-section" id="state"><h2><span class="num">03</span>四种状态</h2><p>按钮的颜色就是这条配方现在的状态。搞懂四个颜色，就懂了这个功能的全部。</p>
+<div class="table-wrap"><table><thead><tr><th>颜色</th><th>状态</th><th>什么意思</th></tr></thead><tbody><tr><td>绿</td><td>正常</td><td>配方还在，能正常合成</td></tr><tr><td>橙</td><td>待移除</td><td>已经标记了，重载之后会消失；现在还能合成</td></tr><tr><td>红</td><td>已移除</td><td>已经没了，配方位置留个遮罩标记</td></tr><tr><td>蓝</td><td>待恢复</td><td>已经标记恢复，重载之后会回来；现在还不能合成</td></tr></tbody></table></div>
+<p>橙色是「还没生效」，红色是「已经生效」。看清楚再点。</p>
+<details><summary>鼠标悬停会告诉你接下来会怎样</summary><p>按钮的提示会写清楚当前状态、重载后的状态、左键会切到什么、右键做什么。</p>
+<div class="example"><span class="label">提示内容</span><p>点击切换状态 / 当前状态：待移除 · 仍可合成 / 重载后：已移除 · 仅供查阅 / 左键切换为：正常 · 可合成 / 右键执行重载（3 秒冷却）</p></div></details></section>
+<section class="page-section" id="cmd"><h2><span class="num">04</span>用指令操作</h2><p>不想点按钮的话，服务端也有对应指令。</p>
+<div class="table-wrap"><table><thead><tr><th>指令</th><th>作用</th></tr></thead><tbody><tr><td><span class="inline-code">/jeicrecipe remove &lt;配方ID&gt;</span></td><td>标记移除某条配方</td></tr><tr><td><span class="inline-code">/jeicrecipe restore &lt;配方ID&gt;</span></td><td>取消移除</td></tr><tr><td><span class="inline-code">/jeicrecipe list</span></td><td>列出已移除的配方</td></tr></tbody></table></div>
+<div class="callout warn"><strong>指令本身不触发重载</strong>。重载数据包会踢人，所以脚本先写好，移除在下次重载生效。回执会提醒你执行重载。</div>
+<p>回执里的 <span class="inline-code">ALREADY_REMOVED</span>、<span class="inline-code">NOT_REMOVED</span> 是幂等结果，不是故障——重复执行同一条指令本来就是这个结果。</p></section>
+<section class="page-section" id="how"><h2><span class="num">05</span>实际流程</h2><div class="flow"><div class="flow-node"><b>标记</b>创造模式 + OP，点左键或用指令</div><div class="flow-arrow">→</div><div class="flow-node"><b>写脚本</b>服务端自动写 KubeJS 移除脚本</div><div class="flow-arrow">→</div><div class="flow-node"><b>重载</b>右键按钮或执行服务器重载</div><div class="flow-arrow">→</div><div class="flow-node"><b>生效</b>配方消失，JEI 里留红框标记</div></div>
+<p>整个过程存档在两个地方：</p>
+<div class="table-wrap"><table><thead><tr><th>文件</th><th>存什么</th></tr></thead><tbody><tr><td><span class="inline-code">config/jei_command/removed_recipes.json</span></td><td>移除快照（配方的完整数据）</td></tr><tr><td><span class="inline-code">kubejs/server_scripts/jeic_removals_generated_do_not_edit_a7f3c9/jeic_removals.js</span></td><td>生成的一行一条移除脚本</td></tr></tbody></table></div>
+<div class="callout warn"><strong>那个脚本目录名是故意起这么长的</strong>，带 <span class="inline-code">do_not_edit</span> 就是防手滑。改它会被下次重载覆盖掉。</div>
+<p>还有一点：<strong>能藏住但不该藏的配方会被优先保护</strong>。如果你已经用可见性规则藏了某条配方，这个功能不会再把它当成「待移除」处理。</p></section>
+        <footer class="page-footer"><span>JEI Commands · 功能指南</span><span>基于当前源码整理 · 具体行为以你的服务器配置为准</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="assets/guide.js"></script>
+</body>
+</html>

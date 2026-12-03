@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Alt로 ID 복사 · JEI Commands 기능 가이드</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/copy-id.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/copy-id.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/copy-id.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/copy-id.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/copy-id.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/copy-id.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/copy-id.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>기능 안내서</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="챕터 탐색">
+        <a href="index.html">개요</a><a href="introduction.html">소개와 설치</a><a href="quick-start.html">시작하기</a><a href="open-page.html">레시피 페이지 열기</a><a href="copy-id.html" aria-current="page">ID 복사</a><a href="tooltip.html">Tooltip 관리</a><a href="category.html">카테고리 관리</a><a href="visibility.html">가시성 규칙</a><a href="info-page.html">정보 페이지 작성</a><a href="fuel.html">연료 관리</a><a href="effect.html">물약 효과</a><a href="recipe-remove.html">레시피 제거</a><a href="arcane-anvil.html">비전 대장간</a><a href="commands.html">명령어 요약</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="챕터 탐색 열기">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">02 / COPY ID</span><h1>Alt로 ID 복사.</h1><p>Alt 누른 채 아이템에 올리면, 풀 ID가 클립보드로 복사됩니다.</p><div class="tags"><span class="tag">클라이언트 기능</span><span class="tag">기본 꺼짐</span><span class="tag">수동으로 켜야 함</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>이 페이지의 목차</h2><ol><a href="#use">사용법</a><a href="#toggle">스위치 위치</a><a href="#where-use">언제 쓰냐면</a></ol><p class="toc-note">각 페이지는 누가 쓸 수 있는지, 언제 적용되는지, 기본 JEI와 어떻게 다른지 알려줍니다.</p></nav>
+      <article>
+        <section class="page-section" id="use"><h2><span class="num">01</span>사용법</h2><ul class="rules"><li><span class="n">1</span><span><strong>스위치 켜기</strong>. <span class="inline-code">/jeicopyid on</span>, 아니면 <span class="inline-code">/jeic</span> 설정 화면에서 켜세요.</span></li><li><span class="n">2</span><span><strong>JEI에서 올리기</strong>. 아이템이나 유체 아무거나, 마우스를 올려놓고 가만히.</span></li><li><span class="n">3</span><span><strong>Alt 누르기.</strong> 그 순간 아이템 ID가 복사됩니다.</span></li><li><span class="n">4</span><span><strong>그대로 붙여넣기</strong>. 채팅창에서 Ctrl+V 하면 완전한 <span class="inline-code">네임스페이스:아이템ID</span>가 나옵니다.</span></li></ul>
+<div class="example"><span class="label">결과</span><p>복사되는 건 <span class="inline-code">minecraft:diamond</span> 같은 완전한 형식이고, 네임스페이스가 붙어 있어서 명령어나 KubeJS 스크립트에 바로 쓸 수 있습니다.</p></div>
+<div class="callout good"><strong>본인만 쓸 수 있어요</strong>. 순수 클라이언트 기능이라 스위치 상태는 내 컴퓨터에 저장되고, 남한테는 영향 없습니다.</div></section>
+<section class="page-section" id="toggle"><h2><span class="num">02</span>스위치 위치</h2><div class="table-wrap"><table><thead><tr><th>명령어</th><th>용도</th></tr></thead><tbody><tr><td><span class="inline-code">/jeicopyid</span></td><td>지금 켜져 있는지 꺼져 있는지 확인</td></tr><tr><td><span class="inline-code">/jeicopyid on</span></td><td>켜기</td></tr><tr><td><span class="inline-code">/jeicopyid off</span></td><td>끄기</td></tr><tr><td><span class="inline-code">/jeicopyid toggle</span></td><td>토글</td></tr></tbody></table></div>
+<p><span class="inline-code">/jeic</span> 설정 화면의 「기능 모음」 그룹에서 「Alt로 ID 복사」를 찾고 클릭하면 토글됩니다. <strong>즉시 적용</strong>.</p>
+<p>스위치는 <span class="inline-code">config/jei_copy_id.toml</span>에 저장되고, 게임을 껐다 켜도 유지됩니다. 남한테 한 번에 세팅해 주고 싶으면 이 파일을 건드리면 됩니다.</p>
+<div class="flow"><div class="flow-node"><b>스위치 켜기</b><span class="inline-code">/jeicopyid on</span> 또는 설정 화면에서 클릭</div><div class="flow-arrow">→</div><div class="flow-node"><b>아이템에 올리기</b>JEI 화면에서도 인벤토리에서도 됨</div><div class="flow-arrow">→</div><div class="flow-node"><b>Alt 누르기</b>ID가 클립보드로 복사됨</div><div class="flow-arrow">→</div><div class="flow-node"><b>붙여넣어서 사용</b>채팅창에서 Ctrl+V</div></div></section>
+<section class="page-section" id="where-use"><h2><span class="num">03</span>언제 쓰냐면</h2><div class="grid-3"><div class="mini-card"><b>명령어 쓰기</b><span>서버주한테 도움 요청할 때 정확한 ID 같이 보내면 상대가 추측 안 해도 됨.</span></div><div class="mini-card"><b>스크립트 짜기</b><span>KubeJS나 데이터팩 쓸 때 정확한 ID가 필요하니까 복붙이 타이핑보다 빠름.</span></div><div class="mini-card"><b>JEI 설정</b><span>설정 화면에서 아이템 추가할 때 ID를 입력해야 넣을 수 있음.</span></div><div class="mini-card"><b>버그 리포트</b><span>제작자한테 피드백할 때 ID 첨부하면 원인 찾기가 훨씬 빠름.</span></div><div class="mini-card"><b>맵 만들기</b><span>크리에이티브에서 명령어 받을 때 복사하면 편함.</span></div><div class="mini-card"><b>자료 찾기</b><span>위키 보거나 공략 검색할 때 영어 ID가 필요.</span></div></div>
+<div class="callout"><strong>유체에도 쓸 수 있어요</strong>. JEI에서 유체에 Alt 누르면 똑같이 유체 ID가 복사됩니다.</div></section>
+        <footer class="page-footer"><span>JEI Commands · 기능 안내서</span><span>현재 소스를 기준으로 정리 · 실제 동작은 서버 설정에 따릅니다</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

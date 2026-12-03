@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Быстрый старт для игроков · Гайд по JEI Commands</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/quick-start.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/quick-start.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/quick-start.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/quick-start.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/quick-start.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/quick-start.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/quick-start.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>РУКОВОДСТВО</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="Навигация по разделам">
+        <a href="index.html">Обзор</a><a href="introduction.html">Описание и установка</a><a href="quick-start.html" aria-current="page">Быстрый старт</a><a href="open-page.html">Открыть страницу рецепта</a><a href="copy-id.html">Копирование ID</a><a href="tooltip.html">Управление Tooltip</a><a href="category.html">Управление категориями</a><a href="visibility.html">Правила видимости</a><a href="info-page.html">Страницы информации</a><a href="fuel.html">Управление топливом</a><a href="effect.html">Эффекты зелий</a><a href="recipe-remove.html">Удаление рецептов</a><a href="arcane-anvil.html">Арканная наковальня</a><a href="commands.html">Сводка команд</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="Открыть навигацию по разделам">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">00 / QUICK START</span><h1>Быстрый старт.</h1><p>Три команды, и через минуту ты кидаешь ссылки на рецепты в чат.</p><div class="tags"><span class="tag">Доступно любому игроку</span><span class="tag">Права не нужны</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>На этой странице</h2><ol><a href="#three">Три главные команды</a><a href="#in-chat">Кликабельная ссылка в чат</a><a href="#where">Где брать ID</a></ol><p class="toc-note">На каждой странице указано, кто может использовать функцию, когда она действует и чем отличается от ванильного JEI.</p></nav>
+      <article>
+        <section class="page-section" id="three"><h2><span class="num">01</span>Три главные команды</h2><p>У JEI Commands одна самая частая задача: <strong>открыть нужную страницу JEI</strong>, не перерывая инвентарь. На эти три команды приходится девяносто процентов случаев.</p>
+<div class="table-wrap"><table><thead><tr><th>Команда</th><th>Что открывает</th><th>Пример</th></tr></thead><tbody><tr><td>/jeiitemr</td><td>Как делается этот предмет (страница рецепта)</td><td><span class="inline-code">/jeiitemr minecraft:diamond</span></td></tr><tr><td>/jeiitemu</td><td>Для чего этот предмет (страница применений)</td><td><span class="inline-code">/jeiitemu minecraft:diamond</span></td></tr><tr><td>/jeiiteme</td><td>Описание этого эффекта зелья</td><td><span class="inline-code">/jeiiteme minecraft:speed</span></td></tr></tbody></table></div>
+<p>ID предметов запоминать не надо. Команда <strong>дописывает сама</strong> — набери <span class="inline-code">/jeiitemr minecraft:dia</span>, жми Tab, и JEI Commands допишет до <span class="inline-code">minecraft:diamond</span>.</p>
+<div class="example"><span class="label">На практике</span><p>Спросили, где взять алмазы — ответь <span class="inline-code">/jeiitemr minecraft:diamond</span>, и у него сразу откроется верстак.</p></div>
+<div class="callout good">Эти три команды <strong>доступны любому игроку</strong>, OP не нужен. Админу тоже пригодится, но вкуснее врубить автопоказ через командный блок или <span class="inline-code">tellraw</span>.</div></section>
+<section class="page-section" id="in-chat"><h2><span class="num">02</span>Кликабельная ссылка в чат</h2><p>Саму команду можно засунуть прямо в сообщение — клик по ней её выполнит. Для туториалов, квестовых подсказок и гайдов для новичков самое то.</p>
+<div class="example"><span class="label">Синтаксис tellraw</span><p>В командном блоке или в <span class="inline-code">/tellraw @a</span> пиши <span class="inline-code">{"text":"Нажми, чтобы посмотреть, откуда берутся алмазы","clickEvent":{"action":"run_command","value":"/jeiitemr minecraft:diamond"}}</span></p></div>
+<p>Кликнул по тексту — открылась страница рецепта, работает так же, как обычная команда. Админам это отличный помощник для новичков.</p>
+<details><summary>Открыть конкретную вкладку категории</summary><p>Если у предмета несколько категорий рецептов, добавь после команды аргумент <span class="inline-code">category</span> — и попадёшь сразу на нужную вкладку.</p>
+<div class="example"><span class="label">С категорией</span><p><span class="inline-code">/jeiitemr minecraft:diamond category minecraft:smithing</span></p></div>
+<p>Не помнишь ID категорий? Открой нужную вкладку в JEI — там видно полный ID. Или глянь <span class="inline-code">/jeicategory list</span>, там все категории.</p></details></section>
+<section class="page-section" id="where"><h2><span class="num">03</span>Где брать ID</h2><p>Не знаешь ID предмета? JEI Commands подсказал два способа.</p>
+<div class="grid-2"><div class="mini-card"><b>Взять из JEI</b><span>Найди предмет в поиске JEI, наведи на него курсор, зажми Alt — ID скопируется в буфер обмена.</span></div><div class="mini-card"><b>Взять из инвентаря</b><span>Перетащи предмет в чат — ID подставится сам. Или зажми Alt над предметом.</span></div></div>
+<div class="callout">Копирование ID по Alt <strong>по умолчанию выключено</strong> — включай через <span class="inline-code">/jeicopyid on</span> или галочкой в <span class="inline-code">/jeic</span>. Подробности на странице «Копирование ID по Alt».</div>
+<div class="demo-card"><div><b>Дальше</b><span>Хочешь копнуть глубже — как открываются страницы и почему иногда ничего не происходит, — загляни на «Открыть страницы JEI».</span></div><a href="open-page.html">Открыть страницы JEI →</a></div></section>
+        <footer class="page-footer"><span>JEI Commands · Руководство</span><span>Составлено по текущему исходному коду · реальное поведение зависит от настроек сервера</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Alt to Copy ID · JEI Commands Feature Guide</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/copy-id.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/copy-id.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/copy-id.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/copy-id.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/copy-id.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/copy-id.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/copy-id.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>FEATURE GUIDE</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="Chapter navigation">
+        <a href="index.html">Overview</a><a href="introduction.html">Intro &amp; Install</a><a href="quick-start.html">Getting Started</a><a href="open-page.html">Open Recipe Page</a><a href="copy-id.html" aria-current="page">Copy ID</a><a href="tooltip.html">Tooltip Management</a><a href="category.html">Category Management</a><a href="visibility.html">Visibility Rules</a><a href="info-page.html">Info Pages</a><a href="fuel.html">Fuel Management</a><a href="effect.html">Potion Effects</a><a href="recipe-remove.html">Recipe Removal</a><a href="arcane-anvil.html">Arcane Anvil</a><a href="commands.html">Command Reference</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="Open chapter navigation">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">02 / COPY ID</span><h1>Alt to copy IDs.</h1><p>Hold Alt over an item and its full ID lands in your clipboard.</p><div class="tags"><span class="tag">Client side</span><span class="tag">Off by default</span><span class="tag">Turn it on yourself</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>On this page</h2><ol><a href="#use">How to use it</a><a href="#toggle">Where the toggle is</a><a href="#where-use">When it comes in handy</a></ol><p class="toc-note">Every page states who can use it, when it takes effect, and how it differs from vanilla JEI.</p></nav>
+      <article>
+        <section class="page-section" id="use"><h2><span class="num">01</span>How to use it</h2><ul class="rules"><li><span class="n">1</span><span><strong>Turn it on.</strong> <span class="inline-code">/jeicopyid on</span>, or flip it in the <span class="inline-code">/jeic</span> config screen.</span></li><li><span class="n">2</span><span><strong>Hover anything in JEI</strong> — an item or a fluid — and keep the mouse there.</span></li><li><span class="n">3</span><span><strong>Hold Alt.</strong> The item ID is copied right then.</span></li><li><span class="n">4</span><span><strong>Paste it.</strong> Ctrl+V in the chat box gives you the full <span class="inline-code">namespace:item ID</span>.</span></li></ul>
+<div class="example"><span class="label">Result</span><p>What you get is the full form, like <span class="inline-code">minecraft:diamond</span>, namespace included, ready to drop into a command or a KubeJS script.</p></div>
+<div class="callout good"><strong>Only you can use it.</strong> It is purely client side, and the toggle is stored on your machine, so it never affects anyone else.</div></section>
+<section class="page-section" id="toggle"><h2><span class="num">02</span>Where the toggle is</h2><div class="table-wrap"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><span class="inline-code">/jeicopyid</span></td><td>Shows whether it is on or off</td></tr><tr><td><span class="inline-code">/jeicopyid on</span></td><td>Turns it on</td></tr><tr><td><span class="inline-code">/jeicopyid off</span></td><td>Turns it off</td></tr><tr><td><span class="inline-code">/jeicopyid toggle</span></td><td>Switches it</td></tr></tbody></table></div>
+<p>You can also find "Alt to copy ID" in the "Feature Bundle" group of the <span class="inline-code">/jeic</span> config screen. One click toggles it and it <strong>takes effect immediately</strong>.</p>
+<p>The toggle is stored in <span class="inline-code">config/jei_copy_id.toml</span> and survives restarts. If you want to hand someone a ready-made setup, edit that file.</p>
+<div class="flow"><div class="flow-node"><b>Turn it on</b><span class="inline-code">/jeicopyid on</span>, or one click in the config screen</div><div class="flow-arrow">→</div><div class="flow-node"><b>Hover an item</b>Works in JEI or in your inventory</div><div class="flow-arrow">→</div><div class="flow-node"><b>Hold Alt</b>The ID goes to your clipboard</div><div class="flow-arrow">→</div><div class="flow-node"><b>Paste it</b>Ctrl+V in the chat box</div></div></section>
+<section class="page-section" id="where-use"><h2><span class="num">03</span>When it comes in handy</h2><div class="grid-3"><div class="mini-card"><b>Writing commands</b><span>When you ask a server owner for help, include the exact ID and nobody has to guess.</span></div><div class="mini-card"><b>Writing scripts</b><span>KubeJS scripts and datapacks need exact IDs. Copy and paste beats typing by hand.</span></div><div class="mini-card"><b>Setting up JEI</b><span>Adding items in the config screen needs an ID before the item shows up.</span></div><div class="mini-card"><b>Reporting bugs</b><span>Include the ID when you report a problem and the author finds it much faster.</span></div><div class="mini-card"><b>Getting commands</b><span>In creative mode you need the give command anyway — copying saves the typing.</span></div><div class="mini-card"><b>Looking things up</b><span>Wikis and guides want the English ID.</span></div></div>
+<div class="callout"><strong>It works on fluids too.</strong> Hover a fluid in JEI, hold Alt, and you copy the fluid ID the same way.</div></section>
+        <footer class="page-footer"><span>JEI Commands · Feature Guide</span><span>Written from the current source · actual behaviour depends on your server config</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Fuel Control · JEI Commands Feature Guide</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/fuel.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/fuel.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/fuel.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/fuel.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/fuel.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/fuel.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/fuel.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>FEATURE GUIDE</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="Chapter navigation">
+        <a href="index.html">Overview</a><a href="introduction.html">Intro &amp; Install</a><a href="quick-start.html">Getting Started</a><a href="open-page.html">Open Recipe Page</a><a href="copy-id.html">Copy ID</a><a href="tooltip.html">Tooltip Management</a><a href="category.html">Category Management</a><a href="visibility.html">Visibility Rules</a><a href="info-page.html">Info Pages</a><a href="fuel.html" aria-current="page">Fuel Management</a><a href="effect.html">Potion Effects</a><a href="recipe-remove.html">Recipe Removal</a><a href="arcane-anvil.html">Arcane Anvil</a><a href="commands.html">Command Reference</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="Open chapter navigation">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">07 / FUEL</span><h1>Fuel control.</h1><p>Change how long fuels burn, and hide the fuel entries you never want to see.</p><div class="tags"><span class="tag">Server authoritative burn values</span><span class="tag">Client side display filter</span><span class="tag">Two separate things</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>On this page</h2><ol><a href="#split">Two different things</a><a href="#burn">Change a burn time</a><a href="#hide">Hide fuel entries</a><a href="#export">Export the fuel table</a></ol><p class="toc-note">Every page states who can use it, when it takes effect, and how it differs from vanilla JEI.</p></nav>
+      <article>
+        <section class="page-section" id="split"><h2><span class="num">01</span>Two different things</h2><p>There are two independent fuel features. One controls the <strong>actual burn time in game</strong> (the server decides), the other controls <strong>what shows up on the JEI page</strong> (display only).</p>
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>Affects</th><th>Lives on</th><th>File</th></tr></thead><tbody><tr><td>Custom burn time</td><td>How long it really burns</td><td>Server</td><td><span class="inline-code">jei_burn_times.toml</span></td></tr><tr><td>Fuel page display filter</td><td>Only what you see in JEI</td><td>Client</td><td><span class="inline-code">jei_fuel_hide.toml</span></td></tr></tbody></table></div>
+<div class="callout warn"><strong>Hiding something from the page does not change its burn time.</strong> Hide coal blocks from the fuel page and they still burn for 1600 tick. That is exactly why the two features live in separate files.</div></section>
+<section class="page-section" id="burn"><h2><span class="num">02</span>Change a burn time</h2><p>Some vanilla fuels do not fit your server's pace — say you want scrap buckets to burn, but only briefly. Change it in the config screen.</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>Open the <span class="inline-code">/jeic</span> config screen</strong> and find the fuel control group.</span></li><li><span class="n">2</span><span><strong>Click "＋ Add / Look Up Item"</strong> and pick an item to use as fuel.</span></li><li><span class="n">3</span><span><strong>Enter the burn time.</strong> The unit is tick — 20 tick is one second, so 1600 tick is 80 seconds.</span></li><li><span class="n">4</span><span><strong>Click save.</strong> The server receives it and broadcasts it to everyone.</span></li></ul>
+<div class="example"><span class="label">Tick conversion</span><p>1 second = 20 tick · 1 minute = 1200 tick · coal 1600 tick = 80 seconds · wood 300 tick = 15 seconds</p></div>
+<div class="callout"><strong>You can compare them on the JEI fuel page.</strong> Hover a fuel and the tooltip reads "Server burn value: 1600 tick (local: 300), the server value wins".</div>
+<p>After editing the server config, run <span class="inline-code">/jeireload server</span> to push a fresh snapshot out to everyone.</p></section>
+<section class="page-section" id="hide"><h2><span class="num">03</span>Hide fuel entries</h2><p>Some fuels (random scraps and offcuts, mostly) you simply never want to see in JEI. Hide them.</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>Same config screen</strong>, in the fuel control group.</span></li><li><span class="n">2</span><span><strong>Click "＋ Add / Look Up Item"</strong> to add it to the list.</span></li><li><span class="n">3</span><span><strong>Toggle the state</strong>: Showing → Hidden.</span></li><li><span class="n">4</span><span><strong>You can also set a threshold</strong> — only fuels below a given burn time get hidden, which clears out every bit of junk fuel in one go.</span></li></ul>
+<div class="callout good"><strong>Purely local.</strong> Only the fuel page you see in JEI changes, everyone else is unaffected.</div></section>
+<section class="page-section" id="export"><h2><span class="num">04</span>Export the fuel table</h2><p>Want every burn value on the server, or just a copy for your backups? Export it.</p>
+<div class="example"><span class="label">Command</span><p><span class="inline-code">/jeiexport fuel</span> → exports to <span class="inline-code">fuel_values.txt</span>, sorted from lowest burn value to highest.</p></div>
+<p>When it is done, chat gets a message with a "click to copy the export path" link that copies the file location.</p>
+<details><summary>You can export from the GUI too</summary><p><span class="inline-code">/jeic</span> → "Feature Bundle" group → "Export fuel burn times". Same behaviour as the command, and it copies the path for you too.</p></details></section>
+        <footer class="page-footer"><span>JEI Commands · Feature Guide</span><span>Written from the current source · actual behaviour depends on your server config</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

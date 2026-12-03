@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Копирование ID по Alt · Гайд по JEI Commands</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/copy-id.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/copy-id.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/copy-id.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/copy-id.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/copy-id.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/copy-id.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/copy-id.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>РУКОВОДСТВО</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="Навигация по разделам">
+        <a href="index.html">Обзор</a><a href="introduction.html">Описание и установка</a><a href="quick-start.html">Быстрый старт</a><a href="open-page.html">Открыть страницу рецепта</a><a href="copy-id.html" aria-current="page">Копирование ID</a><a href="tooltip.html">Управление Tooltip</a><a href="category.html">Управление категориями</a><a href="visibility.html">Правила видимости</a><a href="info-page.html">Страницы информации</a><a href="fuel.html">Управление топливом</a><a href="effect.html">Эффекты зелий</a><a href="recipe-remove.html">Удаление рецептов</a><a href="arcane-anvil.html">Арканная наковальня</a><a href="commands.html">Сводка команд</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="Открыть навигацию по разделам">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">02 / COPY ID</span><h1>Копирование ID по Alt.</h1><p>Зажми Alt над предметом — полный ID сам улетит в буфер обмена.</p><div class="tags"><span class="tag">Клиентская функция</span><span class="tag">По умолчанию выключено</span><span class="tag">Включается вручную</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>На этой странице</h2><ol><a href="#use">Как пользоваться</a><a href="#toggle">Где тумблер</a><a href="#where-use">Когда пригождается</a></ol><p class="toc-note">На каждой странице указано, кто может использовать функцию, когда она действует и чем отличается от ванильного JEI.</p></nav>
+      <article>
+        <section class="page-section" id="use"><h2><span class="num">01</span>Как пользоваться</h2><ul class="rules"><li><span class="n">1</span><span><strong>Включи тумблер</strong>. <span class="inline-code">/jeicopyid on</span> или галочка в экране <span class="inline-code">/jeic</span>.</span></li><li><span class="n">2</span><span><strong>Наведи курсор</strong> в JEI на любой предмет или жидкость и не двигай мышь.</span></li><li><span class="n">3</span><span><strong>Зажми Alt</strong>. В этот момент ID предмета копируется.</span></li><li><span class="n">4</span><span><strong>Просто вставь</strong>. Ctrl+V в чате — и там полный <span class="inline-code">namespace:ID предмета</span>.</span></li></ul>
+<div class="example"><span class="label">Результат</span><p>Копируется полный вид вроде <span class="inline-code">minecraft:diamond</span>, с namespace — можно сразу вставлять в команды и скрипты KubeJS.</p></div>
+<div class="callout good"><strong>Только для тебя</strong>. Чисто клиентская штука: состояние тумблера живёт на твоём компе и ни на кого не влияет.</div></section>
+<section class="page-section" id="toggle"><h2><span class="num">02</span>Где тумблер</h2><div class="table-wrap"><table><thead><tr><th>Команда</th><th>Действие</th></tr></thead><tbody><tr><td><span class="inline-code">/jeicopyid</span></td><td>Показать, включён или выключен</td></tr><tr><td><span class="inline-code">/jeicopyid on</span></td><td>Включить</td></tr><tr><td><span class="inline-code">/jeicopyid off</span></td><td>Выключить</td></tr><tr><td><span class="inline-code">/jeicopyid toggle</span></td><td>Переключить</td></tr></tbody></table></div>
+<p>Ещё можно в экране <span class="inline-code">/jeic</span> найти группу «Общие функции» → «Alt и копирование ID» и кликнуть — <strong>сработает сразу</strong>.</p>
+<p>Состояние лежит в <span class="inline-code">config/jei_copy_id.toml</span> и переживает перезапуск игры. Хочешь раздать готовую настройку — правь этот файл.</p>
+<div class="flow"><div class="flow-node"><b>Включи тумблер</b><span class="inline-code">/jeicopyid on</span> или клик в настройках</div><div class="flow-arrow">→</div><div class="flow-node"><b>Наведи курсор</b>В JEI или в инвентаре — без разницы</div><div class="flow-arrow">→</div><div class="flow-node"><b>Зажми Alt</b>ID в буфере обмена</div><div class="flow-arrow">→</div><div class="flow-node"><b>Вставь</b>Ctrl+V в чате</div></div></section>
+<section class="page-section" id="where-use"><h2><span class="num">03</span>Когда пригождается</h2><div class="grid-3"><div class="mini-card"><b>Пишешь команды</b><span>Пишешь админу просьбу о помощи — приложи точный ID, чтобы он не гадал.</span></div><div class="mini-card"><b>Пишешь скрипты</b><span>Для KubeJS или датапака нужен точный ID — копировать быстрее, чем набирать руками.</span></div><div class="mini-card"><b>Настраиваешь JEI</b><span>Чтобы добавить предмет в настройках, надо вписать его ID.</span></div><div class="mini-card"><b>Пишешь баг-репорт</b><span>Когда жалуешься автору — приложи ID, и проблему найдут намного быстрее.</span></div><div class="mini-card"><b>Строишь карту</b><span>Берёшь блоки в творческом режиме — проще скопировать.</span></div><div class="mini-card"><b>Ищешь инфу</b><span>Для вики и гайдов нужен английский ID.</span></div></div>
+<div class="callout"><strong>Работает и с жидкостями</strong>. Наведи курсор на жидкость в JEI, зажми Alt — ID жидкости скопируется так же.</div></section>
+        <footer class="page-footer"><span>JEI Commands · Руководство</span><span>Составлено по текущему исходному коду · реальное поведение зависит от настроек сервера</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Знакомство и установка · Гайд по JEI Commands</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/introduction.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/introduction.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/introduction.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/introduction.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/introduction.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/introduction.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/introduction.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>РУКОВОДСТВО</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="Навигация по разделам">
+        <a href="index.html">Обзор</a><a href="introduction.html" aria-current="page">Описание и установка</a><a href="quick-start.html">Быстрый старт</a><a href="open-page.html">Открыть страницу рецепта</a><a href="copy-id.html">Копирование ID</a><a href="tooltip.html">Управление Tooltip</a><a href="category.html">Управление категориями</a><a href="visibility.html">Правила видимости</a><a href="info-page.html">Страницы информации</a><a href="fuel.html">Управление топливом</a><a href="effect.html">Эффекты зелий</a><a href="recipe-remove.html">Удаление рецептов</a><a href="arcane-anvil.html">Арканная наковальня</a><a href="commands.html">Сводка команд</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="Открыть навигацию по разделам">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">00 / INTRODUCTION</span><h1>Знакомство и установка.</h1><p>Сначала разберись, где оно стоит, какую версию ставить и что нужно в комплекте. Потом и ставь.</p><div class="tags"><span class="tag">1.20.1 Forge</span><span class="tag">1.21.1 NeoForge</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>На этой странице</h2><ol><a href="#what">Что это такое</a><a href="#versions">Версии и зависимости</a><a href="#install">Как ставить</a><a href="#roles">Что делает клиент, а что сервер</a></ol><p class="toc-note">На каждой странице указано, кто может использовать функцию, когда она действует и чем отличается от ванильного JEI.</p></nav>
+      <article>
+        <section class="page-section" id="what"><h2><span class="num">01</span>Что это такое</h2><p>JEI Commands — не новый браузер предметов, а мод, который цепляется к [JEI](https://modrinth.com/mod/jei). Поставил — и в чате пишешь команду, которая открывает нужную страницу JEI. Плюс есть экран настроек, где можно переделать поведение JEI под свой сервер.</p>
+<div class="grid-3"><div class="mini-card"><b>Для игроков</b><span>Одна команда открывает страницу рецепта — не надо листать JEI в поисках.</span></div><div class="mini-card"><b>Для админов</b><span>Скрывать рецепты по прогрессу, писать описания к предметам, выкидывать ненужные рецепты.</span></div><div class="mini-card"><b>Для авторов сборок</b><span>Всё через экран настроек, а не через ручную правку кучи JSON.</span></div></div>
+<div class="callout warn"><strong>Он не заменяет JEI</strong>. Всё в JEI Commands построено на JEI API — без JEI не сработает вообще ничего.</div></section>
+<section class="page-section" id="versions"><h2><span class="num">02</span>Версии и зависимости</h2><div class="table-wrap"><table><thead><tr><th>Версия игры</th><th>Загрузчик</th><th>Ветка репозитория</th><th>Примечание</th></tr></thead><tbody><tr><td>1.20.1</td><td>Forge</td><td><span class="inline-code">1.20.1</span></td><td>Стабильно, интерфейс и функций больше всего</td></tr><tr><td>1.21.1</td><td>NeoForge</td><td><span class="inline-code">1.21.1</span></td><td>Новая ветка, часть связок с другими модами допиливается</td></tr></tbody></table></div>
+<p>Бери ту ветку версий, на которой играешь, и jar из неё. <strong>Не пихай jar от 1.20.1 в 1.21.1</strong> — загрузчик не оценит.</p>
+<div class="grid-2"><div class="mini-card"><b>JEI (обязательно)</b><span>Ставится и на клиент, и на сервер. С версии 19.76 нужен ещё <span class="inline-code">mezz_config</span>.</span></div><div class="mini-card"><b>JEED (по желанию)</b><span>Just Enough Effect Descriptions. Нужен, если хочешь страницу с описанием эффектов и управление ими.</span></div><div class="mini-card"><b>KubeJS (по желанию)</b><span>Нужен для удаления рецептов. JEI Commands сам напишет скрипт и отдаст его KubeJS.</span></div><div class="mini-card"><b>Iron's Spellbooks (по желанию)</b><span>Нужен только ради страниц арканной наковальни, и то под определённые версии.</span></div></div>
+<div class="callout"><strong>На сервере JEI можно не ставить</strong>. JEI — чисто клиентский мод с интерфейсом, серверу хватает самого JEI Commands, чтобы зарегистрировать команды и синхронизировать состояние. Но чтобы игроки могли открывать страницы рецептов, JEI на клиенте всё равно нужен.</div></section>
+<section class="page-section" id="install"><h2><span class="num">03</span>Как ставить</h2><ul class="rules"><li><span class="n">1</span><span><strong>Ставь загрузчик</strong>. На 1.20.1 — Forge подходящей версии, на 1.21.1 — NeoForge подходящей версии.</span></li><li><span class="n">2</span><span><strong>На клиент ставь JEI</strong>, версия должна совпадать с версией игры. После JEI 19.76 добавь ещё <span class="inline-code">mezz_config</span>.</span></li><li><span class="n">3</span><span><strong>На клиент ставь jar JEI Commands</strong> — качай из Releases нужную тебе ветку.</span></li><li><span class="n">4</span><span><strong>JEED ставь, если надо</strong>. Только когда нужны страница описаний эффектов и скрытие/отключение эффектов.</span></li><li><span class="n">5</span><span><strong>На сервер ставь jar JEI Commands</strong>. Без JEI сервер запустится и так.</span></li><li><span class="n">6</span><span><strong>KubeJS ставь, если надо</strong>. Только ради удаления рецептов, и на клиенте, и на сервере.</span></li></ul>
+<div class="example"><span class="label">Папка выглядит так</span><p><span class="inline-code">mods/jei-19.76.0.0.jar</span> · <span class="inline-code">mods/mezz_config-…jar</span> · <span class="inline-code">mods/jei_commands-…jar</span> · опционально <span class="inline-code">mods/jeed-…jar</span></p></div>
+<div class="callout good">Поставил — заходи в игру, введи <span class="inline-code">/jeic</span> и жми Enter. Если экран настроек открылся — всё встало правильно. Не открылся — скорее всего JEI не установлен или версия не та.</div></section>
+<section class="page-section" id="roles"><h2><span class="num">04</span>Что делает клиент, а что сервер</h2><p>Если понимаешь, что лежит у тебя на компе, а что на сервере, отпадает куча вопросов из серии «у других есть, а у меня нет».</p>
+<div class="table-wrap"><table><thead><tr><th>Функция</th><th>Где живёт</th><th>Кто решает</th></tr></thead><tbody><tr><td>Открыть страницу рецепта / применений</td><td>Клиент</td><td>Команду шлёт сервер, выполняет клиент</td></tr><tr><td>Alt и копирование ID</td><td>Клиент</td><td>Видно только тебе</td></tr><tr><td>Скрытие Tooltip</td><td>Клиент</td><td>Видно только тебе</td></tr><tr><td>Скрытие и порядок категорий</td><td>Клиент</td><td>Видно только тебе</td></tr><tr><td>Правила видимости</td><td>Сервер</td><td>Решает сервер, у всех одинаково</td></tr><tr><td>Описания на странице информации</td><td>Сервер</td><td>Решает сервер, у всех одинаково</td></tr><tr><td>Время горения топлива</td><td>Сервер</td><td>Решает сервер, у всех одинаково</td></tr><tr><td>Отключение эффектов зелий</td><td>Сервер</td><td>Решает сервер, у всех одинаково</td></tr><tr><td>Удаление рецептов</td><td>Сервер</td><td>Решает сервер, у всех одинаково</td></tr></tbody></table></div>
+<div class="callout">Запомни одно: <strong>прятать и менять свой интерфейс — дело клиента; прятать от других и менять правила — дело сервера.</strong></div></section>
+        <footer class="page-footer"><span>JEI Commands · Руководство</span><span>Составлено по текущему исходному коду · реальное поведение зависит от настроек сервера</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

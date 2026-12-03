@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>정보 페이지 작성 · JEI Commands 기능 가이드</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/info-page.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/info-page.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/info-page.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/info-page.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/info-page.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/info-page.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/info-page.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>기능 안내서</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="챕터 탐색">
+        <a href="index.html">개요</a><a href="introduction.html">소개와 설치</a><a href="quick-start.html">시작하기</a><a href="open-page.html">레시피 페이지 열기</a><a href="copy-id.html">ID 복사</a><a href="tooltip.html">Tooltip 관리</a><a href="category.html">카테고리 관리</a><a href="visibility.html">가시성 규칙</a><a href="info-page.html" aria-current="page">정보 페이지 작성</a><a href="fuel.html">연료 관리</a><a href="effect.html">물약 효과</a><a href="recipe-remove.html">레시피 제거</a><a href="arcane-anvil.html">비전 대장간</a><a href="commands.html">명령어 요약</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="챕터 탐색 열기">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">06 / INFO PAGE</span><h1>정보 페이지 작성.</h1><p>아이템에 직접 설명을 붙여서, JEI 정보 페이지에 원하는 내용을 보여주세요.</p><div class="tags"><span class="tag">서버가 최종 결정</span><span class="tag">세 가지 방식</span><span class="tag">월드 재접속 필요</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>이 페이지의 목차</h2><ol><a href="#what">정보 페이지가 뭐냐면</a><a href="#modes">세 가지 방식</a><a href="#howto">쓰는 법</a><a href="#hd">HD와의 관계</a></ol><p class="toc-note">각 페이지는 누가 쓸 수 있는지, 언제 적용되는지, 기본 JEI와 어떻게 다른지 알려줍니다.</p></nav>
+      <article>
+        <section class="page-section" id="what"><h2><span class="num">01</span>정보 페이지가 뭐냐면</h2><p>JEI에서 아이템마다 「Information」 페이지를 둘 수 있고, 모드 제작자가 적은 설명을 담는 곳입니다. JEI Commands는 <strong>어떤 아이템이든</strong> 내 설명을 붙일 수 있게 해줍니다. 다른 모드의 아이템도 포함해서요.</p>
+<p>대표적인 용도: 모드팩에 있는 커스텀 아이템에 획득 방법 설명을 쓰거나, 어떤 메커니즘에 한 줄 힌트를 붙이거나, 원작자의 설명을 자기 버전으로 바꾸는 거.</p>
+<div class="mock-panel"><div class="mock-head"><b>JEI 정보 페이지</b><span>예시</span></div><div class="mock-rows"><div class="mock-row" style="--c:#89b4fa;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">다이아몬드</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#a6adc8;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">이 모드팩에서는,</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#a6adc8;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">먼저 3장을 끝내야</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#a6adc8;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">「심연 탐험」퀘스트가 필요합니다.</span><span class="mock-track"></span><span class="mock-pct"></span></div></div></div></section>
+<section class="page-section" id="modes"><h2><span class="num">02</span>세 가지 방식</h2><p>아이템별 정보 페이지에 처리 방식을 하나 고를 수 있습니다. 방식을 바꿔도 써둔 텍스트는 안 지워지고, 언제든 다시 되돌릴 수 있어요.</p>
+<div class="table-wrap"><table><thead><tr><th>방식</th><th>효과</th><th>어울리는 상황</th></tr></thead><tbody><tr><td>숨기기</td><td>JEI에서 그 아이템의 정보 페이지가 안 보임</td><td>정품 설명이 길고 군더더기라 그냥 숨김</td></tr><tr><td>병존</td><td>원작자 설명은 그대로 두고, 내 건 뒤에 덧붙임</td><td>설명 보충, 원작자 내용은 안 건드림</td></tr><tr><td>덮어쓰기</td><td>내 설명만 보이고 원작자 설명은 안 보임</td><td>모드팩 전용 설명으로 완전히 교체</td></tr></tbody></table></div>
+<div class="callout good"><strong>설명 텍스트는 언제나 보존됩니다.</strong> 어떤 방식으로 바꿔도 써둔 텍스트는 <span class="inline-code">jei_info/</span> 디렉터리에 남아 있고, 상태를 바꾼다고 지워지지 않습니다.</div></section>
+<section class="page-section" id="howto"><h2><span class="num">03</span>쓰는 법</h2><ul class="rules"><li><span class="n">1</span><span><strong>게임 들어가서 <span class="inline-code">/jeic</span> 입력</strong>, 「정보 페이지 관리」 선택.</span></li><li><span class="n">2</span><span><strong>「＋ 추가/조회 아이템」 클릭</strong>해서 인벤토리에서 아이템 하나 고르기.</span></li><li><span class="n">3</span><span><strong>「＋ 줄 추가」 클릭</strong>하고 한 줄에 하나씩 쓰기. 빈 줄은 무시됨.</span></li><li><span class="n">4</span><span><strong>처리 방식 선택</strong>: 숨기기 / 병존 / 덮어쓰기.</span></li><li><span class="n">5</span><span><strong>저장 클릭.</strong></span></li></ul>
+<div class="callout warn"><strong>설명 텍스트는 월드에 다시 들어가야 보여요.</strong> 저장하면 화면에 「설명 텍스트는 월드 재접속이 필요합니다」라고 알려줍니다 — 진짜 재접속이 필요하고, 새로고침만으론 안 됩니다. 숨김 목록은 바로 적용됩니다.</div>
+<p>쓴 설명은 <span class="inline-code">config/jei_command/jei_info/</span> 디렉터리에 저장되고, 아이템당 json 파일 하나입니다. 상태는 <span class="inline-code">jeic_info_state.json</span>에 따로 저장됩니다.</p>
+<details><summary>파일 직접 고쳐도 됨</summary><p>디렉터리의 json은 아이템 하나당 하나고, 아이템 ID로 이름이 정해집니다. 고치고 저장하면 월드 재접속으로 적용.</p>
+<div class="callout">이 디렉터리의 파일은 <strong>파일 이름순으로 전부 합쳐서 로드</strong>되니까, 자기 파일을 끼워넣을 수는 있지만 다른 모드가 쓴 파일 이름이랑 겹치지 않게 주의.</div></details></section>
+<section class="page-section" id="hd"><h2><span class="num">04</span>HD와의 관계</h2><p>Healthy Diets(HD)도 JEI 정보 페이지에 뭔가 씁니다. JEI Commands랑 정해진 규칙으로 맞춰져 있어서 서로 안 부딪힙니다.</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>HD는 <span class="inline-code">hd_</span>로 시작하는 파일 이름으로 설명을 쓰고</strong>, JEI Commands는 이 작명 규칙을 알아봅니다.</span></li><li><span class="n">2</span><span><strong>HD의 「고정 해제」가 완전히 되돌릴 수 있는 이유</strong>는, JEI Commands가 <span class="inline-code">hd_</span>가 아닌 예전 파일들을 <span class="inline-code">jeic_custom.json</span> 하나로 합친 다음 원본을 지우기 때문.</span></li><li><span class="n">3</span><span><strong>HD는 저장 후 <span class="inline-code">/jeireload silent</span></strong>을 호출합니다 — 조용히 클라이언트 설정을 리로드. 이 명령어 동작은 고정돼서 바꿀 수 없습니다.</span></li><li><span class="n">4</span><span><strong>HD 말고 다른 거 추가하고 싶으면</strong> 설정 화면에서 평소대로 쓰면 되고, HD 파일이랑은 영향 없음.</span></li></ul>
+<div class="callout"><strong>양쪽 파일은 같이 있을 수 있습니다</strong>. HD는 <span class="inline-code">hd_*.json</span>을 관리하고, 내가 쓴 건 <span class="inline-code">jeic_custom.json</span>에 들어가서 로드 때 합쳐집니다.</div></section>
+        <footer class="page-footer"><span>JEI Commands · 기능 안내서</span><span>현재 소스를 기준으로 정리 · 실제 동작은 서버 설정에 따릅니다</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

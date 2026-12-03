@@ -1,63 +1,52 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JEI Commands · JEI를 더 편하게</title>
-<meta name="description" content="아이템을 어떻게 만드는지, 무엇에 쓰는지 알고 싶을 때 더 이상 찾아 헤맬 필요가 없습니다. 게임 안에서 명령어 하나로 레시피, 사용법, 효과를 바로 확인하세요. 서버 관리자는 전체 서버의 효과와 레시피를 관리할 수 있습니다.">
-<link rel="alternate" hreflang="zh-CN" href="../index.html">
-<link rel="alternate" hreflang="en" href="../en/index.html">
-<link rel="alternate" hreflang="zh-Hant" href="../zh-tw/index.html">
-<link rel="alternate" hreflang="ja" href="../ja/index.html">
-<link rel="alternate" hreflang="ko" href="../ko/index.html">
-<link rel="alternate" hreflang="ru" href="../ru/index.html">
-<link rel="alternate" hreflang="x-default" href="./index.html">
-<link rel="stylesheet" href="../assets/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>JEI Commands · 기능 가이드</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/index.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/index.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/index.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/index.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/index.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/index.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/index.html">
+  <!-- i18n alternates:end -->
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="brand">JEI Commands</div>
-    <label class="switch">언어
-      <select id="langSwitch" aria-label="Language">
-<option value="zh-CN">简体中文</option>
-<option value="en">English</option>
-<option value="zh-Hant">繁體中文</option>
-<option value="ja">日本語</option>
-<option value="ko" selected>한국어</option>
-<option value="ru">Русский</option>
-      </select>
-    </label>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>기능 안내서</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="챕터 탐색">
+        <a href="index.html" aria-current="page">개요</a><a href="introduction.html">소개와 설치</a><a href="quick-start.html">시작하기</a><a href="open-page.html">레시피 페이지 열기</a><a href="copy-id.html">ID 복사</a><a href="tooltip.html">Tooltip 관리</a><a href="category.html">카테고리 관리</a><a href="visibility.html">가시성 규칙</a><a href="info-page.html">정보 페이지 작성</a><a href="fuel.html">연료 관리</a><a href="effect.html">물약 효과</a><a href="recipe-remove.html">레시피 제거</a><a href="arcane-anvil.html">비전 대장간</a><a href="commands.html">명령어 요약</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="챕터 탐색 열기">☰</button>
+    </div>
   </header>
-  <div class="hero">
-    <span class="tag">JEI에 유용한 작은 명령어를 추가합니다</span>
-    <h1>JEI를 더 편하게</h1>
-    <p>아이템을 어떻게 만드는지, 무엇에 쓰는지 알고 싶을 때 더 이상 찾아 헤맬 필요가 없습니다. 게임 안에서 명령어 하나로 레시피, 사용법, 효과를 바로 확인하세요. 서버 관리자는 전체 서버의 효과와 레시피를 관리할 수 있습니다.</p>
-    <a class="cta" href="#features">기능 살펴보기</a>
-  </div>
-  <section id="features">
-    <h2>이런 기능이 있어요</h2>
-    <div class="grid">
-      <div class="card"><h3>레시피와 사용법 바로 열기</h3><p>아이템 이름을 입력하면 레시피(R) 또는 사용법(U) 페이지를 바로 엽니다. 카테고리도 지정할 수 있습니다.</p></div>
-      <div class="card"><h3>효과도 페이지로 확인</h3><p>JEED가 설치되어 있다면 효과를 입력해 설명 페이지를 열 수 있습니다. 위키를 찾을 필요가 없습니다.</p></div>
-      <div class="card"><h3>서버 관리자가 관리</h3><p>서버 명령어로 효과를 비활성화/복원하고 레시피를 제거/복원할 수 있습니다. 변경 사항은 모두에게 동기화됩니다.</p></div>
-      <div class="card"><h3>설정 변경 후 재시작 불필요</h3><p>서버는 /jeireload server, 자신의 클라이언트는 /jeireload를 사용하면 바로 적용됩니다.</p></div>
-      <div class="card"><h3>화면은 직접 정리</h3><p>카테고리, 효과, 정보 페이지를 숨길 수 있습니다. 다른 플레이어에게는 영향을 주지 않습니다.</p></div>
-      <div class="card"><h3>작은 편의 기능</h3><p>연료값 내보내기, 번역 누락 찾기, Alt로 아이템 ID 복사, 성가신 툴팁 줄 숨기기.</p></div>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">JEI COMMANDS / FEATURE GUIDE</span><h1>JEI Commands 기능 가이드.</h1><p>JEI의 검색, 숨기기, 설명, 레시피 관리를 전부 명령어와 설정 화면으로 옮겼습니다. 기능별로 읽어보세요: 플레이어는 어떻게 쓰고, 서버주는 어떻게 관리하고, 각 기능은 언제 적용되니까.</p><div class="tags"><span class="tag">Minecraft 1.20.1 / 1.21.1</span><span class="tag">Forge / NeoForge</span><span class="tag">7개 언어 인터페이스</span><span class="tag">MIT 라이선스</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>이 페이지의 목차</h2><ol></ol><p class="toc-note">각 페이지는 누가 쓸 수 있는지, 언제 적용되는지, 기본 JEI와 어떻게 다른지 알려줍니다.</p></nav>
+      <article>
+        <section class="page-section" id="map"><h2><span class="num">MAP</span>섹션 지도</h2><div class="chapter-grid"><a class="chapter ready" href="introduction.html"><span class="kicker">00 / INTRODUCTION</span><h3>소개와 설치</h3><p>이게 뭔지, 어떤 버전을 쓰는지, 뭐가 필요하고, 정품 JEI랑 관계가 뭔지.</p><span class="status">먼저 이 페이지 →</span></a><a class="chapter ready" href="quick-start.html"><span class="kicker">00 / QUICK START</span><h3>플레이어 입문</h3><p>자주 쓰는 명령어 3개, 1분 만에 단톡방에 레시피 링크 보내는 법.</p><span class="status">명령어부터 →</span></a><a class="chapter ready" href="open-page.html"><span class="kicker">01 / OPEN PAGE</span><h3>레시피 페이지 열기</h3><p>명령어로 JEI 레시피 페이지, 용도 페이지, 효과 설명 페이지를 바로 열기.</p><span class="status">사용법 보기 →</span></a><a class="chapter ready" href="copy-id.html"><span class="kicker">02 / COPY ID</span><h3>Alt로 ID 복사</h3><p>Alt 누른 채 아이템에 올리면, ID를 한 번에 복사.</p><span class="status">사용법 보기 →</span></a><a class="chapter ready" href="tooltip.html"><span class="kicker">03 / TOOLTIP</span><h3>Tooltip 관리</h3><p>이해 안 되는 그 줄, 아니면 아이템 툴팁 전체를 숨기기.</p><span class="status">사용법 보기 →</span></a><a class="chapter ready" href="category.html"><span class="kicker">04 / CATEGORY</span><h3>카테고리 관리</h3><p>안 쓰는 카테고리 탭 숨기고, 자주 쓰는 건 앞으로 당기기.</p><span class="status">사용법 보기 →</span></a><a class="chapter ready" href="visibility.html"><span class="kicker">05 / VISIBILITY</span><h3>가시성 규칙</h3><p>태그나 스코어보드 조건으로 JEI에 아이템이 보일지 결정.</p><span class="status">서버주 기능 →</span></a><a class="chapter ready" href="info-page.html"><span class="kicker">06 / INFO PAGE</span><h3>정보 페이지 작성</h3><p>아이템에 설명 쓰기. 숨기기 / 병존 / 덮어쓰기 세 가지 방식.</p><span class="status">서버주 기능 →</span></a><a class="chapter ready" href="fuel.html"><span class="kicker">07 / FUEL</span><h3>연료 관리</h3><p>연소 시간 바꾸고, 쓸모없는 연료 항목 숨기기.</p><span class="status">서버주 기능 →</span></a><a class="chapter ready" href="effect.html"><span class="kicker">08 / EFFECT</span><h3>물약 효과</h3><p>세 가지 강도: 나만 숨기기, 나만 보기, 전체 서버 차단.</p><span class="status">서버주 기능 →</span></a><a class="chapter ready" href="recipe-remove.html"><span class="kicker">09 / RECIPE REMOVE</span><h3>레시피 제거</h3><p>게임에서 한 번 클릭하면 그 레시피가 서버에서 삭제됨.</p><span class="status">서버주 기능 →</span></a><a class="chapter ready" href="arcane-anvil.html"><span class="kicker">10 / ARCANE ANVIL</span><h3>비전 대장간 요약</h3><p>아이언 매직 유저용 레시피 요약표. 8페이지로 업그레이드 경로 전부 커버.</p><span class="status">연동 기능 →</span></a><a class="chapter ready" href="commands.html"><span class="kicker">11 / COMMANDS</span><h3>명령어 요약</h3><p>전체 명령어 한눈에. 기능별로 묶고, 어느 쪽에서 도는지와 권한 표시.</p><span class="status">표 보기 →</span></a></div></section>
+<section class="page-section" id="quick-view"><h2><span class="num">QUICK</span>30초 요약</h2><div class="grid-3"><div class="mini-card"><b>명령어 하나로 레시피 열기</b><span><span class="inline-code">/jeiitemr minecraft:diamond</span> 바로 다이아몬드 제작 페이지로 이동.</span></div><div class="mini-card"><b>Alt로 ID 챙기기</b><span>아무 아이템에 Alt 누른 채 올리면 ID가 클립보드로 복사됨.</span></div><div class="mini-card"><b>눈에 거슬리는 툴팁 숨기기</b><span><span class="inline-code">/tooltiphide 3</span> 세 번째 줄 숨김. 안 보이면 편함.</span></div><div class="mini-card"><b>서버주가 표시를 관리</b><span>규칙 하나만 쓰면, 전설 망토를 얻은 플레이어만 그 장비를 볼 수 있음.</span></div><div class="mini-card"><b>아이템에 설명 붙이기</b><span>설정 화면에서 커스텀 아이템에 설명을 쓰면 JEI에 바로 표시됨.</span></div><div class="mini-card"><b>안 쓸 레시피 지우기</b><span>크리에이티브에서 버튼 한 번 누르면 그 레시피가 서버에서 사라짐.</span></div></div>
+<div class="callout good"><strong>한 줄 요약</strong>: JEI Commands는 JEI에 명령어와 설정 화면을 붙여주는 관리 모드입니다. 레시피 링크를 보내는 용도로만 써도 되고, JEI를 진행도에 따라 해금되는 레시피북으로 바꿔 써도 됩니다.</div></section>
+<section class="page-section" id="divider"><h2><span class="num">NOTE</span>읽기 전에 알아둘 것</h2><ul class="rules"><li><span class="n">1</span><span><strong>JEI에 붙는 애드온 모드</strong>입니다. JEI가 없으면 아무 기능도 없습니다. JEI Commands 자체에 아이템 목록은 없습니다.</span></li><li><span class="n">2</span><span><strong>클라이언트와 서버가 나뉩니다</strong>. 페이지 열기, ID 복사, 툴팁 숨기기는 클라이언트 쪽이고, 아이템 숨기기와 연소 시간 변경은 서버가 결정합니다.</span></li><li><span class="n">3</span><span><strong>대부분 기능은 월드 다시 들어가야 적용됩니다</strong>. <span class="inline-code">/jeireload</span>로 일부가 갱신되긴 하지만, 설명 작성이나 가시성 변경 같은 건 재접속이 필요합니다.</span></li><li><span class="n">4</span><span><strong>서버주 기능은 OP 레벨 2 필요</strong>. 명령어 표에 권한 표시된 거만 보면서 하면 됩니다.</span></li></ul>
+<div class="demo-card"><div><b>저장소와 다운로드</b><span>소스는 버전별로 브랜치에 나뉘어 있습니다: <span class="inline-code">1.20.1</span>은 Forge, <span class="inline-code">1.21.1</span>은 NeoForge. jar는 Releases에서 받으면 됩니다.</span></div><a href="https://github.com/XioYim/JEI_Commands">저장소 열기 →</a></div></section>
+        <footer class="page-footer"><span>JEI Commands · 기능 안내서</span><span>현재 소스를 기준으로 정리 · 실제 동작은 서버 설정에 따릅니다</span></footer>
+      </article>
     </div>
-  </section>
-  <section>
-    <h2>누가 무엇을 하나요?</h2>
-    <div class="who">
-      <div><b>플레이어</b>플레이어: 레시피, 사용법, 화면 정리는 자신의 게임에만 적용됩니다.</div>
-      <div><b>서버 관리자</b>서버 관리자: 효과, 레시피, 서버 설정은 전체 서버에 영향을 줍니다.</div>
-    </div>
-  </section>
-  <footer>
-    <a href="https://github.com/XioYim/JEI_Commands">저장소</a>
-    <a href="https://github.com/XioYim/JEI_Commands/wiki">자세히 보기</a>
-  </footer>
-</div>
-<script src="../assets/app.js"></script>
+  </main>
+
+  <script src="../assets/guide.js"></script>
 </body>
 </html>

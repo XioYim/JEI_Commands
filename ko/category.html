@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>카테고리 관리 · JEI Commands 기능 가이드</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/category.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/category.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/category.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/category.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/category.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/category.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/category.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>기능 안내서</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="챕터 탐색">
+        <a href="index.html">개요</a><a href="introduction.html">소개와 설치</a><a href="quick-start.html">시작하기</a><a href="open-page.html">레시피 페이지 열기</a><a href="copy-id.html">ID 복사</a><a href="tooltip.html">Tooltip 관리</a><a href="category.html" aria-current="page">카테고리 관리</a><a href="visibility.html">가시성 규칙</a><a href="info-page.html">정보 페이지 작성</a><a href="fuel.html">연료 관리</a><a href="effect.html">물약 효과</a><a href="recipe-remove.html">레시피 제거</a><a href="arcane-anvil.html">비전 대장간</a><a href="commands.html">명령어 요약</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="챕터 탐색 열기">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">04 / CATEGORY</span><h1>카테고리 관리.</h1><p>안 쓰는 카테고리 탭 숨기고, 자주 쓰는 건 제일 앞으로.</p><div class="tags"><span class="tag">클라이언트 기능</span><span class="tag">본인만 영향</span><span class="tag">재시작해도 유지</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>이 페이지의 목차</h2><ol><a href="#hide">카테고리 숨기기</a><a href="#move">순서 조정</a><a href="#list">숨긴 것 보기</a><a href="#file">파일 위치</a></ol><p class="toc-note">각 페이지는 누가 쓸 수 있는지, 언제 적용되는지, 기본 JEI와 어떻게 다른지 알려줍니다.</p></nav>
+      <article>
+        <section class="page-section" id="hide"><h2><span class="num">01</span>카테고리 숨기기</h2><p>JEI 상단에 있는 카테고리 탭들 — 블록, 아이템, 레시피, 유체 — 중에 안 쓰는 건 바로 숨길 수 있고, 화면이 훨씬 깔끔해집니다.</p>
+<div class="example"><span class="label">명령어</span><p><span class="inline-code">/jeicategory hide minecraft:plugins</span>로 플러그인 카테고리를 숨기고, <span class="inline-code">/jeicategory show minecraft:plugins</span>로 되돌립니다.</p></div>
+<p>카테고리 ID는 JEI에서 볼 수 있습니다: JEI를 열고 카테고리 탭에 마우스를 올리면 JEI가 전체 ID를 보여줍니다. <span class="inline-code">/jeicategory list</span>로 전체를 볼 수도 있어요.</p>
+<div class="callout good"><strong>월드에 들어가면 자동 재적용</strong>. 숨긴 목록이 로컬에 저장돼서, 게임에 들어갈 때마다 다시 적용됩니다. 초기화될 걱정은 없어요.</div></section>
+<section class="page-section" id="move"><h2><span class="num">02</span>순서 조정</h2><p>자주 쓰는 카테고리 탭이 너무 뒤에 있으면? 그냥 옮기세요.</p>
+<div class="example"><span class="label">명령어</span><p><span class="inline-code">/jeicategory move minecraft:crafting 1</span>로 제작 계열을 1번째로 옮깁니다. 위치는 1부터 셉니다.</p></div>
+<ul class="rules"><li><span class="n">1</span><span><strong>위치는 1부터</strong> 시작합니다, 0이 아니라.</span></li><li><span class="n">2</span><span><strong>순서는 영구 저장</strong>돼서 JEI 자체 정렬 설정 파일에 기록되고, 재시작해도 유지.</span></li><li><span class="n">3</span><span><strong>파일 쓰기 실패하면 알림</strong>이 떠요. 예를 들어 「순서는 조정되었지만 설정 파일 쓰기에 실패했습니다. 게임을 다시 들어가면 복원됩니다」.</span></li></ul>
+<div class="callout">이 명령어가 쓰는 건 JEI 원본의 <span class="inline-code">recipe-category-sort-order.ini</span>입니다. JEI에서 손으로 순서를 바꿔도 같은 파일에 써지니까 둘은 충돌하지 않습니다.</div></section>
+<section class="page-section" id="list"><h2><span class="num">03</span>숨긴 것 보기</h2><p><span class="inline-code">/jeicategory list</span>가 숨긴 카테고리를 전부 띄워줍니다.</p>
+<p>항목마다 버튼 두 개가 붙습니다: <strong>「숨기기 취소」</strong>를 누르면 복구 명령어가 채팅창에 채워지고 엔터 치면 됨. <strong>「파일 경로 복사」</strong>를 누르면 목록 파일 위치를 복사해 줍니다.</p>
+<div class="table-wrap"><table><thead><tr><th>명령어</th><th>용도</th></tr></thead><tbody><tr><td><span class="inline-code">/jeicategory hide &lt;카테고리ID&gt;</span></td><td>카테고리 하나 숨기기</td></tr><tr><td><span class="inline-code">/jeicategory show &lt;카테고리ID&gt;</span></td><td>카테고리 하나 복구</td></tr><tr><td><span class="inline-code">/jeicategory move &lt;카테고리ID&gt; &lt;위치&gt;</span></td><td>카테고리 순서 조정</td></tr><tr><td><span class="inline-code">/jeicategory list</span></td><td>숨긴 카테고리 목록</td></tr></tbody></table></div></section>
+<section class="page-section" id="file"><h2><span class="num">04</span>파일 위치</h2><p>숨김 목록은 <span class="inline-code">config/jei_command/hidden-categories.txt</span>에 있고, 한 줄에 카테고리 ID 하나씩입니다.</p>
+<div class="example"><span class="label">파일 내용</span><p><span class="inline-code">minecraft:plugins</span>
+<span class="inline-code">minecraft:vanilla</span></p></div>
+<p>미리 넣어둘 게 많으면, 이 파일을 플레이어한테 보내서 해당 폴더에 넣으라고 하면 됩니다.</p>
+<div class="callout"><strong>본인한테만 영향</strong>. 어떤 카테고리를 숨겨도 남은 똑같이 봅니다.</div></section>
+        <footer class="page-footer"><span>JEI Commands · 기능 안내서</span><span>현재 소스를 기준으로 정리 · 실제 동작은 서버 설정에 따릅니다</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

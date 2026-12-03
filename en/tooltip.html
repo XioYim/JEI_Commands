@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Tooltip Control · JEI Commands Feature Guide</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/tooltip.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/tooltip.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/tooltip.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/tooltip.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/tooltip.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/tooltip.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/tooltip.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>FEATURE GUIDE</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="Chapter navigation">
+        <a href="index.html">Overview</a><a href="introduction.html">Intro &amp; Install</a><a href="quick-start.html">Getting Started</a><a href="open-page.html">Open Recipe Page</a><a href="copy-id.html">Copy ID</a><a href="tooltip.html" aria-current="page">Tooltip Management</a><a href="category.html">Category Management</a><a href="visibility.html">Visibility Rules</a><a href="info-page.html">Info Pages</a><a href="fuel.html">Fuel Management</a><a href="effect.html">Potion Effects</a><a href="recipe-remove.html">Recipe Removal</a><a href="arcane-anvil.html">Arcane Anvil</a><a href="commands.html">Command Reference</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="Open chapter navigation">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">03 / TOOLTIP</span><h1>Tooltip control.</h1><p>Some items come with a long, messy tooltip. The lines you cannot parse? Just hide them.</p><div class="tags"><span class="tag">Client side</span><span class="tag">Only affects you</span><span class="tag">Line by line</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>On this page</h2><ol><a href="#dump">See which lines you have</a><a href="#hide">Hide one line</a><a href="#list">Blacklist overview</a><a href="#ui">Doing it in the GUI</a></ol><p class="toc-note">Every page states who can use it, when it takes effect, and how it differs from vanilla JEI.</p></nav>
+      <article>
+        <section class="page-section" id="dump"><h2><span class="num">01</span>See which lines you have</h2><p>You need to know the line before you hide it. <span class="inline-code">/tooltipdump</span> prints the full tooltip of the item in your hand, with a number in front of every line.</p>
+<div class="example"><span class="label">Command</span><p><span class="inline-code">/tooltipdump</span> for the item in your hand; <span class="inline-code">/tooltipdump minecraft:diamond</span> for a specific one.</p></div>
+<div class="mock-panel"><div class="mock-head"><b>Sample output</b><span>Diamond</span></div><div class="mock-rows"><div class="mock-row" style="--c:#7f849c;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">[0]</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#a6e3a1;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">Diamond</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#7f849c;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">[2]</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#cba6f7;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">"Sparkling"</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#7f849c;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">[4]</span><span class="mock-track"></span><span class="mock-pct"></span></div></div></div>
+<p>Every line comes with a number, and <strong>that number is the ID you use to hide the line</strong>. It belongs to the item — the same item always dumps the same numbers.</p>
+<div class="callout"><strong>With empty hands it tells you</strong> "You are not holding an item". In that case, name one: <span class="inline-code">/tooltipdump &lt;item ID&gt;</span>.</div></section>
+<section class="page-section" id="hide"><h2><span class="num">02</span>Hide one line</h2><p>Once you know the number, one command hides it.</p>
+<div class="example"><span class="label">Command</span><p><span class="inline-code">/tooltiphide 2</span> hides line 2; <span class="inline-code">/tooltipshow 2</span> brings it back.</p></div>
+<ul class="rules"><li><span class="n">1</span><span><strong>Instant.</strong> No need to restart the game, the line disappears right away.</span></li><li><span class="n">2</span><span><strong>Only you.</strong> Everyone else still sees the tooltip.</span></li><li><span class="n">3</span><span><strong>You can undo it.</strong> <span class="inline-code">/tooltipshow &lt;line number&gt;</span> brings it back any time.</span></li><li><span class="n">4</span><span><strong>Saved for good.</strong> It lives in <span class="inline-code">config/tooltip_blacklist.json</span> and survives restarts.</span></li></ul>
+<p>Numbers start at 0. Just copy the number from the <span class="inline-code">/tooltipdump</span> output.</p>
+<div class="callout warn"><strong><span class="inline-code">tooltip_blacklist.json</span> is not part of what <span class="inline-code">/jeireload</span> refreshes.</strong> Every change to that file applies and saves on the spot — you do not need a reload, and a reload will not do it for you.</div></section>
+<section class="page-section" id="list"><h2><span class="num">03</span>Blacklist overview</h2><p>Hid too much and lost track? <span class="inline-code">/tooltiplist</span> gives you the whole list.</p>
+<div class="example"><span class="label">Command</span><p><span class="inline-code">/tooltiplist</span></p></div>
+<p>Every entry has an "unhide" button. Click it and the command drops into your chat box, hit Enter and the line is back. The ID can be copied with a click too.</p>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><span class="inline-code">/tooltipdump [item ID]</span></td><td>Prints the tooltip lines with their numbers</td></tr><tr><td><span class="inline-code">/tooltiphide &lt;line number&gt;</span></td><td>Hides one line by number</td></tr><tr><td><span class="inline-code">/tooltipshow &lt;line number&gt;</span></td><td>Restores one line by number</td></tr><tr><td><span class="inline-code">/tooltiplist</span></td><td>The full blacklist, with a quick restore button</td></tr></tbody></table></div></section>
+<section class="page-section" id="ui"><h2><span class="num">04</span>Doing it in the GUI</h2><p>If you would rather not memorise commands, the "Tooltip Control" group in the <span class="inline-code">/jeic</span> config screen does the same thing with clicks.</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>"＋ Add / Look Up Item"</strong> — pick an item from your inventory and it lists every tooltip line.</span></li><li><span class="n">2</span><span><strong>The "Hide" button</strong> — one click hides that line, straight away.</span></li><li><span class="n">3</span><span><strong>The "Show" button</strong> — click it again to bring the line back.</span></li><li><span class="n">4</span><span><strong>"↻ Re-collect"</strong> — refreshes the tooltip line list for the current item.</span></li><li><span class="n">5</span><span><strong>"－ Remove Selected"</strong> — drops the whole item from the list and restores every line hidden for it.</span></li></ul>
+<div class="callout"><strong>Hold Shift while clicking "Re-collect"</strong> and you also get the lines that normally only show while Shift is held. Some items hide durability or debug info that way.</div>
+<div class="flow"><div class="flow-node"><b>Open the config screen</b>Type <span class="inline-code">/jeic</span></div><div class="flow-arrow">→</div><div class="flow-node"><b>Open Tooltip Control</b>Pick it in the left column</div><div class="flow-arrow">→</div><div class="flow-node"><b>Add an item</b>Choose one from your inventory</div><div class="flow-arrow">→</div><div class="flow-node"><b>Click Hide</b>Line by line, applied instantly</div></div></section>
+        <footer class="page-footer"><span>JEI Commands · Feature Guide</span><span>Written from the current source · actual behaviour depends on your server config</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

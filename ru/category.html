@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Управление категориями · Гайд по JEI Commands</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/category.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/category.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/category.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/category.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/category.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/category.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/category.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>РУКОВОДСТВО</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="Навигация по разделам">
+        <a href="index.html">Обзор</a><a href="introduction.html">Описание и установка</a><a href="quick-start.html">Быстрый старт</a><a href="open-page.html">Открыть страницу рецепта</a><a href="copy-id.html">Копирование ID</a><a href="tooltip.html">Управление Tooltip</a><a href="category.html" aria-current="page">Управление категориями</a><a href="visibility.html">Правила видимости</a><a href="info-page.html">Страницы информации</a><a href="fuel.html">Управление топливом</a><a href="effect.html">Эффекты зелий</a><a href="recipe-remove.html">Удаление рецептов</a><a href="arcane-anvil.html">Арканная наковальня</a><a href="commands.html">Сводка команд</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="Открыть навигацию по разделам">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">04 / CATEGORY</span><h1>Управление категориями.</h1><p>Спрячь вкладки категорий, которыми не пользуешься, а нужные двигай в начало.</p><div class="tags"><span class="tag">Клиентская функция</span><span class="tag">Только для себя</span><span class="tag">Переживает перезапуск</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>На этой странице</h2><ol><a href="#hide">Скрыть категорию</a><a href="#move">Поменять порядок</a><a href="#list">Что уже скрыто</a><a href="#file">Где файл</a></ol><p class="toc-note">На каждой странице указано, кто может использовать функцию, когда она действует и чем отличается от ванильного JEI.</p></nav>
+      <article>
+        <section class="page-section" id="hide"><h2><span class="num">01</span>Скрыть категорию</h2><p>Вкладки категорий наверху JEI — блоки, предметы, рецепты, жидкости. Некоторые тебе вообще не нужны: спрячь их, и интерфейс сразу станет чище.</p>
+<div class="example"><span class="label">Команда</span><p><span class="inline-code">/jeicategory hide minecraft:plugins</span> прячет категорию плагинов; <span class="inline-code">/jeicategory show minecraft:plugins</span> возвращает её.</p></div>
+<p>ID категорий видно прямо в JEI: открой JEI, наведи курсор на вкладку — JEI покажет полный ID. Или глянь <span class="inline-code">/jeicategory list</span> — там все категории.</p>
+<div class="callout good"><strong>При входе в мир всё применяется заново</strong>. Список скрытого хранится локально и каждый раз заново применяется при входе — сброситься он не может.</div></section>
+<section class="page-section" id="move"><h2><span class="num">02</span>Поменять порядок</h2><p>Нужная вкладка слишком далеко? Просто сдвинь.</p>
+<div class="example"><span class="label">Команда</span><p><span class="inline-code">/jeicategory move minecraft:crafting 1</span> ставит крафт на первое место. Позиции считаются с 1.</p></div>
+<ul class="rules"><li><span class="n">1</span><span><strong>Позиции считаются с 1</strong>, не с нуля.</span></li><li><span class="n">2</span><span><strong>Порядок сохраняется</strong>: пишется в собственный файл сортировки JEI и переживает перезапуск.</span></li><li><span class="n">3</span><span><strong>Если записать в файл не вышло, будет сообщение</strong>, типа «Порядок изменён, но запись в конфиг не удалась, после перезахода вернётся как было».</span></li></ul>
+<div class="callout">Команда пишет в родной <span class="inline-code">recipe-category-sort-order.ini</span> JEI. Когда ты руками меняешь порядок в самом JEI, он пишет туда же — конфликта нет.</div></section>
+<section class="page-section" id="list"><h2><span class="num">03</span>Что уже скрыто</h2><p><span class="inline-code">/jeicategory list</span> покажет все скрытые категории.</p>
+<p>У каждой записи две кнопки: <strong>«Вернуть»</strong> подставит команду восстановления в чат, жми Enter; <strong>«Скопировать путь к файлу»</strong> скопирует путь к файлу со списком.</p>
+<div class="table-wrap"><table><thead><tr><th>Команда</th><th>Действие</th></tr></thead><tbody><tr><td><span class="inline-code">/jeicategory hide &lt;ID категории&gt;</span></td><td>Скрыть одну категорию</td></tr><tr><td><span class="inline-code">/jeicategory show &lt;ID категории&gt;</span></td><td>Вернуть одну категорию</td></tr><tr><td><span class="inline-code">/jeicategory move &lt;ID категории&gt; &lt;позиция&gt;</span></td><td>Поменять порядок категорий</td></tr><tr><td><span class="inline-code">/jeicategory list</span></td><td>Список скрытых категорий</td></tr></tbody></table></div></section>
+<section class="page-section" id="file"><h2><span class="num">04</span>Где файл</h2><p>Список скрытого лежит в <span class="inline-code">config/jei_command/hidden-categories.txt</span>, по одному ID категории на строку.</p>
+<div class="example"><span class="label">Содержимое файла</span><p><span class="inline-code">minecraft:plugins</span>
+<span class="inline-code">minecraft:vanilla</span></p></div>
+<p>Хочешь раскидать заготовку — просто отправь игрокам этот файл и скажи положить в нужную папку.</p>
+<div class="callout"><strong>Только ты</strong>. Спрятал категорию у себя — у остальных она на месте.</div></section>
+        <footer class="page-footer"><span>JEI Commands · Руководство</span><span>Составлено по текущему исходному коду · реальное поведение зависит от настроек сервера</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

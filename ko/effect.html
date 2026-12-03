@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>물약 효과 · JEI Commands 기능 가이드</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/effect.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/effect.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/effect.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/effect.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/effect.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/effect.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/effect.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>기능 안내서</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="챕터 탐색">
+        <a href="index.html">개요</a><a href="introduction.html">소개와 설치</a><a href="quick-start.html">시작하기</a><a href="open-page.html">레시피 페이지 열기</a><a href="copy-id.html">ID 복사</a><a href="tooltip.html">Tooltip 관리</a><a href="category.html">카테고리 관리</a><a href="visibility.html">가시성 규칙</a><a href="info-page.html">정보 페이지 작성</a><a href="fuel.html">연료 관리</a><a href="effect.html" aria-current="page">물약 효과</a><a href="recipe-remove.html">레시피 제거</a><a href="arcane-anvil.html">비전 대장간</a><a href="commands.html">명령어 요약</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="챕터 탐색 열기">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">08 / EFFECT</span><h1>물약 효과.</h1><p>물약 효과를 세 가지 강도로 관리: 나만 숨기기, 나만 보기, 전체 서버 차단.</p><div class="tags"><span class="tag">JEED 필요</span><span class="tag">서버가 최종 결정</span><span class="tag">3가지 상태 관리</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>이 페이지의 목차</h2><ol><a href="#three-states">세 가지 상태</a><a href="#manage">관리 방법</a><a href="#page">물약 효과 페이지</a><a href="#edit">설명 텍스트 바꾸기</a></ol><p class="toc-note">각 페이지는 누가 쓸 수 있는지, 언제 적용되는지, 기본 JEI와 어떻게 다른지 알려줍니다.</p></nav>
+      <article>
+        <section class="page-section" id="three-states"><h2><span class="num">01</span>세 가지 상태</h2><p>같은 물약 효과라도 세 가지 상태로 관리할 수 있습니다. 이 셋만 구분하면 나머진 다 쉽습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>상태</th><th>JEI에 표시</th><th>게임에서 쓸 수 있나</th><th>누한테 영향</th></tr></thead><tbody><tr><td>정상</td><td>표시</td><td>가능</td><td>전원</td></tr><tr><td>숨김 중</td><td>표시 안 함</td><td>가능</td><td>본인만</td></tr><tr><td>차단 중</td><td>표시 안 함</td><td><strong>불가능</strong></td><td><strong>전체 서버</strong></td></tr></tbody></table></div>
+<div class="callout warn"><strong>「차단」은 진짜 차단</strong>입니다. 물약, 음식, 명령어 전부 무효화되고, 어떤 경로로도 그 효과를 얻을 수 없어요. 전체 서버에 적용되고, 플레이어 단위로 되돌릴 수는 없습니다.</div>
+<p>차단하면 부작용이 하나 있어요: JEED가 다음 실행 때 그 효과를 다시 등록 안 해서 JEI에서도 안 보입니다. 복구하려면 <span class="inline-code">restore</span>를 쓰세요.</p></section>
+<section class="page-section" id="manage"><h2><span class="num">02</span>관리 방법</h2><p>두 가지 방법: 명령어는 스크립트에 유리하고, 설정 화면은 클릭이 편합니다.</p>
+<div class="table-wrap"><table><thead><tr><th>명령어</th><th>권한</th><th>용도</th></tr></thead><tbody><tr><td><span class="inline-code">/jeedeffect hide &lt;효과&gt;</span></td><td>전원</td><td>JEI에서 그 효과를 숨김 (본인만 영향)</td></tr><tr><td><span class="inline-code">/jeedeffect show &lt;효과&gt;</span></td><td>전원</td><td>숨기기 취소</td></tr><tr><td><span class="inline-code">/jeedeffect list</span></td><td>전원</td><td>숨김/차단된 효과 목록</td></tr><tr><td><span class="inline-code">/jeedeffect remove &lt;효과&gt;</span></td><td>OP2</td><td>이 효과를 <strong>전체 서버에서 차단</strong></td></tr><tr><td><span class="inline-code">/jeedeffect restore &lt;효과&gt;</span></td><td>OP2</td><td>차단된 효과 복구</td></tr></tbody></table></div>
+<p><span class="inline-code">hide</span>랑 <span class="inline-code">remove</span> 차이 주의: <span class="inline-code">hide</span>는 클라이언트 동작이라 표시만 숨기고, <span class="inline-code">remove</span>는 서버 동작이라 진짜 차단입니다. 명령어 이름은 비슷한데 권한이 완전히 달라요.</p>
+<details><summary>설정 화면에서 관리</summary><p><span class="inline-code">/jeic</span> 설정 화면 들어가서 「물약 효과 관리」 그룹 찾기.</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>「＋ 효과 선택」</strong> — 효과 선택기를 열면 중국어명, 영어명, 효과 ID로 검색 가능. 여러 단어는 공백으로 구분하고, 전부 일치해야 함.</span></li><li><span class="n">2</span><span><strong>스위치 클릭</strong> — 「숨김 중」과 「차단 중」을 오간다. 새로 추가한 효과는 기본으로 본인 JEI에서만 숨겨짐.</span></li><li><span class="n">3</span><span><strong>저장</strong> — 차단은 OP 2 권한 필요하고, 저장하면 서버가 전체 서버에 방송.</span></li></ul>
+<div class="callout"><strong>새로 추가한 효과의 기본값은 「차단」이 아니라 「숨김」</strong>입니다. 안전한 기본값이니 한꺼번에 막지 마세요.</div></details>
+<p>효과 선택기에는 「총 N개」 개수도 보이고, 「목록 새로고침」을 누르면 효과랑 설명을 다시 가져옵니다.</p></section>
+<section class="page-section" id="page"><h2><span class="num">03</span>물약 효과 페이지</h2><p>JEED를 깔면 JEI에 「물약 효과」 카테고리 탭이 하나 더 생깁니다. JEI Commands는 이 페이지를 넘겨받아 더 쓰기 좋게 만들 수 있습니다.</p>
+<div class="mock-panel"><div class="mock-head"><b>물약 효과 페이지</b><span>효과 하나당 한 줄</span></div><div class="mock-rows"><div class="mock-row" style="--c:#a6e3a1;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">속도</span><span class="mock-track"></span><span class="mock-pct">정상</span></div><div class="mock-row" style="--c:#7f849c;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">느림</span><span class="mock-track"></span><span class="mock-pct">숨김</span></div><div class="mock-row" style="--c:#f38ba8;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">독</span><span class="mock-track"></span><span class="mock-pct">차단</span></div></div></div>
+<p>넘겨받은 뒤의 효과 페이지에는 몇 가지 개선점이 있습니다:</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>효과 하나당 한 줄</strong>, 각 줄이 독립적이고 아이콘과 글 정돈돼 있음.</span></li><li><span class="n">2</span><span><strong>상태별 색 구분</strong> — 정상, 숨김, 차트가 각자 색이 있어서 한눈에 상태 파악 가능.</span></li><li><span class="n">3</span><span><strong>줄 끝에 상태 버튼</strong> — 초록 / 주황 / 빨강 세 가지 색, 클릭하면 상태 전환. 버튼은 크리에이티브 + OP 권한일 때만 보임.</span></li><li><span class="n">4</span><span><strong>효과 이름 색은 JEED와 동일</strong>해서 정품 물약 화면이랑 통일감 있음.</span></li><li><span class="n">5</span><span><strong>한 화면에 몇 줄 나오는지는 JEI가 알아서 계산</strong>, 창을 dragging하면 바로 재정렬되고, 게임 재시작 필요 없음.</span></li></ul>
+<details><summary>이 넘겨받기 어떻게 켜냐면</summary><p><span class="inline-code">/jeic</span> 설정 화면 → 「물약 효과 페이지 프록시」 스위치 찾고 켜기.</p>
+<p>설정 파일은 <span class="inline-code">config/jei_command/jei_jeed_page.toml</span>이고, 안에 <span class="inline-code">proxy</span> 필드 하나가 있어서 <span class="inline-code">true</span>면 넘겨받고, <span class="inline-code">false</span>면 JEED에 돌려줍니다.</p>
+<div class="callout"><strong>두 상태뿐</strong>: 켜짐 / 꺼짐. 「제거」 옵션은 없어요 — 물약 페이지는 JEED가 직접 등록하는 거라 등록 전에 막을 수가 없습니다.</div></details></section>
+<section class="page-section" id="edit"><h2><span class="num">04</span>설명 텍스트 바꾸기</h2><p>JEED가 쓴 효과 설명이 길고 군더더기할 때가 있고, 자기 서버용 표현으로 바꾸고 싶을 때도 있죠. 효과 페이지에서 <strong>우클릭</strong>하면 됩니다.</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>효과 페이지에서 우클릭</strong>으로 효과 아이콘이나 이름을 클릭.</span></li><li><span class="n">2</span><span><strong>편집 창이 뜸</strong>. 현재 언어 키랑 텍스트 내용이 들어 있어요.</span></li><li><span class="n">3</span><span><strong>한 줄에 하나씩</strong> 수정하고, 빈 줄은 무시.</span></li><li><span class="n">4</span><span><strong>저장 클릭</strong>하면 즉시 적용, 게임 재시작 필요 없음.</span></li><li><span class="n">5</span><span><strong>「기본값으로 초기화」</strong>를 누르면 JEED 원본 문구로 한 번에 되돌릴 수 있음.</span></li></ul>
+<div class="callout good"><strong>바꾸는 건 내 컴퓨터의 오버라이드 레이어</strong>이고, <span class="inline-code">config/jei_commands_desc_overrides.json</span>에 저장됩니다. 다른 플레이어는 영향 안 받고, 내 원본 파일도 안 건드림.</div>
+<p>정품 대장간의 마법 부여 설명도 같은 방식으로 바꿀 수 있음 — 대장간 요약 페이지에서 마법 부여 항목을 우클릭하세요.</p></section>
+        <footer class="page-footer"><span>JEI Commands · 기능 안내서</span><span>현재 소스를 기준으로 정리 · 실제 동작은 서버 설정에 따릅니다</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

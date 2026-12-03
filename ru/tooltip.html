@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Управление Tooltip · Гайд по JEI Commands</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/tooltip.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/tooltip.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/tooltip.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/tooltip.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/tooltip.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/tooltip.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/tooltip.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>РУКОВОДСТВО</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="Навигация по разделам">
+        <a href="index.html">Обзор</a><a href="introduction.html">Описание и установка</a><a href="quick-start.html">Быстрый старт</a><a href="open-page.html">Открыть страницу рецепта</a><a href="copy-id.html">Копирование ID</a><a href="tooltip.html" aria-current="page">Управление Tooltip</a><a href="category.html">Управление категориями</a><a href="visibility.html">Правила видимости</a><a href="info-page.html">Страницы информации</a><a href="fuel.html">Управление топливом</a><a href="effect.html">Эффекты зелий</a><a href="recipe-remove.html">Удаление рецептов</a><a href="arcane-anvil.html">Арканная наковальня</a><a href="commands.html">Сводка команд</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="Открыть навигацию по разделам">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">03 / TOOLTIP</span><h1>Управление Tooltip.</h1><p>У некоторых предметов подсказка длинная и мутная. Непонятные строки можно просто спрятать.</p><div class="tags"><span class="tag">Клиентская функция</span><span class="tag">Только для себя</span><span class="tag">Построчно</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>На этой странице</h2><ol><a href="#dump">Сначала посмотри, какие строки есть</a><a href="#hide">Спрятать одну строку</a><a href="#list">Что уже спрятано</a><a href="#ui">Управление из интерфейса</a></ol><p class="toc-note">На каждой странице указано, кто может использовать функцию, когда она действует и чем отличается от ванильного JEI.</p></nav>
+      <article>
+        <section class="page-section" id="dump"><h2><span class="num">01</span>Сначала посмотри, какие строки есть</h2><p>Прежде чем прятать, надо знать, что именно прячешь. <span class="inline-code">/tooltipdump</span> выведет весь тултип предмета у тебя в руках, с номерами перед каждой строкой.</p>
+<div class="example"><span class="label">Команда</span><p><span class="inline-code">/tooltipdump</span> — про предмет в руках; <span class="inline-code">/tooltipdump minecraft:diamond</span> — про конкретный предмет.</p></div>
+<div class="mock-panel"><div class="mock-head"><b>Пример вывода</b><span>Алмаз</span></div><div class="mock-rows"><div class="mock-row" style="--c:#7f849c;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">[0]</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#a6e3a1;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">Алмаз</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#7f849c;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">[2]</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#cba6f7;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">«Сияет»</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#7f849c;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">[4]</span><span class="mock-track"></span><span class="mock-pct"></span></div></div></div>
+<p>Каждая строка вывода с номером, <strong>и этот номер потом и используешь для скрытия</strong>. Он привязан к предмету — у одного и того же предмета номера всегда одинаковые.</p>
+<div class="callout"><strong>Если руки пусты</strong>, вылезет «В руках нет предмета» — тогда укажи предмет явно: <span class="inline-code">/tooltipdump &lt;ID предмета&gt;</span>.</div></section>
+<section class="page-section" id="hide"><h2><span class="num">02</span>Спрятать одну строку</h2><p>Разобрался с номерами — дальше одна команда.</p>
+<div class="example"><span class="label">Команда</span><p><span class="inline-code">/tooltiphide 2</span> прячет вторую строку; <span class="inline-code">/tooltipshow 2</span> возвращает её обратно.</p></div>
+<ul class="rules"><li><span class="n">1</span><span><strong>Срабатывает сразу</strong>. Перезаходить в игру не надо — спрятал и уже не видно.</span></li><li><span class="n">2</span><span><strong>Только ты сам</strong>. У остальных всё как было.</span></li><li><span class="n">3</span><span><strong>Можно передумать</strong>. <span class="inline-code">/tooltipshow &lt;номер&gt;</span> вернёт строку в любой момент.</span></li><li><span class="n">4</span><span><strong>Сохраняется навсегда</strong>. Лежит в <span class="inline-code">config/tooltip_blacklist.json</span>, переживает перезапуск.</span></li></ul>
+<p>Нумерация с нуля. Номера из вывода <span class="inline-code">/tooltipdump</span> можно копировать как есть.</p>
+<div class="callout warn"><strong><span class="inline-code">tooltip_blacklist.json</span> не входит в то, что перезагружает <span class="inline-code">/jeireload</span></strong>. Все правки в этом файле применяются сразу и пишутся на диск — ни через релоад, ни вместо него.</div></section>
+<section class="page-section" id="list"><h2><span class="num">03</span>Что уже спрятано</h2><p>Спрятал слишком много и забыл, что именно? <span class="inline-code">/tooltiplist</span> покажет всё списком.</p>
+<div class="example"><span class="label">Команда</span><p><span class="inline-code">/tooltiplist</span></p></div>
+<p>У каждой записи есть кнопка «Вернуть». Клик — и команда подставится в чат, Enter — и строка вернулась. ID тоже копируется в один клик.</p>
+<div class="table-wrap"><table><thead><tr><th>Команда</th><th>Действие</th></tr></thead><tbody><tr><td><span class="inline-code">/tooltipdump [ID предмета]</span></td><td>Печатает строки подсказки с номерами</td></tr><tr><td><span class="inline-code">/tooltiphide &lt;номер&gt;</span></td><td>Прячет строку по номеру</td></tr><tr><td><span class="inline-code">/tooltipshow &lt;номер&gt;</span></td><td>Возвращает строку по номеру</td></tr><tr><td><span class="inline-code">/tooltiplist</span></td><td>Весь список спрятанного, с быстрым возвратом</td></tr></tbody></table></div></section>
+<section class="page-section" id="ui"><h2><span class="num">04</span>Управление из интерфейса</h2><p>Не хочешь запоминать команды — в экране <span class="inline-code">/jeic</span> есть группа «Управление Tooltip», где всё делается мышкой.</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>«＋ Добавить/найти предмет»</strong> — выбери предмет из инвентаря, покажут все строки его подсказки.</span></li><li><span class="n">2</span><span><strong>Кнопка «Скрыть»</strong> — клик, и строка пропала прямо сейчас.</span></li><li><span class="n">3</span><span><strong>Кнопка «Показать»</strong> — клик ещё раз, и строка вернулась.</span></li><li><span class="n">4</span><span><strong>«↻ Пересобрать»</strong> — обновляет список строк подсказки для текущего предмета.</span></li><li><span class="n">5</span><span><strong>«－ Убрать выбранное»</strong> — удаляет предмет из списка, а спрятанные строки вернутся.</span></li></ul>
+<div class="callout"><strong>Зажми Shift и кликни «Пересобрать»</strong>, чтобы увидеть строки, которые обычно видны только с Shift. Например, у некоторых предметов прочность или отладочная информация открываются лишь при зажатом Shift.</div>
+<div class="flow"><div class="flow-node"><b>Открой настройки</b>Введи <span class="inline-code">/jeic</span></div><div class="flow-arrow">→</div><div class="flow-node"><b>Зайди в Управление Tooltip</b>Выбери пункт слева</div><div class="flow-arrow">→</div><div class="flow-node"><b>Добавь предмет</b>Выбери из инвентаря</div><div class="flow-arrow">→</div><div class="flow-node"><b>Кликни «Скрыть»</b>Построчно, срабатывает сразу</div></div></section>
+        <footer class="page-footer"><span>JEI Commands · Руководство</span><span>Составлено по текущему исходному коду · реальное поведение зависит от настроек сервера</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

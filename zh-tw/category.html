@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>分類管理 · JEI Commands 功能指南</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/category.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/category.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/category.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/category.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/category.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/category.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/category.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>功能指南</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="章節導覽">
+        <a href="index.html">總覽</a><a href="introduction.html">介紹與安裝</a><a href="quick-start.html">玩家入門</a><a href="open-page.html">開啟配方頁</a><a href="copy-id.html">複製 ID</a><a href="tooltip.html">Tooltip 管理</a><a href="category.html" aria-current="page">分類管理</a><a href="visibility.html">可見性規則</a><a href="info-page.html">資訊頁撰寫</a><a href="fuel.html">燃料管理</a><a href="effect.html">藥水效果</a><a href="recipe-remove.html">配方移除</a><a href="arcane-anvil.html">奧術鐵砧</a><a href="commands.html">指令速查</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="開啟章節導覽">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">04 / CATEGORY</span><h1>分類管理。</h1><p>把用不上的分類頁籤藏起來，常用的挪到最前面。</p><div class="tags"><span class="tag">客戶端功能</span><span class="tag">只影響自己</span><span class="tag">重開保留</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>本頁目錄</h2><ol><a href="#hide">隱藏分類</a><a href="#move">調整順序</a><a href="#list">查看已隱藏的</a><a href="#file">檔案在哪</a></ol><p class="toc-note">每頁都標明誰能用、什麼時候生效、和原版 JEI 的差別。</p></nav>
+      <article>
+        <section class="page-section" id="hide"><h2><span class="num">01</span>隱藏分類</h2><p>JEI 頂部那些分類頁籤——方塊、物品、配方、流體——有些分類你根本用不到，可以直接藏掉，介面立刻清爽。</p>
+<div class="example"><span class="label">指令</span><p><span class="inline-code">/jeicategory hide minecraft:plugins</span> 藏掉外掛分類；<span class="inline-code">/jeicategory show minecraft:plugins</span> 放回來。</p></div>
+<p>分類 ID 在 JEI 裡看得到：打開 JEI，滑鼠停在分類頁籤上，JEI 會顯示它的完整 ID。或用 <span class="inline-code">/jeicategory list</span> 看全部分類。</p>
+<div class="callout good"><strong>進世界會自動重播</strong>。你的隱藏清單存在本機，每次進遊戲都會重新套用一遍，不用擔心被重設。</div></section>
+<section class="page-section" id="move"><h2><span class="num">02</span>調整順序</h2><p>常用的分類頁籤排太後面？直接挪。</p>
+<div class="example"><span class="label">指令</span><p><span class="inline-code">/jeicategory move minecraft:crafting 1</span> 把合成類挪到第一位。位置從 1 開始數。</p></div>
+<ul class="rules"><li><span class="n">1</span><span><strong>位置從 1 開始</strong>，不是 0。</span></li><li><span class="n">2</span><span><strong>順序會保留</strong>，寫進 JEI 自己的排序設定檔裡，重開還在。</span></li><li><span class="n">3</span><span><strong>寫入檔案失敗會有提示</strong>，例如「順序已調整，但寫入設定檔失敗，重新進入遊戲後將復原」。</span></li></ul>
+<div class="callout">這條指令寫的是 JEI 原生的 <span class="inline-code">recipe-category-sort-order.ini</span>。JEI 自己手動調順序也是寫這個檔案，兩者不衝突。</div></section>
+<section class="page-section" id="list"><h2><span class="num">03</span>查看已隱藏的</h2><p><span class="inline-code">/jeicategory list</span> 列出你藏掉的全部分類。</p>
+<p>每一筆都帶兩個按鈕：<strong>「取消隱藏」</strong>點了就會把復原指令填進聊天視窗，按 Enter 即可；<strong>「複製檔案路徑」</strong>點了就複製清單檔的位置。</p>
+<div class="table-wrap"><table><thead><tr><th>指令</th><th>作用</th></tr></thead><tbody><tr><td><span class="inline-code">/jeicategory hide &lt;分類ID&gt;</span></td><td>隱藏一個分類</td></tr><tr><td><span class="inline-code">/jeicategory show &lt;分類ID&gt;</span></td><td>復原一個分類</td></tr><tr><td><span class="inline-code">/jeicategory move &lt;分類ID&gt; &lt;位置&gt;</span></td><td>調整分類順序</td></tr><tr><td><span class="inline-code">/jeicategory list</span></td><td>列出已隱藏的分類</td></tr></tbody></table></div></section>
+<section class="page-section" id="file"><h2><span class="num">04</span>檔案在哪</h2><p>隱藏清單存在 <span class="inline-code">config/jei_command/hidden-categories.txt</span>，一行一個分類 ID。</p>
+<div class="example"><span class="label">檔案內容</span><p><span class="inline-code">minecraft:plugins</span>
+<span class="inline-code">minecraft:vanilla</span></p></div>
+<p>想批次預先設定的話，直接把這份檔案發給玩家，讓他們放進對應目錄就行。</p>
+<div class="callout"><strong>只影響你自己</strong>。你藏了某個分類，別人還是看得到。</div></section>
+        <footer class="page-footer"><span>JEI Commands · 功能指南</span><span>根據目前原始碼整理 · 實際行為以你的伺服器設定為準</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Tooltip 管理 · JEI Commands 功能指南</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/tooltip.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/tooltip.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/tooltip.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/tooltip.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/tooltip.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/tooltip.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/tooltip.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>功能指南</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="章節導覽">
+        <a href="index.html">總覽</a><a href="introduction.html">介紹與安裝</a><a href="quick-start.html">玩家入門</a><a href="open-page.html">開啟配方頁</a><a href="copy-id.html">複製 ID</a><a href="tooltip.html" aria-current="page">Tooltip 管理</a><a href="category.html">分類管理</a><a href="visibility.html">可見性規則</a><a href="info-page.html">資訊頁撰寫</a><a href="fuel.html">燃料管理</a><a href="effect.html">藥水效果</a><a href="recipe-remove.html">配方移除</a><a href="arcane-anvil.html">奧術鐵砧</a><a href="commands.html">指令速查</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="開啟章節導覽">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">03 / TOOLTIP</span><h1>Tooltip 管理。</h1><p>有些物品的提示框又長又亂。看不懂的那幾行，可以直接藏掉。</p><div class="tags"><span class="tag">客戶端功能</span><span class="tag">只影響自己</span><span class="tag">逐行控制</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>本頁目錄</h2><ol><a href="#dump">先看有哪些行</a><a href="#hide">藏掉某一行</a><a href="#list">黑名單總覽</a><a href="#ui">介面裡操作</a></ol><p class="toc-note">每頁都標明誰能用、什麼時候生效、和原版 JEI 的差別。</p></nav>
+      <article>
+        <section class="page-section" id="dump"><h2><span class="num">01</span>先看有哪些行</h2><p>藏之前得先知道要藏哪一行。<span class="inline-code">/tooltipdump</span> 會把你手上物品的完整提示框印出來，每行前面標著序號。</p>
+<div class="example"><span class="label">指令</span><p><span class="inline-code">/tooltipdump</span> 看手上的物品；<span class="inline-code">/tooltipdump minecraft:diamond</span> 看指定的物品。</p></div>
+<div class="mock-panel"><div class="mock-head"><b>輸出範例</b><span>鑽石</span></div><div class="mock-rows"><div class="mock-row" style="--c:#7f849c;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">[0]</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#a6e3a1;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">鑽石</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#7f849c;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">[2]</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#cba6f7;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">「閃閃發光」</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#7f849c;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">[4]</span><span class="mock-track"></span><span class="mock-pct"></span></div></div></div>
+<p>輸出的每一行都帶一個序號，<strong>這個序號就是後面藏行用的編號</strong>。它跟物品綁定——同一個物品每次 dump 的序號都一樣。</p>
+<div class="callout"><strong>手上沒東西會提示</strong>「手中沒有物品」，這時候用 <span class="inline-code">/tooltipdump &lt;物品ID&gt;</span> 指定一個。</div></section>
+<section class="page-section" id="hide"><h2><span class="num">02</span>藏掉某一行</h2><p>看清序號之後，一條指令就能藏。</p>
+<div class="example"><span class="label">指令</span><p><span class="inline-code">/tooltiphide 2</span> 藏掉第 2 行；<span class="inline-code">/tooltipshow 2</span> 再放回來。</p></div>
+<ul class="rules"><li><span class="n">1</span><span><strong>立即生效</strong>。不用重進遊戲，藏完當場就看不到了。</span></li><li><span class="n">2</span><span><strong>只影響你自己</strong>。別的玩家該看還是看。</span></li><li><span class="n">3</span><span><strong>可以反悔</strong>。<span class="inline-code">/tooltipshow &lt;序號&gt;</span> 隨時放回來。</span></li><li><span class="n">4</span><span><strong>永久儲存</strong>。存在 <span class="inline-code">config/tooltip_blacklist.json</span>，重開還在。</span></li></ul>
+<p>序號是從 0 開始的。<span class="inline-code">/tooltipdump</span> 輸出的序號直接抄就行。</p>
+<div class="callout warn"><strong><span class="inline-code">tooltip_blacklist.json</span> 不在 <span class="inline-code">/jeireload</span> 的重新載入範圍裡</strong>。這個檔案的所有改動都是當場生效並直接寫入磁碟，不需要也不能靠重新載入來刷。</div></section>
+<section class="page-section" id="list"><h2><span class="num">03</span>黑名單總覽</h2><p>藏多了忘了藏了什麼？<span class="inline-code">/tooltiplist</span> 給你一張總表。</p>
+<div class="example"><span class="label">指令</span><p><span class="inline-code">/tooltiplist</span></p></div>
+<p>輸出的每一筆都帶一個「取消隱藏」按鈕。點一下就把那條指令填進聊天視窗，按 Enter 就復原了。ID 那邊也能點一下複製。</p>
+<div class="table-wrap"><table><thead><tr><th>指令</th><th>作用</th></tr></thead><tbody><tr><td><span class="inline-code">/tooltipdump [物品ID]</span></td><td>印出提示行，帶序號</td></tr><tr><td><span class="inline-code">/tooltiphide &lt;序號&gt;</span></td><td>依序號隱藏一行</td></tr><tr><td><span class="inline-code">/tooltipshow &lt;序號&gt;</span></td><td>依序號復原一行</td></tr><tr><td><span class="inline-code">/tooltiplist</span></td><td>黑名單總覽，附快速復原</td></tr></tbody></table></div></section>
+<section class="page-section" id="ui"><h2><span class="num">04</span>介面裡操作</h2><p>不想記指令的話，<span class="inline-code">/jeic</span> 設定介面的「Tooltip 管理」分組能點點點完成同樣的事。</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>「＋ 增加／查詢物品」</strong>——從背包裡選一個物品，列出它的所有提示行。</span></li><li><span class="n">2</span><span><strong>「隱藏」按鈕</strong>——點一下立刻藏掉那一行，當場生效。</span></li><li><span class="n">3</span><span><strong>「顯示」按鈕</strong>——再點一下放回來。</span></li><li><span class="n">4</span><span><strong>「↻ 重新擷取」</strong>——重新整理目前物品的提示行清單。</span></li><li><span class="n">5</span><span><strong>「－ 移除所選」</strong>——把整個物品從管理清單裡去掉，它被藏的行會一起復原。</span></li></ul>
+<div class="callout"><strong>按住 Shift 點「重新擷取」</strong>，能看到那些平常要按住 Shift 才顯示的提示行。像是某些物品得按住 Shift 才能看到耐久度或除錯資訊。</div>
+<div class="flow"><div class="flow-node"><b>打開設定介面</b>輸入 <span class="inline-code">/jeic</span></div><div class="flow-arrow">→</div><div class="flow-node"><b>進入 Tooltip 管理</b>左側選這一項</div><div class="flow-arrow">→</div><div class="flow-node"><b>加物品</b>從背包裡挑一個</div><div class="flow-arrow">→</div><div class="flow-node"><b>點隱藏</b>逐行處理，立即生效</div></div></section>
+        <footer class="page-footer"><span>JEI Commands · 功能指南</span><span>根據目前原始碼整理 · 實際行為以你的伺服器設定為準</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>介紹與安裝 · JEI Commands 功能指南</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/introduction.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/introduction.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/introduction.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/introduction.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/introduction.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/introduction.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/introduction.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>功能指南</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="章節導覽">
+        <a href="index.html">總覽</a><a href="introduction.html" aria-current="page">介紹與安裝</a><a href="quick-start.html">玩家入門</a><a href="open-page.html">開啟配方頁</a><a href="copy-id.html">複製 ID</a><a href="tooltip.html">Tooltip 管理</a><a href="category.html">分類管理</a><a href="visibility.html">可見性規則</a><a href="info-page.html">資訊頁撰寫</a><a href="fuel.html">燃料管理</a><a href="effect.html">藥水效果</a><a href="recipe-remove.html">配方移除</a><a href="arcane-anvil.html">奧術鐵砧</a><a href="commands.html">指令速查</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="開啟章節導覽">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">00 / INTRODUCTION</span><h1>介紹與安裝。</h1><p>先搞清楚它站在什麼位置、該裝哪個版本、要帶哪些同伴，再動手。</p><div class="tags"><span class="tag">1.20.1 Forge</span><span class="tag">1.21.1 NeoForge</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>本頁目錄</h2><ol><a href="#what">它是什麼</a><a href="#versions">版本與依賴</a><a href="#install">安裝步驟</a><a href="#roles">客戶端與伺服器端的分工</a></ol><p class="toc-note">每頁都標明誰能用、什麼時候生效、和原版 JEI 的差別。</p></nav>
+      <article>
+        <section class="page-section" id="what"><h2><span class="num">01</span>它是什麼</h2><p>JEI Commands 不是一個新的物品瀏覽器，它是幫 [JEI](https://modrinth.com/mod/jei) 加外掛的模組。裝上以後，你在聊天視窗輸入一條指令就能打開 JEI 的某個頁面；你還能開一個設定介面，把 JEI 的行為改成自己伺服器想要的樣子。</p>
+<div class="grid-3"><div class="mini-card"><b>給玩家</b><span>一條指令把配方頁丟到臉上，不用翻 JEI 找半天。</span></div><div class="mini-card"><b>給服主</b><span>依進度隱藏配方、幫物品寫說明、刪掉不想出現的配方。</span></div><div class="mini-card"><b>給整合包作者</b><span>用設定介面管理，不用手改一堆 JSON。</span></div></div>
+<div class="callout warn"><strong>它不取代 JEI</strong>。JEI Commands 全部功能都建立在 JEI API 之上，沒有 JEI 就什麼都不會發生。</div></section>
+<section class="page-section" id="versions"><h2><span class="num">02</span>版本與依賴</h2><div class="table-wrap"><table><thead><tr><th>遊戲版本</th><th>載入器</th><th>儲存庫分支</th><th>說明</th></tr></thead><tbody><tr><td>1.20.1</td><td>Forge</td><td><span class="inline-code">1.20.1</span></td><td>穩定可用，介面和功能最齊全</td></tr><tr><td>1.21.1</td><td>NeoForge</td><td><span class="inline-code">1.21.1</span></td><td>新版本線，部分聯動功能逐步補齊</td></tr></tbody></table></div>
+<p>選你正在玩的那條版本線，拿對應的 jar。<strong>別把 1.20.1 的 jar 塞進 1.21.1</strong>，載入器不認。</p>
+<div class="grid-2"><div class="mini-card"><b>JEI（必需）</b><span>客戶端和伺服器端都要裝。版本 19.76 起還需要 <span class="inline-code">mezz_config</span> 一起裝。</span></div><div class="mini-card"><b>JEED（選用）</b><span>Just Enough Effect Descriptions。想要藥水效果描述頁和效果管理就裝它。</span></div><div class="mini-card"><b>KubeJS（選用）</b><span>想做配方移除功能就得裝。JEI Commands 會寫一份腳本給它執行。</span></div><div class="mini-card"><b>鐵魔法（選用）</b><span>想要奧術鐵砧速查頁才需要，而且只相容特定版本。</span></div></div>
+<div class="callout"><strong>伺服器端可以不裝 JEI</strong>。JEI 是純客戶端介面模組，伺服器端只需要 JEI Commands 本身來註冊指令和同步狀態。但為了讓玩家能正常打開配方頁，客戶端照樣得裝 JEI。</div></section>
+<section class="page-section" id="install"><h2><span class="num">03</span>安裝步驟</h2><ul class="rules"><li><span class="n">1</span><span><strong>裝載入器</strong>。1.20.1 裝對應版本的 Forge，1.21.1 裝對應版本的 NeoForge。</span></li><li><span class="n">2</span><span><strong>客戶端裝 JEI</strong>，版本要和你的遊戲版本相符。JEI 19.76 之後還要補一個 <span class="inline-code">mezz_config</span>。</span></li><li><span class="n">3</span><span><strong>客戶端裝 JEI Commands jar</strong>，從 Releases 下載你那條版本線的。</span></li><li><span class="n">4</span><span><strong>需要就裝 JEED</strong>。只有想用效果描述頁、效果隱藏／停用時才需要。</span></li><li><span class="n">5</span><span><strong>伺服器端裝 JEI Commands jar</strong>。沒有 JEI 也能開伺服器。</span></li><li><span class="n">6</span><span><strong>需要就裝 KubeJS</strong>。只有想做配方移除才需要，兩端都要裝。</span></li></ul>
+<div class="example"><span class="label">資料夾長這樣</span><p><span class="inline-code">mods/jei-19.76.0.0.jar</span> · <span class="inline-code">mods/mezz_config-…jar</span> · <span class="inline-code">mods/jei_commands-…jar</span> · 選用 <span class="inline-code">mods/jeed-…jar</span></p></div>
+<div class="callout good">裝完進遊戲，輸入 <span class="inline-code">/jeic</span> 按 Enter，能打開設定介面就代表裝對了。介面打不開的話，八成是 JEI 沒裝或版本不對。</div></section>
+<section class="page-section" id="roles"><h2><span class="num">04</span>客戶端與伺服器端的分工</h2><p>搞清楚哪些東西放在你本機、哪些放在伺服器上，能省掉很多「為什麼別人有我沒有」的困惑。</p>
+<div class="table-wrap"><table><thead><tr><th>功能</th><th>存在哪裡</th><th>誰說了算</th></tr></thead><tbody><tr><td>打開配方頁／用途頁</td><td>客戶端</td><td>伺服器端發指令，客戶端執行</td></tr><tr><td>Alt 複製 ID</td><td>客戶端</td><td>只有你自己看得到</td></tr><tr><td>Tooltip 隱藏</td><td>客戶端</td><td>只有你自己看得到</td></tr><tr><td>分類隱藏與排序</td><td>客戶端</td><td>只有你自己看得到</td></tr><tr><td>可見性規則</td><td>伺服器端</td><td>伺服器說了算，全服一致</td></tr><tr><td>資訊頁說明</td><td>伺服器端</td><td>伺服器說了算，全服一致</td></tr><tr><td>燃料燃燒時間</td><td>伺服器端</td><td>伺服器說了算，全服一致</td></tr><tr><td>藥水效果停用</td><td>伺服器端</td><td>伺服器說了算，全服一致</td></tr><tr><td>配方移除</td><td>伺服器端</td><td>伺服器說了算，全服一致</td></tr></tbody></table></div>
+<div class="callout">記一句話：<strong>藏東西、改自己的介面是客戶端的；藏給別人看、改規則是伺服器端的。</strong></div></section>
+        <footer class="page-footer"><span>JEI Commands · 功能指南</span><span>根據目前原始碼整理 · 實際行為以你的伺服器設定為準</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

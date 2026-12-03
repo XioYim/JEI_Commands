@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>연료 관리 · JEI Commands 기능 가이드</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/fuel.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/fuel.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/fuel.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/fuel.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/fuel.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/fuel.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/fuel.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>기능 안내서</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="챕터 탐색">
+        <a href="index.html">개요</a><a href="introduction.html">소개와 설치</a><a href="quick-start.html">시작하기</a><a href="open-page.html">레시피 페이지 열기</a><a href="copy-id.html">ID 복사</a><a href="tooltip.html">Tooltip 관리</a><a href="category.html">카테고리 관리</a><a href="visibility.html">가시성 규칙</a><a href="info-page.html">정보 페이지 작성</a><a href="fuel.html" aria-current="page">연료 관리</a><a href="effect.html">물약 효과</a><a href="recipe-remove.html">레시피 제거</a><a href="arcane-anvil.html">비전 대장간</a><a href="commands.html">명령어 요약</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="챕터 탐색 열기">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">07 / FUEL</span><h1>연료 관리.</h1><p>연료 연소 시간을 바꾸고, 쓸모없는 연료 항목을 연료 페이지에서 숨기기.</p><div class="tags"><span class="tag">서버가 연소값 결정</span><span class="tag">클라이언트 표시 필터</span><span class="tag">두 개는 분리</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>이 페이지의 목차</h2><ol><a href="#split">두 개를 구분해야 함</a><a href="#burn">연소 시간 바꾸기</a><a href="#hide">연료 항목 숨기기</a><a href="#export">연료 테이블 내보내기</a></ol><p class="toc-note">각 페이지는 누가 쓸 수 있는지, 언제 적용되는지, 기본 JEI와 어떻게 다른지 알려줍니다.</p></nav>
+      <article>
+        <section class="page-section" id="split"><h2><span class="num">01</span>두 개를 구분해야 함</h2><p>연료 관련 기능이 두 개 독립적입니다. 하나는 <strong>게임에서 실제 연소 시간</strong>을 정하는 거(서버가 결정), 다른 하나는 <strong>JEI 페이지에 뭘 보여줄지</strong>만 정하는 거.</p>
+<div class="table-wrap"><table><thead><tr><th>기능</th><th>영향</th><th>어디에 있음</th><th>파일</th></tr></thead><tbody><tr><td>연소 시간 커스텀</td><td>실제로 얼마나 태울 수 있는지</td><td>서버</td><td><span class="inline-code">jei_burn_times.toml</span></td></tr><tr><td>연료 페이지 표시 필터</td><td>JEI에서 보이는 것만 영향</td><td>클라이언트</td><td><span class="inline-code">jei_fuel_hide.toml</span></td></tr></tbody></table></div>
+<div class="callout warn"><strong>표시 필터는 실제 연소 시간을 안 바꿉니다</strong>. 석탄 블록을 연료 페이지에서 숨겨도 여전히 1600 tick은 타오릅니다. 그래서 이 두 기능이 파일도 따로 나눠져 있는 겁니다.</div></section>
+<section class="page-section" id="burn"><h2><span class="num">02</span>연소 시간 바꾸기</h2><p>정품 연료 중에 서버 컨디션이랑 안 맞는 게 있죠 — 예를 들어 폐기물 통도 조금은 태웠으면 좋겠다. 설정 화면에서 바꾸면 됩니다.</p>
+<ul class="rules"><li><span class="n">1</span><span><strong><span class="inline-code">/jeic</span> 설정 화면</strong> 들어가서 연료 관리 그룹 찾기.</span></li><li><span class="n">2</span><span><strong>「＋ 추가/조회 아이템」 클릭</strong>해서 인벤토리에서 연료로 쓸 아이템 고르기.</span></li><li><span class="n">3</span><span><strong>연소 시간 입력</strong>. 단위는 tick — 20 tick이 1초라서 1600 tick은 80초.</span></li><li><span class="n">4</span><span><strong>저장 클릭</strong>하면 서버가 받아서 전체 서버에 방송함.</span></li></ul>
+<div class="example"><span class="label">tick 환산</span><p>1초 = 20 tick · 1분 = 1200 tick · 석탄 1600 tick = 80초 · 나무 300 tick = 15초</p></div>
+<div class="callout"><strong>JEI 연료 페이지에서 비교 가능</strong>. 연료에 마우스를 올리면 툴팁에 「서버 연소값: 1600 tick (로컬: 300), 서버 기준」처럼 표시됩니다.</div>
+<p>서버 설정을 고친 뒤엔 서버에서 <span class="inline-code">/jeireload server</span>를 실행해서 스냅샷을 다시 보내면 전체 서버가 동기화됩니다.</p></section>
+<section class="page-section" id="hide"><h2><span class="num">03</span>연료 항목 숨기기</h2><p>안 쓰는 연료(잡동사니 같은 것)는 JEI에 아예 안 보이는 게 낫죠. 바로 숨기면 됩니다.</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>같은 설정 화면</strong>, 연료 관리 그룹에서.</span></li><li><span class="n">2</span><span><strong>「＋ 추가/조회 아이템」 클릭</strong>해서 목록에 추가.</span></li><li><span class="n">3</span><span><strong>상태 전환</strong>: 표시 중 → 숨김 중.</span></li><li><span class="n">4</span><span><strong>임계값도 설정 가능</strong> — 연소 시간이 어떤 값보다 낮은 것만 숨겨서, 쓸데없는 연료를 한 번에 정리.</span></li></ul>
+<div class="callout good"><strong>순수 로컬</strong>. 본인 JEI에서 보는 연료 페이지만 영향을 받고, 남은 똑같음.</div></section>
+<section class="page-section" id="export"><h2><span class="num">04</span>연료 테이블 내보내기</h2><p>서버에 있는 모든 연료의 연소값을 확인하거나, 이 표를 백업하고 싶으면 내보내면 됩니다.</p>
+<div class="example"><span class="label">명령어</span><p><span class="inline-code">/jeiexport fuel</span> → <span class="inline-code">fuel_values.txt</span>로 내보내고, 연소값 낮은 순으로 정렬.</p></div>
+<p>내보내기 하면 채팅창에 메시지가 뜨고, 「클릭해서 내보낸 경로 복사」를 누르면 파일 위치가 복사됩니다.</p>
+<details><summary>설정 화면에서도 가능</summary><p><span class="inline-code">/jeic</span> → 「기능 모음」 그룹 → 「연료 연소 시간 내보내기」. 동작은 명령어와 같고 경로도 자동으로 복사됨.</p></details></section>
+        <footer class="page-footer"><span>JEI Commands · 기능 안내서</span><span>현재 소스를 기준으로 정리 · 실제 동작은 서버 설정에 따릅니다</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Эффекты зелий · Гайд по JEI Commands</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/effect.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/effect.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/effect.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/effect.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/effect.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/effect.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/effect.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>РУКОВОДСТВО</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="Навигация по разделам">
+        <a href="index.html">Обзор</a><a href="introduction.html">Описание и установка</a><a href="quick-start.html">Быстрый старт</a><a href="open-page.html">Открыть страницу рецепта</a><a href="copy-id.html">Копирование ID</a><a href="tooltip.html">Управление Tooltip</a><a href="category.html">Управление категориями</a><a href="visibility.html">Правила видимости</a><a href="info-page.html">Страницы информации</a><a href="fuel.html">Управление топливом</a><a href="effect.html" aria-current="page">Эффекты зелий</a><a href="recipe-remove.html">Удаление рецептов</a><a href="arcane-anvil.html">Арканная наковальня</a><a href="commands.html">Сводка команд</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="Открыть навигацию по разделам">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">08 / EFFECT</span><h1>Эффекты зелий.</h1><p>Три уровня управления эффектами зелий: просто скрыть, скрыть только для себя, отключить на всём сервере.</p><div class="tags"><span class="tag">Нужен JEED</span><span class="tag">Решает сервер</span><span class="tag">Три состояния</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>На этой странице</h2><ol><a href="#three-states">Три состояния</a><a href="#manage">Как управлять</a><a href="#page">Страница эффектов зелий</a><a href="#edit">Поменять описания</a></ol><p class="toc-note">На каждой странице указано, кто может использовать функцию, когда она действует и чем отличается от ванильного JEI.</p></nav>
+      <article>
+        <section class="page-section" id="three-states"><h2><span class="num">01</span>Три состояния</h2><p>Один и тот же эффект можно перевести в одно из трёх состояний. Разберёшься с тремя — дальше всё пойдёт проще.</p>
+<div class="table-wrap"><table><thead><tr><th>Состояние</th><th>В JEI</th><th>Работает в игре</th><th>Кого касается</th></tr></thead><tbody><tr><td>Обычный</td><td>Показывается</td><td>Да</td><td>Все</td></tr><tr><td>Скрыт</td><td>Не показывается</td><td>Да</td><td>Только ты</td></tr><tr><td>Отключён</td><td>Не показывается</td><td><strong>Нет</strong></td><td><strong>Весь сервер</strong></td></tr></tbody></table></div>
+<div class="callout warn"><strong>«Отключено» — это по-настоящему отключено</strong>. Зелья, еда и команды перестают работать, эффект не получить вообще ниоткуда. Действует на весь сервер, для одного игрока не отменить.</div>
+<p>У отключения есть побочка: при следующем запуске JEED больше не зарегистрирует этот эффект, так что в JEI он тоже исчезнет. Вернуть — командой <span class="inline-code">restore</span>.</p></section>
+<section class="page-section" id="manage"><h2><span class="num">02</span>Как управлять</h2><p>Два способа: команды — для скриптов, экран настроек — для тех, кто любит тыкать кнопками.</p>
+<div class="table-wrap"><table><thead><tr><th>Команда</th><th>Права</th><th>Действие</th></tr></thead><tbody><tr><td><span class="inline-code">/jeedeffect hide &lt;эффект&gt;</span></td><td>Всем</td><td>Скрыть эффект в JEI (только у себя)</td></tr><tr><td><span class="inline-code">/jeedeffect show &lt;эффект&gt;</span></td><td>Всем</td><td>Снять скрытие</td></tr><tr><td><span class="inline-code">/jeedeffect list</span></td><td>Всем</td><td>Список скрытых и отключённых эффектов</td></tr><tr><td><span class="inline-code">/jeedeffect remove &lt;эффект&gt;</span></td><td>OP2</td><td><strong>Отключить эффект на всём сервере</strong></td></tr><tr><td><span class="inline-code">/jeedeffect restore &lt;эффект&gt;</span></td><td>OP2</td><td>Вернуть отключённый эффект</td></tr></tbody></table></div>
+<p>Не путай <span class="inline-code">hide</span> и <span class="inline-code">remove</span>: <span class="inline-code">hide</span> — клиентское поведение, просто прячет отображение; <span class="inline-code">remove</span> — серверное, по-настоящему отключает. Названия похожи, а права совсем разные.</p>
+<details><summary>Управление в экране настроек</summary><p>Зайди в экран <span class="inline-code">/jeic</span> и найди группу «Управление эффектами зелий».</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>«＋ Выбрать эффект»</strong> — открывает выбор эффектов, искать можно по названию или по ID эффекта. Несколько слов через пробел, совпадение нужно по всем.</span></li><li><span class="n">2</span><span><strong>Кликни по переключателю</strong> — переключает между «Скрыт» и «Отключён». Новые эффекты по умолчанию скрываются только у тебя в JEI.</span></li><li><span class="n">3</span><span><strong>Сохрани</strong> — для отключения нужен OP 2, после сохранения сервер разошлёт всем.</span></li></ul>
+<div class="callout"><strong>Новые эффекты по умолчанию «Скрыты», а не «Отключены»</strong>. Это безопасное значение по умолчанию — не отключай сразу кучу.</div></details>
+<p>В окне выбора эффектов есть счётчик «Всего: N» — жми «Обновить список», чтобы перезагрузить эффекты и описания.</p></section>
+<section class="page-section" id="page"><h2><span class="num">03</span>Страница эффектов зелий</h2><p>После установки JEED в JEI появляется вкладка «Эффекты зелий». JEI Commands умеет перехватывать её и делать удобнее.</p>
+<div class="mock-panel"><div class="mock-head"><b>Страница эффектов зелий</b><span>Один эффект — одна строка</span></div><div class="mock-rows"><div class="mock-row" style="--c:#a6e3a1;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">Скорость</span><span class="mock-track"></span><span class="mock-pct">Обычный</span></div><div class="mock-row" style="--c:#7f849c;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">Замедление</span><span class="mock-track"></span><span class="mock-pct">Скрыт</span></div><div class="mock-row" style="--c:#f38ba8;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">Отравление</span><span class="mock-track"></span><span class="mock-pct">Отключён</span></div></div></div>
+<p>После перехвата страница стала удобнее:</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>Один эффект — одна строка</strong>, всё независимо, иконки и текст выровнены.</span></li><li><span class="n">2</span><span><strong>Цвет зависит от состояния</strong> — у обычного, скрытого и отключённого свои цвета, сразу видно.</span></li><li><span class="n">3</span><span><strong>В конце строки кнопка состояния</strong> — зелёная / оранжевая / красная, клик переключает. Кнопки видны только в творческом режиме и при правах OP.</span></li><li><span class="n">4</span><span><strong>Цвет названия эффекта совпадает с JEED</strong>, как в ванильном меню зелий.</span></li><li><span class="n">5</span><span><strong>Сколько строк влезет на экран, JEI считает сам</strong> — тянешь окно, и всё мгновенно перестраивается, перезаходить в игру не надо.</span></li></ul>
+<details><summary>Как включить перехват</summary><p>В экране <span class="inline-code">/jeic</span> найди переключатель «Перехват страницы эффектов» и включи.</p>
+<p>Файл настроек — <span class="inline-code">config/jei_command/jei_jeed_page.toml</span>, там одно поле <span class="inline-code">proxy</span>: <span class="inline-code">true</span> — перехват, <span class="inline-code">false</span> — отдать обратно JEED.</p>
+<div class="callout"><strong>Всего два состояния</strong>: вкл / выкл. Варианта «удалить» нет — страницу эффектов регистрирует сам JEED, перехватить до регистрации нельзя.</div></details></section>
+<section class="page-section" id="edit"><h2><span class="num">04</span>Поменять описания</h2><p>Описания от JEED иногда слишком длинные и нудные, или хочется писать по-своему. На странице эффектов меняются <strong>правой кнопкой</strong>.</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>Кликни правой кнопкой</strong> по иконке или названию эффекта на странице.</span></li><li><span class="n">2</span><span><strong>Откроется окно редактирования</strong> с текущим языковым ключом и текстом.</span></li><li><span class="n">3</span><span><strong>Правь по одной строке</strong>, пустые игнорируются.</span></li><li><span class="n">4</span><span><strong>Нажми «Сохранить»</strong> — сработает сразу, перезаходить не надо.</span></li><li><span class="n">5</span><span><strong>«Сбросить на умолчание»</strong> в один клик возвращает исходный текст JEED.</span></li></ul>
+<div class="callout good"><strong>Ты правишь свой локальный слой</strong>, он лежит в <span class="inline-code">config/jei_commands_desc_overrides.json</span>. На других игроков это не влияет, и ванильные файлы у тебя не трогаются.</div>
+<p>Описания чар у ванильной наковальни меняются так же — правой кнопкой по записи чар в шпаргалке наковальни.</p></section>
+        <footer class="page-footer"><span>JEI Commands · Руководство</span><span>Составлено по текущему исходному коду · реальное поведение зависит от настроек сервера</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>소개와 설치 · JEI Commands 기능 가이드</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/introduction.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/introduction.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/introduction.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/introduction.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/introduction.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/introduction.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/introduction.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>기능 안내서</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="챕터 탐색">
+        <a href="index.html">개요</a><a href="introduction.html" aria-current="page">소개와 설치</a><a href="quick-start.html">시작하기</a><a href="open-page.html">레시피 페이지 열기</a><a href="copy-id.html">ID 복사</a><a href="tooltip.html">Tooltip 관리</a><a href="category.html">카테고리 관리</a><a href="visibility.html">가시성 규칙</a><a href="info-page.html">정보 페이지 작성</a><a href="fuel.html">연료 관리</a><a href="effect.html">물약 효과</a><a href="recipe-remove.html">레시피 제거</a><a href="arcane-anvil.html">비전 대장간</a><a href="commands.html">명령어 요약</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="챕터 탐색 열기">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">00 / INTRODUCTION</span><h1>소개와 설치.</h1><p>먼저 이게 어떤 포지션인지, 어떤 버전을 써야 하는지, 같이 깔 뭐가 필요한지 정리하고 시작합시다.</p><div class="tags"><span class="tag">1.20.1 Forge</span><span class="tag">1.21.1 NeoForge</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>이 페이지의 목차</h2><ol><a href="#what">이게 뭔지</a><a href="#versions">버전과 의존성</a><a href="#install">설치 순서</a><a href="#roles">클라이언트와 서버의 역할 분담</a></ol><p class="toc-note">각 페이지는 누가 쓸 수 있는지, 언제 적용되는지, 기본 JEI와 어떻게 다른지 알려줍니다.</p></nav>
+      <article>
+        <section class="page-section" id="what"><h2><span class="num">01</span>이게 뭔지</h2><p>JEI Commands는 새로운 아이템 브라우저가 아닙니다. [JEI](https://modrinth.com/mod/jei)에 붙는 애드온 모드입니다. 깔면 채팅창에 명령어 한 줄로 JEI 페이지가 열리고, 설정 화면을 띄워서 JEI 동작을 자기 서버에 맞게 바꿀 수 있습니다.</p>
+<div class="grid-3"><div class="mini-card"><b>플레이어에게</b><span>명령어 한 줄로 레시피 페이지를 바로 띄워줌. JEI에서 한참 찾을 필요 없음.</span></div><div class="mini-card"><b>서버주에게</b><span>진행도에 따라 레시피 숨기고, 아이템에 설명 쓰고, 싫은 레시피 삭제.</span></div><div class="mini-card"><b>모드팩 제작자에게</b><span>설정 화면으로 관리하면 JSON을 일일이 안 고쳐도 됨.</span></div></div>
+<div class="callout warn"><strong>JEI를 대체하지 않습니다</strong>. JEI Commands의 모든 기능은 JEI API 위에 얹혀 있어서, JEI가 없으면 아무 일도 일어나지 않습니다.</div></section>
+<section class="page-section" id="versions"><h2><span class="num">02</span>버전과 의존성</h2><div class="table-wrap"><table><thead><tr><th>게임 버전</th><th>로더</th><th>저장소 브랜치</th><th>설명</th></tr></thead><tbody><tr><td>1.20.1</td><td>Forge</td><td><span class="inline-code">1.20.1</span></td><td>안정적, UI랑 기능이 제일 완성도 높음</td></tr><tr><td>1.21.1</td><td>NeoForge</td><td><span class="inline-code">1.21.1</span></td><td>새 버전 라인, 일부 연동 기능은 아직 추가 중</td></tr></tbody></table></div>
+<p>네가 하고 있는 버전 라인에 맞는 jar를 쓰세요. <strong>1.20.1 jar를 1.21.1에 넣으면 안 됩니다</strong>, 로더가 못 읽어요.</p>
+<div class="grid-2"><div class="mini-card"><b>JEI (필수)</b><span>클라이언트랑 서버 둘 다 설치. 19.76 버전부터는 <span class="inline-code">mezz_config</span>도 같이 필요.</span></div><div class="mini-card"><b>JEED (선택)</b><span>Just Enough Effect Descriptions. 물약 효과 설명 페이지랑 효과 관리를 쓰려면 설치.</span></div><div class="mini-card"><b>KubeJS (선택)</b><span>레시피 제거 기능을 쓰려면 필요. JEI Commands가 스크립트를 만들어서 실행해 줍니다.</span></div><div class="mini-card"><b>아이언 매직 (선택)</b><span>비전 대장간 요약 페이지가 필요할 때만. 특정 버전에서만 동작.</span></div></div>
+<div class="callout"><strong>서버에는 JEI를 안 깔아도 됩니다</strong>. JEI는 순수 클라이언트 UI 모드라 서버는 JEI Commands만 있으면 명령어 등록이랑 상태 동기화가 됩니다. 그래도 플레이어가 레시피 페이지를 열려면 클라이언트엔 JEI가 필요합니다.</div></section>
+<section class="page-section" id="install"><h2><span class="num">03</span>설치 순서</h2><ul class="rules"><li><span class="n">1</span><span><strong>로더 설치</strong>. 1.20.1이면 맞는 버전의 Forge, 1.21.1이면 맞는 버전의 NeoForge.</span></li><li><span class="n">2</span><span><strong>클라이언트에 JEI 설치</strong>. 게임 버전이랑 맞아야 함. JEI 19.76 이후엔 <span class="inline-code">mezz_config</span>도 추가.</span></li><li><span class="n">3</span><span><strong>클라이언트에 JEI Commands jar 설치</strong>. Releases에서 네 버전 라인 걸로 받으면 됩니다.</span></li><li><span class="n">4</span><span><strong>필요하면 JEED 설치</strong>. 효과 설명 페이지나 효과 숨김/차단을 쓸 때만 필요.</span></li><li><span class="n">5</span><span><strong>서버에 JEI Commands jar 설치</strong>. JEI 없이도 서버는 뜹니다.</span></li><li><span class="n">6</span><span><strong>필요하면 KubeJS 설치</strong>. 레시피 제거를 하려면 필요하고, 양쪽 다 설치해야 함.</span></li></ul>
+<div class="example"><span class="label">폴더는 이렇게 생김</span><p><span class="inline-code">mods/jei-19.76.0.0.jar</span> · <span class="inline-code">mods/mezz_config-…jar</span> · <span class="inline-code">mods/jei_commands-…jar</span> · 선택 <span class="inline-code">mods/jeed-…jar</span></p></div>
+<div class="callout good">설치하고 게임 들어가서 <span class="inline-code">/jeic</span> 입력 후 엔터. 설정 화면이 열리면 제대로 설치된 겁니다. 안 열리면 거의 JEI가 없거나 버전이 안 맞아요.</div></section>
+<section class="page-section" id="roles"><h2><span class="num">04</span>클라이언트와 서버의 역할 분담</h2><p>어떤 게 내 컴퓨터에 있고 어떤 게 서버에 있는지 알면 '남들은 있는데 나는 왜 없지' 같은 혼란을 많이 줄일 수 있습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>기능</th><th>어디에 있음</th><th>누가 결정</th></tr></thead><tbody><tr><td>레시피 / 용도 페이지 열기</td><td>클라이언트</td><td>서버가 명령어 보내고 클라이언트가 실행</td></tr><tr><td>Alt로 ID 복사</td><td>클라이언트</td><td>본인만 보임</td></tr><tr><td>Tooltip 숨기기</td><td>클라이언트</td><td>본인만 보임</td></tr><tr><td>카테고리 숨김 및 정렬</td><td>클라이언트</td><td>본인만 보임</td></tr><tr><td>가시성 규칙</td><td>서버</td><td>서버가 결정, 전체 서버 동일</td></tr><tr><td>정보 페이지 설명</td><td>서버</td><td>서버가 결정, 전체 서버 동일</td></tr><tr><td>연료 연소 시간</td><td>서버</td><td>서버가 결정, 전체 서버 동일</td></tr><tr><td>물약 효과 차단</td><td>서버</td><td>서버가 결정, 전체 서버 동일</td></tr><tr><td>레시피 제거</td><td>서버</td><td>서버가 결정, 전체 서버 동일</td></tr></tbody></table></div>
+<div class="callout">한 문장만 기억하세요: <strong>자기가 숨기거나 자기 화면 바꾸는 건 클라이언트, 남한테 보이게 안 하거나 규칙을 바꾸는 건 서버.</strong></div></section>
+        <footer class="page-footer"><span>JEI Commands · 기능 안내서</span><span>현재 소스를 기준으로 정리 · 실제 동작은 서버 설정에 따릅니다</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Удаление рецептов · Гайд по JEI Commands</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/recipe-remove.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/recipe-remove.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/recipe-remove.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/recipe-remove.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/recipe-remove.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/recipe-remove.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/recipe-remove.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>РУКОВОДСТВО</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="Навигация по разделам">
+        <a href="index.html">Обзор</a><a href="introduction.html">Описание и установка</a><a href="quick-start.html">Быстрый старт</a><a href="open-page.html">Открыть страницу рецепта</a><a href="copy-id.html">Копирование ID</a><a href="tooltip.html">Управление Tooltip</a><a href="category.html">Управление категориями</a><a href="visibility.html">Правила видимости</a><a href="info-page.html">Страницы информации</a><a href="fuel.html">Управление топливом</a><a href="effect.html">Эффекты зелий</a><a href="recipe-remove.html" aria-current="page">Удаление рецептов</a><a href="arcane-anvil.html">Арканная наковальня</a><a href="commands.html">Сводка команд</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="Открыть навигацию по разделам">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">09 / RECIPE REMOVE</span><h1>Удаление рецептов.</h1><p>Клик в игре — и рецепта больше нет на всём сервере.</p><div class="tags"><span class="tag">Нужен KubeJS</span><span class="tag">Нужен OP 2</span><span class="tag">Творческий режим</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>На этой странице</h2><ol><a href="#idea">Что он делает</a><a href="#button">Кнопка в интерфейсе</a><a href="#state">Четыре состояния</a><a href="#cmd">Управление командами</a><a href="#how">Как это выглядит в деле</a></ol><p class="toc-note">На каждой странице указано, кто может использовать функцию, когда она действует и чем отличается от ванильного JEI.</p></nav>
+      <article>
+        <section class="page-section" id="idea"><h2><span class="num">01</span>Что он делает</h2><p>Функция превращает «поменять рецепт» из «править датапак + перезапустить сервер» в «кликнуть в игре». Админ в творческом режиме открывает JEI, кликает по рецепту, который игрокам крафтить не надо, — и рецепта нет.</p>
+<div class="grid-2"><div class="mini-card"><b>Правда удаляет</b><span>Рецепт пропадает из списка крафта у игроков, а не просто прячется.</span></div><div class="mini-card"><b>Сам пишет скрипт</b><span>JEI Commands сгенерирует скрипт для KubeJS: он работает постоянно и не требует ручного обслуживания.</span></div><div class="mini-card"><b>Видно сразу</b><span>Удалённый рецепт остаётся в JEI под серой заливкой — видно, что ты удалил.</span></div><div class="mini-card"><b>Можно передумать</b><span>Кликни ещё раз — вернётся, и скрипт перепишется.</span></div></div>
+<div class="callout warn"><strong>Функции нужен KubeJS</strong>. Без него кнопки не будет, а команда скажет «рецепт не найден».</div></section>
+<section class="page-section" id="button"><h2><span class="num">02</span>Кнопка в интерфейсе</h2><p>На страницах рецептов JEI в правом верхнем углу каждого рецепта появляется маленькая кнопка 13×13. Её видят только игроки в <strong>творческом режиме с правами OP 2</strong>.</p>
+<div class="mock-panel"><div class="mock-head"><b>Кнопка рецепта</b><span>Справа сверху</span></div><div class="mock-rows"><div class="mock-row" style="--c:#3FB950;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">Рецепт палок</span><span class="mock-track"><span class="mock-fill" style="--gradient:linear-gradient(90deg,#3FB950,#3FB950)"></span><span class="mock-seg" title="Обычный"></span></span><span class="mock-pct">зелёный</span></div><div class="mock-row" style="--c:#E3802A;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">Рецепт алмаза</span><span class="mock-track"><span class="mock-fill" style="--gradient:linear-gradient(90deg,#E3802A,#E3802A)"></span><span class="mock-seg" title="К удалению"></span></span><span class="mock-pct">оранжевый</span></div><div class="mock-row" style="--c:#D24B3E;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">Рецепт железного блока</span><span class="mock-track"><span class="mock-fill" style="--gradient:linear-gradient(90deg,#D24B3E,#D24B3E)"></span><span class="mock-seg" title="Удалён"></span></span><span class="mock-pct">красный</span></div></div></div>
+<ul class="rules"><li><span class="n">1</span><span><strong>Левая кнопка</strong> — переключает состояние удаления рецепта.</span></li><li><span class="n">2</span><span><strong>Правая кнопка</strong> — выполняет перезагрузку, чтобы изменения вступили в силу. Кулдаун 3 секунды.</span></li><li><span class="n">3</span><span><strong>Вид кнопки</strong> — тонкая чёрная рамка вокруг цветного квадратика 9×9; при наведении рамка белеет.</span></li></ul>
+<div class="callout"><strong>У левой кнопки кулдауна нет, у правой есть</strong>. Правая пересобирает всю таблицу рецептов, левая просто меняет статус — кликай сколько хочешь.</div></section>
+<section class="page-section" id="state"><h2><span class="num">03</span>Четыре состояния</h2><p>Цвет кнопки — это текущее состояние рецепта. Разберёшься в четырёх цветах — поймёшь функцию целиком.</p>
+<div class="table-wrap"><table><thead><tr><th>Цвет</th><th>Состояние</th><th>Что значит</th></tr></thead><tbody><tr><td>Зелёный</td><td>Обычный</td><td>Рецепт на месте, можно крафтить</td></tr><tr><td>Оранжевый</td><td>К удалению</td><td>Уже помечен, пропадёт после перезагрузки; пока крафтить можно</td></tr><tr><td>Красный</td><td>Удалён</td><td>Уже нет, на месте рецепта осталась метка</td></tr><tr><td>Синий</td><td>К возврату</td><td>Уже помечен на возврат, вернётся после перезагрузки; пока крафтить нельзя</td></tr></tbody></table></div>
+<p>Оранжевый — «ещё не сработало», красный — «уже сработало». Смотри внимательно, потом кликай.</p>
+<details><summary>При наведении мышкой видно, что будет дальше</summary><p>В подсказке кнопки написано: текущее состояние, состояние после перезагрузки, что сделает левая кнопка и что — правая.</p>
+<div class="example"><span class="label">Текст подсказки</span><p>Клик переключает состояние / текущее состояние: к удалению · крафтить можно / после перезагрузки: удалён · только для справки / левая кнопка: обычный · можно крафтить / правая кнопка: перезагрузка (кулдаун 3 секунды)</p></div></details></section>
+<section class="page-section" id="cmd"><h2><span class="num">04</span>Управление командами</h2><p>Не хочешь тыкать кнопки — на сервере есть команды.</p>
+<div class="table-wrap"><table><thead><tr><th>Команда</th><th>Действие</th></tr></thead><tbody><tr><td><span class="inline-code">/jeicrecipe remove &lt;ID рецепта&gt;</span></td><td>Пометить рецепт на удаление</td></tr><tr><td><span class="inline-code">/jeicrecipe restore &lt;ID рецепта&gt;</span></td><td>Отменить удаление</td></tr><tr><td><span class="inline-code">/jeicrecipe list</span></td><td>Список удалённых рецептов</td></tr></tbody></table></div>
+<div class="callout warn"><strong>Сами команды перезагрузку не запускают</strong>. Перезагрузка датапака выкидывает игроков, поэтому скрипт пишется заранее, а удаление срабатывает при следующей перезагрузке. В ответе будет напоминание.</div>
+<p><span class="inline-code">ALREADY_REMOVED</span> и <span class="inline-code">NOT_REMOVED</span> в ответе — это идемпотентные результаты, а не ошибки: повторный запуск той же команды так и работает.</p></section>
+<section class="page-section" id="how"><h2><span class="num">05</span>Как это выглядит в деле</h2><div class="flow"><div class="flow-node"><b>Пометить</b>Творческий режим + OP, левая кнопка или команда</div><div class="flow-arrow">→</div><div class="flow-node"><b>Написать скрипт</b>Сервер сам пишет скрипт удаления для KubeJS</div><div class="flow-arrow">→</div><div class="flow-node"><b>Перезагрузка</b>Правая кнопка или перезагрузка на сервере</div><div class="flow-arrow">→</div><div class="flow-node"><b>Сработало</b>Рецепт исчез, в JEI осталась красная рамка</div></div>
+<p>Весь процесс сохраняется в двух местах:</p>
+<div class="table-wrap"><table><thead><tr><th>Файл</th><th>Что внутри</th></tr></thead><tbody><tr><td><span class="inline-code">config/jei_command/removed_recipes.json</span></td><td>Снимок удалённого (полные данные рецептов)</td></tr><tr><td><span class="inline-code">kubejs/server_scripts/jeic_removals_generated_do_not_edit_a7f3c9/jeic_removals.js</span></td><td>Сгенерированный скрипт удаления, по строке на рецепт</td></tr></tbody></table></div>
+<div class="callout warn"><strong>Папка скрипта специально названа так длинно</strong>: <span class="inline-code">do_not_edit</span> в имени нужно, чтобы рука не сорвалась. Правки перезапишутся при следующей перезагрузке.</div>
+<p>И ещё: <strong>рецепты, которые уже скрыты, защищены в первую очередь</strong>. Если ты уже скрыл рецепт правилами видимости, эта функция не будет считать его «на удаление».</p></section>
+        <footer class="page-footer"><span>JEI Commands · Руководство</span><span>Составлено по текущему исходному коду · реальное поведение зависит от настроек сервера</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>指令速查 · JEI Commands 功能指南</title>
+  <link rel="stylesheet" href="assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/commands.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/commands.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/commands.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/commands.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/commands.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/commands.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/commands.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>功能指南</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="章节导航">
+        <a href="index.html">总览</a><a href="introduction.html">介绍与安装</a><a href="quick-start.html">玩家入门</a><a href="open-page.html">打开配方页</a><a href="copy-id.html">复制 ID</a><a href="tooltip.html">Tooltip 管理</a><a href="category.html">分类管理</a><a href="visibility.html">可见性规则</a><a href="info-page.html">信息页编写</a><a href="fuel.html">燃料管理</a><a href="effect.html">药水效果</a><a href="recipe-remove.html">配方移除</a><a href="arcane-anvil.html">奥术铁砧</a><a href="commands.html" aria-current="page">指令速查</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="打开章节导航">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">11 / COMMANDS</span><h1>指令速查。</h1><p>全部指令一览。按功能分组，标明端和权限。</p><div class="tags"><span class="tag">权限 OP 2 = 管理员</span><span class="tag">客户端指令无权限概念</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>本页目录</h2><ol><a href="#page">打开 JEI 页面</a><a href="#effect-cmd">药水效果</a><a href="#recipe-cmd">配方移除</a><a href="#reload-cmd">重载</a><a href="#client-cmd">客户端工具</a><a href="#tip-cmd">Tooltip</a></ol><p class="toc-note">每页都标明谁能用、什么时候生效、和原版 JEI 的区别。</p></nav>
+      <article>
+        <section class="page-section" id="page"><h2><span class="num">01</span>打开 JEI 页面</h2><div class="table-wrap"><table><thead><tr><th>指令</th><th>端</th><th>权限</th><th>作用</th></tr></thead><tbody><tr><td><span class="inline-code">/jeiitemr &lt;物品&gt;</span></td><td>服务端</td><td>全员</td><td>打开配方（R）页，可加 <span class="inline-code">category &lt;分类ID&gt;</span></td></tr><tr><td><span class="inline-code">/jeiitemu &lt;物品&gt;</span></td><td>服务端</td><td>全员</td><td>打开用途（U）页，可加 <span class="inline-code">category &lt;分类ID&gt;</span></td></tr><tr><td><span class="inline-code">/jeiiteme &lt;效果&gt;</span></td><td>服务端</td><td>全员</td><td>打开 JEED 效果描述页</td></tr></tbody></table></div>
+<p>物品和效果都支持 Tab 补全。</p></section>
+<section class="page-section" id="effect-cmd"><h2><span class="num">02</span>药水效果</h2><div class="table-wrap"><table><thead><tr><th>指令</th><th>端</th><th>权限</th><th>作用</th></tr></thead><tbody><tr><td><span class="inline-code">/jeedeffect hide &lt;效果&gt;</span></td><td>客户端</td><td>全员</td><td>在 JEI 里隐藏（只影响自己）</td></tr><tr><td><span class="inline-code">/jeedeffect show &lt;效果&gt;</span></td><td>客户端</td><td>全员</td><td>取消隐藏</td></tr><tr><td><span class="inline-code">/jeedeffect list</span></td><td>客户端</td><td>全员</td><td>列出隐藏 / 禁用的效果</td></tr><tr><td><span class="inline-code">/jeedeffect remove &lt;效果&gt;</span></td><td>服务端</td><td>OP2</td><td>全服禁用这个效果</td></tr><tr><td><span class="inline-code">/jeedeffect restore &lt;效果&gt;</span></td><td>服务端</td><td>OP2</td><td>恢复被禁用的效果</td></tr></tbody></table></div>
+<div class="callout warn"><strong><span class="inline-code">hide</span> 和 <span class="inline-code">remove</span> 完全不是一回事</strong>。前者只藏显示，后者真禁用。权限差一级说明风险差很多。</div></section>
+<section class="page-section" id="recipe-cmd"><h2><span class="num">03</span>配方移除</h2><div class="table-wrap"><table><thead><tr><th>指令</th><th>端</th><th>权限</th><th>作用</th></tr></thead><tbody><tr><td><span class="inline-code">/jeicrecipe remove &lt;配方&gt;</span></td><td>服务端</td><td>OP2</td><td>标记移除，重载后生效</td></tr><tr><td><span class="inline-code">/jeicrecipe restore &lt;配方&gt;</span></td><td>服务端</td><td>OP2</td><td>取消移除</td></tr><tr><td><span class="inline-code">/jeicrecipe list</span></td><td>服务端</td><td>OP2</td><td>列出已移除的配方</td></tr></tbody></table></div>
+<p>指令不触发重载，回执会提醒你自己去重载。</p></section>
+<section class="page-section" id="reload-cmd"><h2><span class="num">04</span>重载</h2><div class="table-wrap"><table><thead><tr><th>指令</th><th>端</th><th>权限</th><th>作用</th></tr></thead><tbody><tr><td><span class="inline-code">/jeireload</span></td><td>客户端</td><td>全员</td><td>热重载本机配置，输出一行摘要</td></tr><tr><td><span class="inline-code">/jeireload silent</span></td><td>客户端</td><td>全员</td><td>同上但不打聊天输出</td></tr><tr><td><span class="inline-code">/jeireload server</span></td><td>服务端</td><td>OP2</td><td>重载服务端配置并重推快照</td></tr><tr><td><span class="inline-code">/jeivis status</span></td><td>客户端</td><td>全员</td><td>看可见性规则的运行时状态</td></tr></tbody></table></div>
+<div class="callout"><strong><span class="inline-code">/jeireload silent</span> 的行为被锁死了</strong>：静默、普通权限、纯客户端执行。HD 那边存完配置会调它来自动刷新，不能改。</div></section>
+<section class="page-section" id="client-cmd"><h2><span class="num">05</span>客户端工具</h2><div class="table-wrap"><table><thead><tr><th>指令</th><th>作用</th></tr></thead><tbody><tr><td><span class="inline-code">/jeicopyid [on\|off\|toggle]</span></td><td>Alt 复制 ID 开关，持久化</td></tr><tr><td><span class="inline-code">/jeicategory hide &lt;分类&gt;</span></td><td>隐藏一个分类页签</td></tr><tr><td><span class="inline-code">/jeicategory show &lt;分类&gt;</span></td><td>恢复一个分类页签</td></tr><tr><td><span class="inline-code">/jeicategory move &lt;分类&gt; &lt;位置&gt;</span></td><td>调整分类顺序，位置从 1 开始</td></tr><tr><td><span class="inline-code">/jeicategory list</span></td><td>列出已隐藏的分类</td></tr><tr><td><span class="inline-code">/jeiexport fuel</span></td><td>导出燃料燃烧值（升序）</td></tr><tr><td><span class="inline-code">/jeiexport lang</span></td><td>导出当前语言缺译的物品</td></tr><tr><td><span class="inline-code">/jeiexport missingkey</span></td><td>导出完全没有翻译键的物品</td></tr><tr><td><span class="inline-code">/jeiexport effects</span></td><td>导出 JEED 会显示的药水效果</td></tr><tr><td><span class="inline-code">/jeiinfohide hide &lt;物品&gt;</span></td><td>隐藏物品的信息页</td></tr><tr><td><span class="inline-code">/jeiinfohide show &lt;物品&gt;</span></td><td>恢复信息页</td></tr><tr><td><span class="inline-code">/jeiinfohide list</span></td><td>列出已隐藏信息页的物品</td></tr></tbody></table></div>
+<details><summary>两个导出指令的区别</summary><p><span class="inline-code">/jeiexport lang</span> 按<strong>当前语言</strong>找缺译：中文看显示名里有没有汉字，其他语言查那个语言的资源键。</p>
+<p><span class="inline-code">/jeiexport missingkey</span> 找的是<strong>完全没有翻译键</strong>的物品，名字只能显示成原始代号。</p>
+<div class="callout"><strong>英文界面下用不了 <span class="inline-code">lang</span></strong>。英文是默认回退语言，会提示你改用 <span class="inline-code">missingkey</span>。</div></details></section>
+<section class="page-section" id="tip-cmd"><h2><span class="num">06</span>Tooltip</h2><div class="table-wrap"><table><thead><tr><th>指令</th><th>作用</th></tr></thead><tbody><tr><td><span class="inline-code">/tooltipdump [物品ID]</span></td><td>打印手持或指定物品的完整 tooltip，带行序号</td></tr><tr><td><span class="inline-code">/tooltiphide &lt;序号&gt;</span></td><td>按序号隐藏一行提示</td></tr><tr><td><span class="inline-code">/tooltipshow &lt;序号&gt;</span></td><td>按序号恢复一行提示</td></tr><tr><td><span class="inline-code">/tooltiplist</span></td><td>黑名单总览，每条带取消隐藏按钮</td></tr></tbody></table></div>
+<p>序号从 0 开始，按 <span class="inline-code">/tooltipdump</span> 输出的编号抄。</p>
+<div class="callout good"><strong><span class="inline-code">/jeic</span> 是配置界面的总入口</strong>。所有带界面的功能都在里面，不想记指令就直接输它。</div></section>
+        <footer class="page-footer"><span>JEI Commands · 功能指南</span><span>基于当前源码整理 · 具体行为以你的服务器配置为准</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="assets/guide.js"></script>
+</body>
+</html>

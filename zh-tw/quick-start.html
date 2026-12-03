@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>玩家入門 · JEI Commands 功能指南</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/quick-start.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/quick-start.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/quick-start.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/quick-start.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/quick-start.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/quick-start.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/quick-start.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>功能指南</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="章節導覽">
+        <a href="index.html">總覽</a><a href="introduction.html">介紹與安裝</a><a href="quick-start.html" aria-current="page">玩家入門</a><a href="open-page.html">開啟配方頁</a><a href="copy-id.html">複製 ID</a><a href="tooltip.html">Tooltip 管理</a><a href="category.html">分類管理</a><a href="visibility.html">可見性規則</a><a href="info-page.html">資訊頁撰寫</a><a href="fuel.html">燃料管理</a><a href="effect.html">藥水效果</a><a href="recipe-remove.html">配方移除</a><a href="arcane-anvil.html">奧術鐵砧</a><a href="commands.html">指令速查</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="開啟章節導覽">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">00 / QUICK START</span><h1>玩家入門。</h1><p>三個指令，一分鐘學會在群組裡丟配方連結。</p><div class="tags"><span class="tag">任何玩家都能用</span><span class="tag">不需要權限</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>本頁目錄</h2><ol><a href="#three">三個核心指令</a><a href="#in-chat">在群組裡發一個能點的連結</a><a href="#where">東西去哪找</a></ol><p class="toc-note">每頁都標明誰能用、什麼時候生效、和原版 JEI 的差別。</p></nav>
+      <article>
+        <section class="page-section" id="three"><h2><span class="num">01</span>三個核心指令</h2><p>JEI Commands 最常見的用途就一個：<strong>直接打開 JEI 的某個頁面</strong>，不用在物品列裡翻。三個指令就涵蓋了九成情境。</p>
+<div class="table-wrap"><table><thead><tr><th>指令</th><th>打開什麼</th><th>範例</th></tr></thead><tbody><tr><td>/jeiitemr</td><td>這個物品怎麼做的（配方頁）</td><td><span class="inline-code">/jeiitemr minecraft:diamond</span></td></tr><tr><td>/jeiitemu</td><td>這個物品能做什麼（用途頁）</td><td><span class="inline-code">/jeiitemu minecraft:diamond</span></td></tr><tr><td>/jeiiteme</td><td>這個藥水效果的說明</td><td><span class="inline-code">/jeiiteme minecraft:speed</span></td></tr></tbody></table></div>
+<p>物品 ID 你不用背。指令會<strong>自動補完</strong>——打 <span class="inline-code">/jeiitemr minecraft:dia</span> 按 Tab，JEI Commands 會幫你補成 <span class="inline-code">minecraft:diamond</span>。</p>
+<div class="example"><span class="label">實戰</span><p>有人問你鑽石怎麼弄，你回一句 <span class="inline-code">/jeiitemr minecraft:diamond</span>，他那邊就直接彈出合成表了。</p></div>
+<div class="callout good">這三個指令<strong>任何玩家都能用</strong>，不需要 OP。服主也能用，但用指令方塊或 <span class="inline-code">tellraw</span> 讓別人自動彈頁更爽。</div></section>
+<section class="page-section" id="in-chat"><h2><span class="num">02</span>在群組裡發一個能點的連結</h2><p>指令本身可以塞進聊天訊息裡，點一下就執行。這在教學影片、任務指引，或是給新人發攻略時特別好用。</p>
+<div class="example"><span class="label">tellraw 寫法</span><p>指令方塊或 <span class="inline-code">/tellraw @a</span> 裡寫 <span class="inline-code">{"text":"點擊查看鑽石來源","clickEvent":{"action":"run_command","value":"/jeiitemr minecraft:diamond"}}</span></p></div>
+<p>點文字就彈出配方頁，效果和直接輸指令一樣。這個也是服主做新手引導的好幫手。</p>
+<details><summary>指定開哪個分類頁籤</summary><p>如果一個物品有多個配方分類，可以在指令後面加 <span class="inline-code">category</span> 參數，直接跳到指定的那個頁籤。</p>
+<div class="example"><span class="label">帶分類</span><p><span class="inline-code">/jeiitemr minecraft:diamond category minecraft:smithing</span></p></div>
+<p>分類 ID 不好記？進 JEI 打開對應頁籤，在 <span class="inline-code">/jeicategory list</span> 裡能看到全部分類 ID。</p></details></section>
+<section class="page-section" id="where"><h2><span class="num">03</span>東西去哪找</h2><p>不知道某個物品的 ID 怎麼辦？JEI Commands 幫你準備好了兩條路。</p>
+<div class="grid-2"><div class="mini-card"><b>從 JEI 裡拿</b><span>在 JEI 搜尋框裡搜物品名，找到後對著物品按住 Alt，ID 直接複製到剪貼簿。</span></div><div class="mini-card"><b>從背包裡拿</b><span>把物品拖進聊天視窗，ID 會自動填進去。或對著物品按住 Alt。</span></div></div>
+<div class="callout">Alt 複製 ID 這個功能<strong>預設是關的</strong>，得用 <span class="inline-code">/jeicopyid on</span> 或在 <span class="inline-code">/jeic</span> 設定介面裡打開。詳見「複製 ID」那頁。</div>
+<div class="demo-card"><div><b>下一步</b><span>想更深入了解打開頁面這件事的細節，包括為什麼有時候點了沒反應，去看「打開配方頁」。</span></div><a href="open-page.html">打開配方頁 →</a></div></section>
+        <footer class="page-footer"><span>JEI Commands · 功能指南</span><span>根據目前原始碼整理 · 實際行為以你的伺服器設定為準</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

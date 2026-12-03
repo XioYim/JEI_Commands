@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Шпаргалка по командам · Гайд по JEI Commands</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/commands.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/commands.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/commands.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/commands.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/commands.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/commands.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/commands.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>РУКОВОДСТВО</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="Навигация по разделам">
+        <a href="index.html">Обзор</a><a href="introduction.html">Описание и установка</a><a href="quick-start.html">Быстрый старт</a><a href="open-page.html">Открыть страницу рецепта</a><a href="copy-id.html">Копирование ID</a><a href="tooltip.html">Управление Tooltip</a><a href="category.html">Управление категориями</a><a href="visibility.html">Правила видимости</a><a href="info-page.html">Страницы информации</a><a href="fuel.html">Управление топливом</a><a href="effect.html">Эффекты зелий</a><a href="recipe-remove.html">Удаление рецептов</a><a href="arcane-anvil.html">Арканная наковальня</a><a href="commands.html" aria-current="page">Сводка команд</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="Открыть навигацию по разделам">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">11 / COMMANDS</span><h1>Шпаргалка по командам.</h1><p>Все команды списком. По функциям, с пометкой стороны и прав.</p><div class="tags"><span class="tag">Права OP 2 = админ</span><span class="tag">У клиентских команд прав не бывает</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>На этой странице</h2><ol><a href="#page">Открытие страниц JEI</a><a href="#effect-cmd">Эффекты зелий</a><a href="#recipe-cmd">Удаление рецептов</a><a href="#reload-cmd">Перезагрузка</a><a href="#client-cmd">Клиентские утилиты</a><a href="#tip-cmd">Tooltip</a></ol><p class="toc-note">На каждой странице указано, кто может использовать функцию, когда она действует и чем отличается от ванильного JEI.</p></nav>
+      <article>
+        <section class="page-section" id="page"><h2><span class="num">01</span>Открытие страниц JEI</h2><div class="table-wrap"><table><thead><tr><th>Команда</th><th>Сторона</th><th>Права</th><th>Действие</th></tr></thead><tbody><tr><td><span class="inline-code">/jeiitemr &lt;предмет&gt;</span></td><td>Сервер</td><td>Все</td><td>Открывает страницу рецептов (R), можно добавить <span class="inline-code">category &lt;ID категории&gt;</span></td></tr><tr><td><span class="inline-code">/jeiitemu &lt;предмет&gt;</span></td><td>Сервер</td><td>Все</td><td>Открывает страницу применений (U), можно добавить <span class="inline-code">category &lt;ID категории&gt;</span></td></tr><tr><td><span class="inline-code">/jeiiteme &lt;эффект&gt;</span></td><td>Сервер</td><td>Все</td><td>Открывает страницу описаний эффектов JEED</td></tr></tbody></table></div>
+<p>Предметы и эффекты дописываются по Tab.</p></section>
+<section class="page-section" id="effect-cmd"><h2><span class="num">02</span>Эффекты зелий</h2><div class="table-wrap"><table><thead><tr><th>Команда</th><th>Сторона</th><th>Права</th><th>Действие</th></tr></thead><tbody><tr><td><span class="inline-code">/jeedeffect hide &lt;эффект&gt;</span></td><td>Клиент</td><td>Все</td><td>Скрывает в JEI (только у себя)</td></tr><tr><td><span class="inline-code">/jeedeffect show &lt;эффект&gt;</span></td><td>Клиент</td><td>Все</td><td>Снять скрытие</td></tr><tr><td><span class="inline-code">/jeedeffect list</span></td><td>Клиент</td><td>Все</td><td>Список скрытых и отключённых эффектов</td></tr><tr><td><span class="inline-code">/jeedeffect remove &lt;эффект&gt;</span></td><td>Сервер</td><td>OP2</td><td>Отключает эффект на всём сервере</td></tr><tr><td><span class="inline-code">/jeedeffect restore &lt;эффект&gt;</span></td><td>Сервер</td><td>OP2</td><td>Вернуть отключённый эффект</td></tr></tbody></table></div>
+<div class="callout warn"><strong><span class="inline-code">hide</span> и <span class="inline-code">remove</span> — совсем разные вещи</strong>. Первое просто прячет отображение, второе по-настоящему отключает. Разница в правах — разница в риске.</div></section>
+<section class="page-section" id="recipe-cmd"><h2><span class="num">03</span>Удаление рецептов</h2><div class="table-wrap"><table><thead><tr><th>Команда</th><th>Сторона</th><th>Права</th><th>Действие</th></tr></thead><tbody><tr><td><span class="inline-code">/jeicrecipe remove &lt;рецепт&gt;</span></td><td>Сервер</td><td>OP2</td><td>Помечает на удаление, срабатывает после перезагрузки</td></tr><tr><td><span class="inline-code">/jeicrecipe restore &lt;рецепт&gt;</span></td><td>Сервер</td><td>OP2</td><td>Отменить удаление</td></tr><tr><td><span class="inline-code">/jeicrecipe list</span></td><td>Сервер</td><td>OP2</td><td>Список удалённых рецептов</td></tr></tbody></table></div>
+<p>Команды перезагрузку не запускают — в ответе будет напоминание сделать это самому.</p></section>
+<section class="page-section" id="reload-cmd"><h2><span class="num">04</span>Перезагрузка</h2><div class="table-wrap"><table><thead><tr><th>Команда</th><th>Сторона</th><th>Права</th><th>Действие</th></tr></thead><tbody><tr><td><span class="inline-code">/jeireload</span></td><td>Клиент</td><td>Все</td><td>Горячая перезагрузка своих настроек, одна строка в чат</td></tr><tr><td><span class="inline-code">/jeireload silent</span></td><td>Клиент</td><td>Все</td><td>То же, но без вывода в чат</td></tr><tr><td><span class="inline-code">/jeireload server</span></td><td>Сервер</td><td>OP2</td><td>Перезагружает серверные настройки и шлёт снимок заново</td></tr><tr><td><span class="inline-code">/jeivis status</span></td><td>Клиент</td><td>Все</td><td>Показывает состояние правил видимости в рантайме</td></tr></tbody></table></div>
+<div class="callout"><strong>Поведение <span class="inline-code">/jeireload silent</span> зафиксировано</strong>: тихая, обычные права, только на клиенте. HD вызывает её после сохранения, чтобы обновиться автоматически, — изменить нельзя.</div></section>
+<section class="page-section" id="client-cmd"><h2><span class="num">05</span>Клиентские утилиты</h2><div class="table-wrap"><table><thead><tr><th>Команда</th><th>Действие</th></tr></thead><tbody><tr><td><span class="inline-code">/jeicopyid [on\|off\|toggle]</span></td><td>Тумблер копирования ID по Alt, состояние сохраняется</td></tr><tr><td><span class="inline-code">/jeicategory hide &lt;категория&gt;</span></td><td>Скрыть вкладку категории</td></tr><tr><td><span class="inline-code">/jeicategory show &lt;категория&gt;</span></td><td>Вернуть вкладку категории</td></tr><tr><td><span class="inline-code">/jeicategory move &lt;категория&gt; &lt;позиция&gt;</span></td><td>Поменять порядок категорий, позиции считаются с 1</td></tr><tr><td><span class="inline-code">/jeicategory list</span></td><td>Список скрытых категорий</td></tr><tr><td><span class="inline-code">/jeiexport fuel</span></td><td>Выгрузить значения горения топлива (по возрастанию)</td></tr><tr><td><span class="inline-code">/jeiexport lang</span></td><td>Выгрузить предметы без перевода на текущем языке</td></tr><tr><td><span class="inline-code">/jeiexport missingkey</span></td><td>Выгрузить предметы, у которых вообще нет ключа перевода</td></tr><tr><td><span class="inline-code">/jeiexport effects</span></td><td>Выгрузить эффекты зелий, которые показывает JEED</td></tr><tr><td><span class="inline-code">/jeiinfohide hide &lt;предмет&gt;</span></td><td>Скрыть страницу информации предмета</td></tr><tr><td><span class="inline-code">/jeiinfohide show &lt;предмет&gt;</span></td><td>Вернуть страницу информации</td></tr><tr><td><span class="inline-code">/jeiinfohide list</span></td><td>Список предметов со скрытой страницей информации</td></tr></tbody></table></div>
+<details><summary>Разница между двумя командами экспорта</summary><p><span class="inline-code">/jeiexport lang</span> ищет непереведённое <strong>для текущего языка</strong>: смотрит, есть ли в названии иероглифы, а для остальных языков ищет ключ ресурсов этого языка.</p>
+<p><span class="inline-code">/jeiexport missingkey</span> ищет предметы, у которых <strong>вообще нет ключа перевода</strong> — имя будет только исходным кодом.</p>
+<div class="callout"><strong>В английском интерфейсе <span class="inline-code">lang</span> не работает</strong>. Английский — язык по умолчанию, и тебя попросят использовать <span class="inline-code">missingkey</span>.</div></details></section>
+<section class="page-section" id="tip-cmd"><h2><span class="num">06</span>Tooltip</h2><div class="table-wrap"><table><thead><tr><th>Команда</th><th>Действие</th></tr></thead><tbody><tr><td><span class="inline-code">/tooltipdump [ID предмета]</span></td><td>Печатает полный tooltip предмета в руке или указанного, с номерами строк</td></tr><tr><td><span class="inline-code">/tooltiphide &lt;номер&gt;</span></td><td>Прячет строку подсказки по номеру</td></tr><tr><td><span class="inline-code">/tooltipshow &lt;номер&gt;</span></td><td>Возвращает строку подсказки по номеру</td></tr><tr><td><span class="inline-code">/tooltiplist</span></td><td>Весь чёрный список, у каждой записи кнопка возврата</td></tr></tbody></table></div>
+<p>Нумерация с нуля — номера бери из вывода <span class="inline-code">/tooltipdump</span>.</p>
+<div class="callout good"><strong><span class="inline-code">/jeic</span> — главный вход во все настройки</strong>. Всякие графические функции живут внутри, так что не хочешь запоминать команды — вводи его.</div></section>
+        <footer class="page-footer"><span>JEI Commands · Руководство</span><span>Составлено по текущему исходному коду · реальное поведение зависит от настроек сервера</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Visibility Rules · JEI Commands Feature Guide</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/visibility.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/visibility.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/visibility.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/visibility.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/visibility.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/visibility.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/visibility.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>FEATURE GUIDE</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="Chapter navigation">
+        <a href="index.html">Overview</a><a href="introduction.html">Intro &amp; Install</a><a href="quick-start.html">Getting Started</a><a href="open-page.html">Open Recipe Page</a><a href="copy-id.html">Copy ID</a><a href="tooltip.html">Tooltip Management</a><a href="category.html">Category Management</a><a href="visibility.html" aria-current="page">Visibility Rules</a><a href="info-page.html">Info Pages</a><a href="fuel.html">Fuel Management</a><a href="effect.html">Potion Effects</a><a href="recipe-remove.html">Recipe Removal</a><a href="arcane-anvil.html">Arcane Anvil</a><a href="commands.html">Command Reference</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="Open chapter navigation">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">05 / VISIBILITY</span><h1>Visibility rules.</h1><p>Make items and recipes show or hide based on how far each player has progressed. You decide what unlocks what.</p><div class="tags"><span class="tag">Server authoritative</span><span class="tag">Needs OP 2</span><span class="tag">Applies server-wide</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>On this page</h2><ol><a href="#idea">What it does</a><a href="#condition">Two kinds of condition</a><a href="#target">What a rule covers</a><a href="#howto">Setting it up</a><a href="#status">Check the status</a></ol><p class="toc-note">Every page states who can use it, when it takes effect, and how it differs from vanilla JEI.</p></nav>
+      <article>
+        <section class="page-section" id="idea"><h2><span class="num">01</span>What it does</h2><p>Progress plugins usually work like this: "once you reach a stage, a batch of items unlocks". Visibility rules do the same job, but they hook into JEI, so you can target a single item, a single recipe, even a whole category tab.</p>
+<div class="grid-2"><div class="mini-card"><b>Unlock by tag</b><span>The recipe only shows up once the player carries an item with the right tag.</span></div><div class="mini-card"><b>Unlock by scoreboard</b><span>It unlocks when the player's score on a given scoreboard hits the target. Great for quest points, kill counts or exploration progress.</span></div><div class="mini-card"><b>Hide a whole category</b><span>While the condition is not met, the entire category tab stays hidden.</span></div><div class="mini-card"><b>Force-remove items</b><span>While the condition is not met, the item cannot be used in survival at all — even holding it counts as invalid.</span></div><div class="mini-card"><b>Attach extra text</b><span>Add your own line to an item's tooltip, for example "Finish the main quest line first".</span></div><div class="mini-card"><b>Hide a single recipe</b><span>This hides one specific recipe, not the whole item.</span></div></div>
+<div class="callout good"><strong>Rules are evaluated server side.</strong> The client only receives the result, so there is nothing to patch and nothing to work around.</div></section>
+<section class="page-section" id="condition"><h2><span class="num">02</span>Two kinds of condition</h2><p>Every rule needs a condition. While it is not met, whatever the rule covers stays hidden. There are two kinds of condition.</p>
+<div class="table-wrap"><table><thead><tr><th>Condition type</th><th>How it is judged</th><th>Typical use</th></tr></thead><tbody><tr><td>Tag</td><td>The player has (or does not have) an item with that tag</td><td>A recipe unlocks only once a piece of gear is equipped</td></tr><tr><td>Scoreboard</td><td>The player's score on that scoreboard satisfies the comparison</td><td>Quest points, kill counts, exploration progress</td></tr></tbody></table></div>
+<details><summary>Tag conditions</summary><p>Tags are just vanilla's tag system. Say you tag players who already got the legendary cloak, then the rule reads "show only while the player has the <span class="inline-code">has_legendary_cloak</span> tag".</p>
+<p>Other mods or commands can set that tag. JEI Commands only reads it, it never sets it.</p></details>
+<details><summary>Scoreboard conditions</summary><p>Scoreboard conditions support five comparisons: <span class="inline-code">&gt;=</span> (greater or equal), <span class="inline-code">&gt;</span> (greater than), <span class="inline-code">==</span> (equal), <span class="inline-code">&lt;</span> (less than), <span class="inline-code">&lt;=</span> (less or equal).</p>
+<div class="example"><span class="label">Example</span><p>Unlocking when the <span class="inline-code">quests</span> scoreboard objective <span class="inline-code">points</span> hits 100 or more means the condition "scoreboard <span class="inline-code">quests</span> / objective <span class="inline-code">points</span> / <span class="inline-code">&gt;=</span> / 100".</p></div>
+<p>If the scoreboard objective does not exist, the rule never passes and the item stays hidden.</p></details></section>
+<section class="page-section" id="target"><h2><span class="num">03</span>What a rule covers</h2><p>One rule can cover four different things. They live in four tabs in the config screen.</p>
+<div class="table-wrap"><table><thead><tr><th>Tab</th><th>Covers</th><th>Effect</th></tr></thead><tbody><tr><td>Items</td><td>Specific item IDs</td><td>Whether the item shows up in JEI</td></tr><tr><td>Recipes</td><td>Specific recipe IDs</td><td>Whether the recipe shows up in JEI</td></tr><tr><td>Info lines</td><td>Your own tooltip text</td><td>Extra text attached to an item's tooltip</td></tr><tr><td>Categories</td><td>JEI category tabs</td><td>Whether the whole tab shows up</td></tr></tbody></table></div>
+<div class="callout warn"><strong>"Force remove" is a heavy option.</strong> Turn it on and, while the condition is not met, the item cannot be used in survival at all — even holding it counts as invalid. It exists for "players should not be able to use gear they have not unlocked" setups, so do not flip it on lightly.</div>
+<div class="flow"><div class="flow-node"><b>Check the condition</b>The server checks the tag or scoreboard</div><div class="flow-arrow">→</div><div class="flow-node accent"><b>Not met</b>Every item, recipe and category in the rule hides</div><div class="flow-arrow">→</div><div class="flow-node"><b>Met</b>It shows normally, and extra text can be attached</div></div></section>
+<section class="page-section" id="howto"><h2><span class="num">04</span>Setting it up</h2><p>Two ways: the GUI, or editing the file by hand.</p>
+<p><strong>GUI</strong>: type <span class="inline-code">/jeic</span> in game, pick "Visibility Rules", then "＋ New Rule". Give it a name, choose a condition type and value, add items or recipes in the four tabs, then save.</p>
+<div class="example"><span class="label">By file</span><p>Rules live in the <span class="inline-code">config/jei_command/jei_visibility/</span> directory, <strong>one toml file per rule</strong>, with the file name matching the rule name.</p></div>
+<div class="rule-mock"><h4>What a rule file looks like</h4><div class="rule-line"><span class="rule-chip cond">condition.type</span><span class="rule-chip ">= scoreboard</span></div><div class="rule-line"><span class="rule-chip cond">condition.value</span><span class="rule-chip ">= quests</span><span class="rule-chip sep">AND</span></div><div class="rule-line"><span class="rule-chip cond">condition.operator</span><span class="rule-chip ">= &gt;=</span></div><div class="rule-line"><span class="rule-chip cond">condition.score</span><span class="rule-chip ">= 100</span></div><div class="rule-line"><span class="rule-chip target">items</span><span class="rule-chip ">= minecraft:diamond</span></div></div>
+<p>After editing the file, <strong>run <span class="inline-code">/jeireload server</span> on the server</strong> and the rules get pushed to everyone.</p>
+<div class="callout"><strong>Rule names cannot contain <span class="inline-code">\ / : * ? " &lt; &gt; |</span></strong>, but Chinese characters are fine.</div></section>
+<section class="page-section" id="status"><h2><span class="num">05</span>Check the status</h2><p>Want to know whether your rules took effect? <span class="inline-code">/jeivis status</span> prints a full runtime report.</p>
+<div class="example"><span class="label">Command</span><p><span class="inline-code">/jeivis status</span></p></div>
+<div class="table-wrap"><table><thead><tr><th>Report section</th><th>What it shows</th></tr></thead><tbody><tr><td>Runtime</td><td>Whether the active rules are the local ones or the ones synced from the server</td></tr><tr><td>Hidden</td><td>How many items, recipes and special category recipes are hidden</td></tr><tr><td>Rules</td><td>How many rules are loaded</td></tr><tr><td>Scoreboards</td><td>The current value of every scoreboard objective; missing ones are flagged</td></tr></tbody></table></div>
+<div class="callout"><strong>Rules sent by the server win.</strong> If the local and server copies disagree, the report tells you which side is currently in use.</div></section>
+        <footer class="page-footer"><span>JEI Commands · Feature Guide</span><span>Written from the current source · actual behaviour depends on your server config</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

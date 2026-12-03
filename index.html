@@ -1,63 +1,52 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JEI Commands · 让 JEI 更好用</title>
-<meta name="description" content="想看某个物品怎么做、能拿来干什么，不用再翻半天。打开配方、看用途、查效果，在游戏里输一条命令就行。服主还能管住全服的效果和配方。">
-<link rel="alternate" hreflang="zh-CN" href="index.html">
-<link rel="alternate" hreflang="en" href="en/index.html">
-<link rel="alternate" hreflang="zh-Hant" href="zh-tw/index.html">
-<link rel="alternate" hreflang="ja" href="ja/index.html">
-<link rel="alternate" hreflang="ko" href="ko/index.html">
-<link rel="alternate" hreflang="ru" href="ru/index.html">
-<link rel="alternate" hreflang="x-default" href="./index.html">
-<link rel="stylesheet" href="assets/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>JEI Commands · 功能指南</title>
+  <link rel="stylesheet" href="assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/index.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/index.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/index.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/index.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/index.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/index.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/index.html">
+  <!-- i18n alternates:end -->
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="brand">JEI Commands</div>
-    <label class="switch">语言
-      <select id="langSwitch" aria-label="Language">
-<option value="zh-CN" selected>简体中文</option>
-<option value="en">English</option>
-<option value="zh-Hant">繁體中文</option>
-<option value="ja">日本語</option>
-<option value="ko">한국어</option>
-<option value="ru">Русский</option>
-      </select>
-    </label>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>功能指南</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="章节导航">
+        <a href="index.html" aria-current="page">总览</a><a href="introduction.html">介绍与安装</a><a href="quick-start.html">玩家入门</a><a href="open-page.html">打开配方页</a><a href="copy-id.html">复制 ID</a><a href="tooltip.html">Tooltip 管理</a><a href="category.html">分类管理</a><a href="visibility.html">可见性规则</a><a href="info-page.html">信息页编写</a><a href="fuel.html">燃料管理</a><a href="effect.html">药水效果</a><a href="recipe-remove.html">配方移除</a><a href="arcane-anvil.html">奥术铁砧</a><a href="commands.html">指令速查</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="打开章节导航">☰</button>
+    </div>
   </header>
-  <div class="hero">
-    <span class="tag">给 JEI 加了几条顺手的小命令</span>
-    <h1>让 JEI 更好用</h1>
-    <p>想看某个物品怎么做、能拿来干什么，不用再翻半天。打开配方、看用途、查效果，在游戏里输一条命令就行。服主还能管住全服的效果和配方。</p>
-    <a class="cta" href="#features">看看它能做什么</a>
-  </div>
-  <section id="features">
-    <h2>它能做什么</h2>
-    <div class="grid">
-      <div class="card"><h3>一键看配方和用途</h3><p>输入物品名，直接打开它的配方（R）页或用途（U）页。想指定某个分类也可以。</p></div>
-      <div class="card"><h3>效果也能开页面</h3><p>装了 JEED 的话，输入效果就能打开它的说明页，不用再到处查。</p></div>
-      <div class="card"><h3>服主说了算</h3><p>服务端命令可以禁用或恢复效果、移除或恢复配方，改完同步给所有人。</p></div>
-      <div class="card"><h3>改配置不用重启</h3><p>/jeireload server 重新读服务端配置；自己本机用 /jeireload 立刻生效。</p></div>
-      <div class="card"><h3>界面自己收拾</h3><p>隐藏不用的分类、藏起某些效果或信息页，只影响你自己，不打扰别人。</p></div>
-      <div class="card"><h3>几个顺手小工具</h3><p>导出燃料值、找出缺翻译的物品、按 Alt 复制物品 ID，还能把烦人的悬浮提示藏起来。</p></div>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">JEI COMMANDS / FEATURE GUIDE</span><h1>JEI Commands 功能指南。</h1><p>把 JEI 的查找、隐藏、说明、配方管理全部搬进指令和配置界面。按功能阅读：玩家怎么用、服主怎么管、每个功能什么时候生效。</p><div class="tags"><span class="tag">Minecraft 1.20.1 / 1.21.1</span><span class="tag">Forge / NeoForge</span><span class="tag">七语言界面</span><span class="tag">MIT 协议</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>本页目录</h2><ol></ol><p class="toc-note">每页都标明谁能用、什么时候生效、和原版 JEI 的区别。</p></nav>
+      <article>
+        <section class="page-section" id="map"><h2><span class="num">MAP</span>章节地图</h2><div class="chapter-grid"><a class="chapter ready" href="introduction.html"><span class="kicker">00 / INTRODUCTION</span><h3>介绍与安装</h3><p>它是什么、装哪个版本、依赖什么、和原版 JEI 的关系。</p><span class="status">先读这一页 →</span></a><a class="chapter ready" href="quick-start.html"><span class="kicker">00 / QUICK START</span><h3>玩家入门</h3><p>三个最常用的命令，一分钟学会在群里发配方链接。</p><span class="status">从命令开始 →</span></a><a class="chapter ready" href="open-page.html"><span class="kicker">01 / OPEN PAGE</span><h3>打开配方页</h3><p>用指令直接打开 JEI 的配方页、用途页和效果描述页。</p><span class="status">查看玩法 →</span></a><a class="chapter ready" href="copy-id.html"><span class="kicker">02 / COPY ID</span><h3>Alt 复制 ID</h3><p>按住 Alt 悬停物品，一键复制它的完整 ID。</p><span class="status">查看用法 →</span></a><a class="chapter ready" href="tooltip.html"><span class="kicker">03 / TOOLTIP</span><h3>Tooltip 管理</h3><p>藏掉看不懂的那一行提示，或者整个物品的提示块。</p><span class="status">查看玩法 →</span></a><a class="chapter ready" href="category.html"><span class="kicker">04 / CATEGORY</span><h3>分类管理</h3><p>隐藏用不上的分类页签，把常用的挪到前面。</p><span class="status">查看玩法 →</span></a><a class="chapter ready" href="visibility.html"><span class="kicker">05 / VISIBILITY</span><h3>可见性规则</h3><p>按标签或计分板条件，决定物品在 JEI 里显不显示。</p><span class="status">服主功能 →</span></a><a class="chapter ready" href="info-page.html"><span class="kicker">06 / INFO PAGE</span><h3>信息页编写</h3><p>给物品写说明，支持隐藏、并存、覆盖三种写法。</p><span class="status">服主功能 →</span></a><a class="chapter ready" href="fuel.html"><span class="kicker">07 / FUEL</span><h3>燃料管理</h3><p>改燃烧时间，藏掉没用的燃料条目。</p><span class="status">服主功能 →</span></a><a class="chapter ready" href="effect.html"><span class="kicker">08 / EFFECT</span><h3>药水效果</h3><p>三种力度：只藏起来、只给自己、全服禁用。</p><span class="status">服主功能 →</span></a><a class="chapter ready" href="recipe-remove.html"><span class="kicker">09 / RECIPE REMOVE</span><h3>配方移除</h3><p>在游戏里点一下就把某条配方从服务器删掉。</p><span class="status">服主功能 →</span></a><a class="chapter ready" href="arcane-anvil.html"><span class="kicker">10 / ARCANE ANVIL</span><h3>奥术铁砧速查</h3><p>铁魔法玩家的配方速查表，8 页覆盖全部升级路径。</p><span class="status">联动功能 →</span></a><a class="chapter ready" href="commands.html"><span class="kicker">11 / COMMANDS</span><h3>指令速查</h3><p>全部指令一览，按功能分组，标明端与权限。</p><span class="status">查表 →</span></a></div></section>
+<section class="page-section" id="quick-view"><h2><span class="num">QUICK</span>三十秒看懂</h2><div class="grid-3"><div class="mini-card"><b>一条命令打开配方</b><span><span class="inline-code">/jeiitemr minecraft:diamond</span> 直接跳到钻石的合成页。</span></div><div class="mini-card"><b>按 Alt 拿 ID</b><span>悬停任何物品按住 Alt，ID 自动进剪贴板。</span></div><div class="mini-card"><b>藏掉碍眼的提示</b><span><span class="inline-code">/tooltiphide 3</span> 把第三行提示关掉，眼不见心不烦。</span></div><div class="mini-card"><b>服主控制显隐</b><span>写一条规则，拿到传奇披风的玩家才看得到那件装备。</span></div><div class="mini-card"><b>给物品写说明</b><span>在配置界面给自定义物品写一段说明，JEI 里直接显示。</span></div><div class="mini-card"><b>删掉不想玩的配方</b><span>创造模式点一下按钮，那条配方就从整个服消失了。</span></div></div>
+<div class="callout good"><strong>一句话</strong>：JEI Commands 是给 JEI 加了一套指令和配置界面的管理模组。你既可以只是用它发配方链接，也可以用它把 JEI 改造成一个按进度解锁的配方书。</div></section>
+<section class="page-section" id="divider"><h2><span class="num">NOTE</span>读之前先知道</h2><ul class="rules"><li><span class="n">1</span><span><strong>它是 JEI 的附加模组</strong>，不装 JEI 就没有任何功能。JEI Commands 自己不带物品库。</span></li><li><span class="n">2</span><span><strong>分客户端和服务端</strong>。打开页面、复制 ID、藏提示这些是客户端的事；隐藏物品、改燃烧时间是服务端说了算。</span></li><li><span class="n">3</span><span><strong>大部分功能要重进世界才生效</strong>。<span class="inline-code">/jeireload</span> 能刷一部分，但写说明、改可见性这类得重新进。</span></li><li><span class="n">4</span><span><strong>服主功能要 OP 2 级</strong>。指令一览里标了权限的照着来就行。</span></li></ul>
+<div class="demo-card"><div><b>仓库与下载</b><span>源码按版本分支放着：<span class="inline-code">1.20.1</span> 是 Forge，<span class="inline-code">1.21.1</span> 是 NeoForge。jar 在 Releases 里拿。</span></div><a href="https://github.com/XioYim/JEI_Commands">打开仓库 →</a></div></section>
+        <footer class="page-footer"><span>JEI Commands · 功能指南</span><span>基于当前源码整理 · 具体行为以你的服务器配置为准</span></footer>
+      </article>
     </div>
-  </section>
-  <section>
-    <h2>谁管什么</h2>
-    <div class="who">
-      <div><b>玩家</b>玩家：看配方、看用途、整理自己的界面，都是本机的事。</div>
-      <div><b>服主</b>服主：禁用效果、移除配方、重载服务端配置，会影响整个服务器。</div>
-    </div>
-  </section>
-  <footer>
-    <a href="https://github.com/XioYim/JEI_Commands">项目仓库</a>
-    <a href="https://github.com/XioYim/JEI_Commands/wiki">更多说明</a>
-  </footer>
-</div>
-<script src="assets/app.js"></script>
+  </main>
+
+  <script src="assets/guide.js"></script>
 </body>
 </html>

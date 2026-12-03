@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>レシピページを開く · JEI Commands 機能ガイド</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/open-page.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/open-page.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/open-page.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/open-page.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/open-page.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/open-page.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/open-page.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>機能ガイド</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="チャプターナビゲーション">
+        <a href="index.html">概要</a><a href="introduction.html">紹介とインストール</a><a href="quick-start.html">はじめかた</a><a href="open-page.html" aria-current="page">レシピページを開く</a><a href="copy-id.html">ID をコピー</a><a href="tooltip.html">Tooltip 管理</a><a href="category.html">カテゴリ管理</a><a href="visibility.html">可視性ルール</a><a href="info-page.html">情報ページの作成</a><a href="fuel.html">燃料管理</a><a href="effect.html">ポーション効果</a><a href="recipe-remove.html">レシピ削除</a><a href="arcane-anvil.html">魔術鉄砧</a><a href="commands.html">コマンド早見表</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="チャプターナビゲーションを開く">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">01 / OPEN PAGE</span><h1>レシピページを開く。</h1><p>3つのコマンドと3つの JEI ページ，さらに全員がつまずく落とし穴も1つ。</p><div class="tags"><span class="tag">サーバーで登録</span><span class="tag">クライアントで実行</span><span class="tag">全員使える</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>このページの内容</h2><ol><a href="#recipe">レシピページ —— アイテムの作り方</a><a href="#usage">用途ページ —— これが何に使えるか</a><a href="#effect-page">効果説明ページ —— このポーション効果とは</a><a href="#pitfall">クリックしても反応しない？</a></ol><p class="toc-note">各ページで、誰が使えるか・いつ反映されるか・元の JEI とどう違うかを明記しています。</p></nav>
+      <article>
+        <section class="page-section" id="recipe"><h2><span class="num">01</span>レシピページ —— アイテムの作り方</h2><p>JEI のレシピページ（R キーで開くあのページ）は <strong>あるアイテムが何から作れるか</strong> を教えてくれます。<span class="inline-code">/jeiitemr</span> はこのページを直接開くコマンドです。</p>
+<div class="example"><span class="label">コマンド</span><p><span class="inline-code">/jeiitemr minecraft:diamond</span> → ダイヤモンドの合成ページを開きます。</p></div>
+<div class="mock-panel"><div class="mock-head"><b>JEI レシピページ</b><span>イメージ</span></div><div class="mock-rows"><div class="mock-row" style="--c:#89b4fa;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">ダイヤモンド</span><span class="mock-track"><span class="mock-fill" style="--gradient:linear-gradient(90deg,#89b4fa,#cba6f7)"></span><span class="mock-seg" title="かまど"></span><span class="mock-seg" title="圧縮"></span><span class="mock-seg" title="石切り"></span></span><span class="mock-pct">1</span></div></div></div>
+<p>1つのアイテムにレシピカテゴリが複数あるとき，JEI はカテゴリをタブにします。コマンドは最初タブを開くのが既定です。</p>
+<details><summary>タブを指定</summary><p>コマンドの末尾に <span class="inline-code">category &lt;カテゴリID&gt;</span> を付けると，指定のタブへ移動できます。</p>
+<div class="example"><span class="label">例</span><p><span class="inline-code">/jeiitemr minecraft:iron_ingot category minecraft:smelting</span></p></div></details></section>
+<section class="page-section" id="usage"><h2><span class="num">02</span>用途ページ —— これが何に使えるか</h2><p>U キーで開くあのページは <strong>このアイテムが何に使えるか</strong> を教えてくれます。どの道具を作れるか，何を作れるか。完成品でも素材でも使えます。</p>
+<div class="example"><span class="label">コマンド</span><p><span class="inline-code">/jeiitemu minecraft:diamond</span> → ダイヤモンドの用途ページを開きます。</p></div>
+<p>レシピページと用途ページは対で使うと便利です。<span class="inline-code">-r</span> は「どう作るか」，<span class="inline-code">-u</span> は「何に使えるか」を示します。工程を組むときによく合います。</p></section>
+<section class="page-section" id="effect-page"><h2><span class="num">03</span>効果説明ページ —— このポーション効果とは</h2><p>JEED（Just Enough Effect Descriptions）を入れると，JEI にポーション効果の説明ページが増えます。<span class="inline-code">/jeiiteme</span> が開くのはそれです。</p>
+<div class="example"><span class="label">コマンド</span><p><span class="inline-code">/jeiiteme minecraft:speed</span> → 俊速効果の説明ページを開きます。</p></div>
+<div class="callout warn"><strong>JEED が入っていないとこのコマンドは使えません</strong>。JEED は任意依存で，JEI Commands はそれを検出してからこのコマンドを登録します。</div>
+<p>効果 ID も Tab 補完に対応しています。</p></section>
+<section class="page-section" id="pitfall"><h2><span class="num">04</span>クリックしても反応しない？</h2><p>このコマンドはサーバーで登録し，クライアントで実行します。よくある失敗理由は次のとおりです。</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>JEI が入っていない</strong>。サーバーにはコマンドが届きますが，クライアントに JEI がなければページは開きません。</span></li><li><span class="n">2</span><span><strong>アイテム ID の打ち間違い</strong>。コマンドが「アイテムが見つかりません：xxx」と返すので綴りを確認してください。</span></li><li><span class="n">3</span><span><strong>サーバーに JEI Commands が入っていない</strong>。コマンドはサーバー側で登録されるので，入っていないと誰も処理しません。</span></li><li><span class="n">4</span><span><strong>マルチプレイでクライアントのバージョンが古い</strong>。サーバーが新バージョン，クライアントが旧バージョンだと同期が取れず固まります。</span></li></ul>
+<div class="callout">エラーメッセージに原因が直接出ます。たとえば「アイテムが見つかりません：minecraft:diamnod」なら，綴り間違いだと一目でわかります。</div></section>
+        <footer class="page-footer"><span>JEI Commands · 機能ガイド</span><span>現在のソースに基づいて執筆 · 実際の挙動はサーバー設定に従います</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

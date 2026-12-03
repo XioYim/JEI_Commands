@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Alt で ID をコピー · JEI Commands 機能ガイド</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/copy-id.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/copy-id.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/copy-id.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/copy-id.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/copy-id.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/copy-id.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/copy-id.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>機能ガイド</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="チャプターナビゲーション">
+        <a href="index.html">概要</a><a href="introduction.html">紹介とインストール</a><a href="quick-start.html">はじめかた</a><a href="open-page.html">レシピページを開く</a><a href="copy-id.html" aria-current="page">ID をコピー</a><a href="tooltip.html">Tooltip 管理</a><a href="category.html">カテゴリ管理</a><a href="visibility.html">可視性ルール</a><a href="info-page.html">情報ページの作成</a><a href="fuel.html">燃料管理</a><a href="effect.html">ポーション効果</a><a href="recipe-remove.html">レシピ削除</a><a href="arcane-anvil.html">魔術鉄砧</a><a href="commands.html">コマンド早見表</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="チャプターナビゲーションを開く">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">02 / COPY ID</span><h1>Alt で ID をコピー。</h1><p>Alt を押しながらアイテムにカーソルを合わせると，完整 ID が自動でクリップボードに。</p><div class="tags"><span class="tag">クライアント機能</span><span class="tag">標準でオフ</span><span class="tag">手動で有効化が必要</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>このページの内容</h2><ol><a href="#use">使い方</a><a href="#toggle">スイッチの場所</a><a href="#where-use">どんなときに役立つか</a></ol><p class="toc-note">各ページで、誰が使えるか・いつ反映されるか・元の JEI とどう違うかを明記しています。</p></nav>
+      <article>
+        <section class="page-section" id="use"><h2><span class="num">01</span>使い方</h2><ul class="rules"><li><span class="n">1</span><span><strong>スイッチを入れる</strong>。<span class="inline-code">/jeicopyid on</span> か，<span class="inline-code">/jeic</span> の設定画面で有効にします。</span></li><li><span class="n">2</span><span><strong>JEI 上でカーソルを合わせる</strong>。アイテムでも流体でも，そのまま止めておいてください。</span></li><li><span class="n">3</span><span><strong>Alt を押す</strong>。この時点でアイテム ID のコピーが完了しています。</span></li><li><span class="n">4</span><span><strong>そのまま貼り付け</strong>。チャット欄で Ctrl+V すると，完全な <span class="inline-code">名前空間:アイテムID</span> が入ります。</span></li></ul>
+<div class="example"><span class="label">結果</span><p>コピーされるのは <span class="inline-code">minecraft:diamond</span> のような完全な形式。名前空間つきなので，コマンドや KubeJS スクリプトにそのまま使えます。</p></div>
+<div class="callout good"><strong>自分だけに使えます</strong>。純粋なクライアント機能なので，スイッチの状態は自分のPCに保存され，他人には影響しません。</div></section>
+<section class="page-section" id="toggle"><h2><span class="num">02</span>スイッチの場所</h2><div class="table-wrap"><table><thead><tr><th>コマンド</th><th>作用</th></tr></thead><tbody><tr><td><span class="inline-code">/jeicopyid</span></td><td>今オンかオフか確認</td></tr><tr><td><span class="inline-code">/jeicopyid on</span></td><td>オンにする</td></tr><tr><td><span class="inline-code">/jeicopyid off</span></td><td>オフにする</td></tr><tr><td><span class="inline-code">/jeicopyid toggle</span></td><td>切り替える</td></tr></tbody></table></div>
+<p><span class="inline-code">/jeic</span> の設定画面で「機能セット」グループから「Alt で ID をコピー」を探して，クリックで切り替えられます。<strong>すぐに反映されます</strong>。</p>
+<p>スイッチは <span class="inline-code">config/jei_copy_id.toml</span> に保存されるので，ゲームを再起動しても残ります。他の人にまとめて設定したいときは，このファイルを編集して渡してください。</p>
+<div class="flow"><div class="flow-node"><b>スイッチをオン</b><span class="inline-code">/jeicopyid on</span> か設定画面でクリック</div><div class="flow-arrow">→</div><div class="flow-node"><b>アイテムにカーソル</b>JEI 画面でもインベントリでも大丈夫</div><div class="flow-arrow">→</div><div class="flow-node"><b>Alt を押す</b>ID がクリップボードに</div><div class="flow-arrow">→</div><div class="flow-node"><b>貼り付けて使う</b>チャット欄で Ctrl+V</div></div></section>
+<section class="page-section" id="where-use"><h2><span class="num">03</span>どんなときに役立つか</h2><div class="grid-3"><div class="mini-card"><b>コマンドを書くとき</b><span>サーバー管理者に質問するメッセージを送るとき，正確な ID を添えておくと，相手が推測しなくて済みます。</span></div><div class="mini-card"><b>スクリプトを書くとき</b><span>KubeJS やデータパックを書くときは正確な ID が必要。コピペのほうが手入力より速いです。</span></div><div class="mini-card"><b>JEI を設定するとき</b><span>設定画面でアイテムを追加するときは，ID を入力しないと追加できません。</span></div><div class="mini-card"><b>バグ報告</b><span>作者に問題を報告するときは ID を添えると，問題の切り分けが圧倒的に速くなります。</span></div><div class="mini-card"><b>マップを作るとき</b><span>クリエイティブでコマンドを拾うときは，コピーしたほうが手っ取り早いです。</span></div><div class="mini-card"><b>資料を調べるとき</b><span>Wiki を引いたり攻略を読んだりするときは英文の ID が必要です。</span></div></div>
+<div class="callout"><strong>流体でも使えます</strong>。JEI 上で流体にカーソルを合わせ，Alt を押せば流体 ID もコピーできます。</div></section>
+        <footer class="page-footer"><span>JEI Commands · 機能ガイド</span><span>現在のソースに基づいて執筆 · 実際の挙動はサーバー設定に従います</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

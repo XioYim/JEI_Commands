@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>カテゴリ管理 · JEI Commands 機能ガイド</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/category.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/category.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/category.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/category.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/category.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/category.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/category.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>機能ガイド</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="チャプターナビゲーション">
+        <a href="index.html">概要</a><a href="introduction.html">紹介とインストール</a><a href="quick-start.html">はじめかた</a><a href="open-page.html">レシピページを開く</a><a href="copy-id.html">ID をコピー</a><a href="tooltip.html">Tooltip 管理</a><a href="category.html" aria-current="page">カテゴリ管理</a><a href="visibility.html">可視性ルール</a><a href="info-page.html">情報ページの作成</a><a href="fuel.html">燃料管理</a><a href="effect.html">ポーション効果</a><a href="recipe-remove.html">レシピ削除</a><a href="arcane-anvil.html">魔術鉄砧</a><a href="commands.html">コマンド早見表</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="チャプターナビゲーションを開く">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">04 / CATEGORY</span><h1>カテゴリ管理。</h1><p>使わないカテゴリタブを隠し，よく使うものを先頭へ。</p><div class="tags"><span class="tag">クライアント機能</span><span class="tag">自分だけに影響</span><span class="tag">再起動後も保持</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>このページの内容</h2><ol><a href="#hide">カテゴリを隠す</a><a href="#move">順番を入れ替える</a><a href="#list">非表示にしたカテゴリを見る</a><a href="#file">ファイルの場所</a></ol><p class="toc-note">各ページで、誰が使えるか・いつ反映されるか・元の JEI とどう違うかを明記しています。</p></nav>
+      <article>
+        <section class="page-section" id="hide"><h2><span class="num">01</span>カテゴリを隠す</h2><p>JEI の上にあるカテゴリタブ（ブロック，アイテム，レシピ，流体など）のうち，使わないものはそのまま隠せます。画面がすぐ綺麗になります。</p>
+<div class="example"><span class="label">コマンド</span><p><span class="inline-code">/jeicategory hide minecraft:plugins</span> でプラグインカテゴリを隠し，<span class="inline-code">/jeicategory show minecraft:plugins</span> で元に戻します。</p></div>
+<p>カテゴリ ID は JEI 内で確認できます。JEI を開いてカテゴリタブにカーソルを合わせると，完全な ID が表示されます。<span class="inline-code">/jeicategory list</span> で全カテゴリを見ることもできます。</p>
+<div class="callout good"><strong>ワールドに入ると自動で再適用</strong>。非表示リストはローカルに保存され，ゲームに入るたびに適用し直されるので，リセットされる心配はありません。</div></section>
+<section class="page-section" id="move"><h2><span class="num">02</span>順番を入れ替える</h2><p>よく使うカテゴリタブが後ろにある？そのまま動かしましょう。</p>
+<div class="example"><span class="label">コマンド</span><p><span class="inline-code">/jeicategory move minecraft:crafting 1</span> でクラフト系を1番目に。位置は 1 始まりです。</p></div>
+<ul class="rules"><li><span class="n">1</span><span><strong>位置は 1 始まり</strong>で，0 ではありません。</span></li><li><span class="n">2</span><span><strong>順番は永続化</strong>されます。JEI 側の並び替え設定ファイルに書き込まれるので再起動しても残ります。</span></li><li><span class="n">3</span><span><strong>ファイルの書き込みに失敗すると通知が出ます</strong>。たとえば「順序を調整しましたが，設定ファイルへの書き込みに失敗しました。再起動すると元に戻ります」。</span></li></ul>
+<div class="callout">このコマンドが書き込むのは JEI ネイティブの <span class="inline-code">recipe-category-sort-order.ini</span> です。JEI の画面から手で並べ替えたときも同じファイルを使うので，両者が衝突することはありません。</div></section>
+<section class="page-section" id="list"><h2><span class="num">03</span>非表示にしたカテゴリを見る</h2><p><span class="inline-code">/jeicategory list</span> で非表示にしたカテゴリが一覧で出ます。</p>
+<p>各項目には2つのボタンがあります。<strong>「非表示を解除」</strong>を押すと復元コマンドがチャット欄に填まるので Enter，<strong>「ファイルパスをコピー」</strong>でリストファイルの位置をコピーできます。</p>
+<div class="table-wrap"><table><thead><tr><th>コマンド</th><th>作用</th></tr></thead><tbody><tr><td><span class="inline-code">/jeicategory hide &lt;カテゴリID&gt;</span></td><td>カテゴリを1つ非表示にする</td></tr><tr><td><span class="inline-code">/jeicategory show &lt;カテゴリID&gt;</span></td><td>カテゴリを1つ元に戻す</td></tr><tr><td><span class="inline-code">/jeicategory move &lt;カテゴリID&gt; &lt;位置&gt;</span></td><td>カテゴリの順番を調整する</td></tr><tr><td><span class="inline-code">/jeicategory list</span></td><td>非表示にしたカテゴリを一覧表示</td></tr></tbody></table></div></section>
+<section class="page-section" id="file"><h2><span class="num">04</span>ファイルの場所</h2><p>非表示リストは <span class="inline-code">config/jei_command/hidden-categories.txt</span> に保存されます。1行につき1つのカテゴリ ID です。</p>
+<div class="example"><span class="label">ファイルの中身</span><p><span class="inline-code">minecraft:plugins</span>
+<span class="inline-code">minecraft:vanilla</span></p></div>
+<p>まとめて配布したいときは，このファイルを直接送って，対応するフォルダに入れてもらうだけでOK。</p>
+<div class="callout"><strong>自分だけに影響</strong>。あなたが隠したカテゴリは，他の人には普通に見えます。</div></section>
+        <footer class="page-footer"><span>JEI Commands · 機能ガイド</span><span>現在のソースに基づいて執筆 · 実際の挙動はサーバー設定に従います</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

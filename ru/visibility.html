@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Правила видимости · Гайд по JEI Commands</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/visibility.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/visibility.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/visibility.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/visibility.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/visibility.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/visibility.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/visibility.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>РУКОВОДСТВО</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="Навигация по разделам">
+        <a href="index.html">Обзор</a><a href="introduction.html">Описание и установка</a><a href="quick-start.html">Быстрый старт</a><a href="open-page.html">Открыть страницу рецепта</a><a href="copy-id.html">Копирование ID</a><a href="tooltip.html">Управление Tooltip</a><a href="category.html">Управление категориями</a><a href="visibility.html" aria-current="page">Правила видимости</a><a href="info-page.html">Страницы информации</a><a href="fuel.html">Управление топливом</a><a href="effect.html">Эффекты зелий</a><a href="recipe-remove.html">Удаление рецептов</a><a href="arcane-anvil.html">Арканная наковальня</a><a href="commands.html">Сводка команд</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="Открыть навигацию по разделам">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">05 / VISIBILITY</span><h1>Правила видимости.</h1><p>Предметы и рецепты появляются и исчезают по прогрессу игрока. Насколько надо прокачаться, чтобы открыть рецепт, решаешь ты.</p><div class="tags"><span class="tag">Решает сервер</span><span class="tag">Нужен OP 2</span><span class="tag">Действует на всём сервере</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>На этой странице</h2><ol><a href="#idea">Что оно умеет</a><a href="#condition">Два вида условий</a><a href="#target">Что правило затрагивает</a><a href="#howto">Как настроить</a><a href="#status">Проверить статус</a></ol><p class="toc-note">На каждой странице указано, кто может использовать функцию, когда она действует и чем отличается от ванильного JEI.</p></nav>
+      <article>
+        <section class="page-section" id="idea"><h2><span class="num">01</span>Что оно умеет</h2><p>Обычные плагины прогрессии работают так: «дошёл до этапа — открылась пачка предметов». Правила видимости JEI Commands делают то же самое, но цепляются прямо к JEI, поэтому можно тонко: один предмет, один рецепт, даже отдельная вкладка категории.</p>
+<div class="grid-2"><div class="mini-card"><b>Открыть по тегу</b><span>Пока у игрока в инвентаре нет предмета с нужным тегом, соответствующие рецепты не видны.</span></div><div class="mini-card"><b>Открыть по таблице счёта</b><span>Пока значение в нужной таблице счёта не дотянуло до порога — рецепт закрыт. Удобно для очков квестов, счётчика убийств, прогресса разведки.</span></div><div class="mini-card"><b>Спрятать целую вкладку</b><span>Если условие не выполнено, вкладка категории не показывается вообще.</span></div><div class="mini-card"><b>Принудительно убрать предмет</b><span>Если условие не выполнено, предмет в выживании вообще нельзя использовать — даже просто держать в руке считается бесполезным.</span></div><div class="mini-card"><b>Дописать свою строку</b><span>Добавить к подсказке предмета свою строчку, например «Сначала пройди основной квест».</span></div><div class="mini-card"><b>Скрыть конкретный рецепт</b><span>Прячется не предмет, а именно рецепт.</span></div></div>
+<div class="callout good"><strong>Правила считает сервер</strong>. Клиент получает только результат — ни подменить, ни обойти не выйдет.</div></section>
+<section class="page-section" id="condition"><h2><span class="num">02</span>Два вида условий</h2><p>У каждого правила есть условие; пока оно не выполнено, то, что в правиле, скрыто. Условий два.</p>
+<div class="table-wrap"><table><thead><tr><th>Тип условия</th><th>Как проверяется</th><th>Где пригождается</th></tr></thead><tbody><tr><td>Тег</td><td>У игрока есть (или нет) предмет с указанным тегом</td><td>Рецепт открывается, только если надел конкретную броню</td></tr><tr><td>Таблица счёта</td><td>Значение игрока в указанной таблице счёта удовлетворяет условию сравнения</td><td>Очки квестов, число убийств, прогресс разведки</td></tr></tbody></table></div>
+<details><summary>Условие по тегу</summary><p>Теги — это ванильная система тегов. Например, вешаешь тег «уже получал легендарный плащ», и правило звучит как «показывать, только если есть тег <span class="inline-code">has_legendary_cloak</span>».</p>
+<p>Теги могут ставить другие плагины или команды. JEI Commands только читает их, ставить не берётся.</p></details>
+<details><summary>Условие по таблице счёта</summary><p>Условие по таблице счёта поддерживает пять сравнений: <span class="inline-code">&gt;=</span> (больше или равно), <span class="inline-code">&gt;</span> (больше), <span class="inline-code">==</span> (равно), <span class="inline-code">&lt;</span> (меньше), <span class="inline-code">&lt;=</span> (меньше или равно).</p>
+<div class="example"><span class="label">Пример</span><p>Цель <span class="inline-code">points</span> в таблице счёта <span class="inline-code">quests</span> ≥ 100 — это условие «таблица счёта <span class="inline-code">quests</span> / цель <span class="inline-code">points</span> / <span class="inline-code">&gt;=</span> / 100».</p></div>
+<p>Если цели в таблице счёта нет, правило не срабатывает и предмет остаётся скрытым.</p></details></section>
+<section class="page-section" id="target"><h2><span class="num">03</span>Что правило затрагивает</h2><p>Одно правило может рулить сразу четырьмя вещами — они все лежат в четырёх вкладках экрана настроек.</p>
+<div class="table-wrap"><table><thead><tr><th>Вкладка</th><th>Что рулит</th><th>Эффект</th></tr></thead><tbody><tr><td>Предметы</td><td>Конкретные ID предметов</td><td>Виден предмет в JEI или нет</td></tr><tr><td>Рецепты</td><td>Конкретные ID рецептов</td><td>Виден рецепт в JEI или нет</td></tr><tr><td>Строки-описания</td><td>Свои тексты подсказок</td><td>Строка, дописанная к подсказке предмета</td></tr><tr><td>Категории</td><td>Вкладки категорий JEI</td><td>Показывается вкладка целиком или нет</td></tr></tbody></table></div>
+<div class="callout warn"><strong>«Принудительно убрать» — тяжёлый вариант</strong>. Если включить, предмет при невыполненном условии в выживании вообще нельзя использовать — даже в руке он считается бесполезным. Это для случая «недоступное снаряжение нельзя заранее покрутить», так что зря не включай.</div>
+<div class="flow"><div class="flow-node"><b>Проверка условия</b>Сервер проверяет теги или таблицу счёта</div><div class="flow-arrow">→</div><div class="flow-node accent"><b>Не выполнено</b>Предметы, рецепты и категории из правила скрыты</div><div class="flow-arrow">→</div><div class="flow-node"><b>Выполнено</b>Показывается как обычно, плюс можно дописать строку</div></div></section>
+<section class="page-section" id="howto"><h2><span class="num">04</span>Как настроить</h2><p>Два способа: графический экран или правка файла руками.</p>
+<p><strong>Через экран</strong>: зайди в игру, введи <span class="inline-code">/jeic</span>, выбери «Правила видимости», нажми «＋ Новое правило». Впиши имя, выбери тип условия и значение, добавь предметы или рецепты в четырёх вкладках и нажми «Сохранить».</p>
+<div class="example"><span class="label">Через файл</span><p>Правила лежат в папке <span class="inline-code">config/jei_command/jei_visibility/</span>, <strong>на каждое правило — отдельный toml-файл</strong>, имя файла = имя правила.</p></div>
+<div class="rule-mock"><h4>Так выглядит файл правила</h4><div class="rule-line"><span class="rule-chip cond">condition.type</span><span class="rule-chip ">= scoreboard</span></div><div class="rule-line"><span class="rule-chip cond">condition.value</span><span class="rule-chip ">= quests</span><span class="rule-chip sep">AND</span></div><div class="rule-line"><span class="rule-chip cond">condition.operator</span><span class="rule-chip ">= &gt;=</span></div><div class="rule-line"><span class="rule-chip cond">condition.score</span><span class="rule-chip ">= 100</span></div><div class="rule-line"><span class="rule-chip target">items</span><span class="rule-chip ">= minecraft:diamond</span></div></div>
+<p>После правки файла <strong>выполни на сервере <span class="inline-code">/jeireload server</span></strong> — правила разлетятся по всему серверу.</p>
+<div class="callout"><strong>В имени правила нельзя использовать символы <span class="inline-code">\ / : * ? " &lt; &gt; |</span></strong>, но русские буквы можно.</div></section>
+<section class="page-section" id="status"><h2><span class="num">05</span>Проверить статус</h2><p>Настроил правила и хочешь понять, сработало ли, — <span class="inline-code">/jeivis status</span> выдаст полный отчёт о состоянии.</p>
+<div class="example"><span class="label">Команда</span><p><span class="inline-code">/jeivis status</span></p></div>
+<div class="table-wrap"><table><thead><tr><th>Раздел отчёта</th><th>Что значит</th></tr></thead><tbody><tr><td>Среда выполнения</td><td>Какие правила сейчас в силе — локальные или пришедшие с сервера</td></tr><tr><td>Скрыто</td><td>Сколько предметов, рецептов и рецептов особых категорий скрыто</td></tr><tr><td>Правил</td><td>Сколько правил загружено</td></tr><tr><td>Таблицы счёта</td><td>Текущее значение каждой цели в таблицах счёта; отсутствующие помечены</td></tr></tbody></table></div>
+<div class="callout"><strong>Правила с сервера имеют приоритет</strong>. Если локальные и серверные разошлись, в отчёте будет сказано, какие сейчас работают.</div></section>
+        <footer class="page-footer"><span>JEI Commands · Руководство</span><span>Составлено по текущему исходному коду · реальное поведение зависит от настроек сервера</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

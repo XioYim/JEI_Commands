@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Страницы информации · Гайд по JEI Commands</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/info-page.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/info-page.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/info-page.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/info-page.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/info-page.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/info-page.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/info-page.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>РУКОВОДСТВО</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="Навигация по разделам">
+        <a href="index.html">Обзор</a><a href="introduction.html">Описание и установка</a><a href="quick-start.html">Быстрый старт</a><a href="open-page.html">Открыть страницу рецепта</a><a href="copy-id.html">Копирование ID</a><a href="tooltip.html">Управление Tooltip</a><a href="category.html">Управление категориями</a><a href="visibility.html">Правила видимости</a><a href="info-page.html" aria-current="page">Страницы информации</a><a href="fuel.html">Управление топливом</a><a href="effect.html">Эффекты зелий</a><a href="recipe-remove.html">Удаление рецептов</a><a href="arcane-anvil.html">Арканная наковальня</a><a href="commands.html">Сводка команд</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="Открыть навигацию по разделам">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">06 / INFO PAGE</span><h1>Страницы информации.</h1><p>Опиши предмет своими словами, и страница информации в JEI покажет именно твой текст.</p><div class="tags"><span class="tag">Решает сервер</span><span class="tag">Три режима</span><span class="tag">Нужен перезаход в мир</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>На этой странице</h2><ol><a href="#what">Что такое страница информации</a><a href="#modes">Три режима</a><a href="#howto">Как писать</a><a href="#hd">Как уживается с HD</a></ol><p class="toc-note">На каждой странице указано, кто может использовать функцию, когда она действует и чем отличается от ванильного JEI.</p></nav>
+      <article>
+        <section class="page-section" id="what"><h2><span class="num">01</span>Что такое страница информации</h2><p>У каждого предмета в JEI может быть страница «Information» с описанием от автора мода. JEI Commands позволяет дописать своё <strong>к любому предмету</strong>, даже к чужому моду.</p>
+<p>Типичные сценарии: описать, как получить свой предмет из сборки, добавить подсказку про механику или заменить авторский текст своим.</p>
+<div class="mock-panel"><div class="mock-head"><b>Страница информации JEI</b><span>Схема</span></div><div class="mock-rows"><div class="mock-row" style="--c:#89b4fa;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">Алмаз</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#a6adc8;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">В этой сборке</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#a6adc8;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">сначала пройди</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#a6adc8;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">квест «Бездна».</span><span class="mock-track"></span><span class="mock-pct"></span></div></div></div></section>
+<section class="page-section" id="modes"><h2><span class="num">02</span>Три режима</h2><p>Для каждого предмета выбираешь один из режимов обработки. Переключение не удаляет твой текст — вернуться можно всегда.</p>
+<div class="table-wrap"><table><thead><tr><th>Режим</th><th>Что получится</th><th>Когда нужно</th></tr></thead><tbody><tr><td>Скрыть</td><td>Страница информации о предмете в JEI не видна</td><td>Ванильное описание длинное и нудное — просто спрятать</td></tr><tr><td>Дописать</td><td>Авторский текст остаётся, твой добавляется после</td><td>Дополнить, не затирая чужое</td></tr><tr><td>Заменить</td><td>Показывается только твой текст, авторский исчезает</td><td>Полностью заменить своим описанием сборки</td></tr></tbody></table></div>
+<div class="callout good"><strong>Текст описания остаётся всегда</strong>. Какой бы режим ты ни выбрал, написанное лежит в папке <span class="inline-code">jei_info/</span> и переключением режима не стирается.</div></section>
+<section class="page-section" id="howto"><h2><span class="num">03</span>Как писать</h2><ul class="rules"><li><span class="n">1</span><span><strong>Зайди в игру, введи <span class="inline-code">/jeic</span></strong>, выбери «Управление страницами информации».</span></li><li><span class="n">2</span><span><strong>Нажми «＋ Добавить/найти предмет»</strong> и выбери предмет из инвентаря.</span></li><li><span class="n">3</span><span><strong>Нажми «＋ Добавить строку»</strong> и пиши — по одной строке на текст. Пустые строки игнорируются.</span></li><li><span class="n">4</span><span><strong>Выбери режим</strong>: скрыть / дописать / заменить.</span></li><li><span class="n">5</span><span><strong>Нажми «Сохранить».</strong></span></li></ul>
+<div class="callout warn"><strong>Текст описания появится только после перезахода в мир</strong>. После сохранения экран скажет «Описание текста требует перезахода в мир» — и это правда, нужен именно перезаход, а не перерисовка. А вот список скрытого действует сразу.</div>
+<p>Готовые описания лежат в папке <span class="inline-code">config/jei_command/jei_info/</span>, по json-файлу на предмет. Режим хранится отдельно в <span class="inline-code">jeic_info_state.json</span>.</p>
+<details><summary>Можно править файлы руками</summary><p>В папке json-файлы по одному на предмет, имя — ID предмета. Поправил, сохранил, перезашёл в мир — работает.</p>
+<div class="callout">Файлы в этой папке <strong>загружаются все разом, отсортированные по имени</strong>, так что можешь закинуть свои, только не совпади по имени с чужими от других модов.</div></details></section>
+<section class="page-section" id="hd"><h2><span class="num">04</span>Как уживается с HD</h2><p>Healthy Diets (HD) тоже пишет в страницы информации JEI. У JEI Commands с ним есть договорённость, друг другу они не мешают.</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>HD пишет описания в файлы, чьё имя начинается с <span class="inline-code">hd_</span></strong>, и JEI Commands эту схему знает.</span></li><li><span class="n">2</span><span><strong>Кнопка HD «отменить фиксацию» откатывает всё полностью</strong>, потому что JEI Commands сводит старые файлы без <span class="inline-code">hd_</span> в один <span class="inline-code">jeic_custom.json</span>, а исходники удаляет.</span></li><li><span class="n">3</span><span><strong>После сохранения HD вызывает <span class="inline-code">/jeireload silent</span></strong> — тихая перезагрузка клиентских настроек. Поведение команды зафиксировано и не меняется.</span></li><li><span class="n">4</span><span><strong>Хочешь добавить что-то своё сверх HD</strong> — просто пиши в экране настроек, файлы HD это не заденет.</span></li></ul>
+<div class="callout"><strong>Файлы с обеих сторон уживаются</strong>. HD владеет <span class="inline-code">hd_*.json</span>, твоё попадает в <span class="inline-code">jeic_custom.json</span>, при загрузке они сливаются.</div></section>
+        <footer class="page-footer"><span>JEI Commands · Руководство</span><span>Составлено по текущему исходному коду · реальное поведение зависит от настроек сервера</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

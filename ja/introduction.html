@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>紹介とインストール · JEI Commands 機能ガイド</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/introduction.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/introduction.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/introduction.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/introduction.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/introduction.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/introduction.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/introduction.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>機能ガイド</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="チャプターナビゲーション">
+        <a href="index.html">概要</a><a href="introduction.html" aria-current="page">紹介とインストール</a><a href="quick-start.html">はじめかた</a><a href="open-page.html">レシピページを開く</a><a href="copy-id.html">ID をコピー</a><a href="tooltip.html">Tooltip 管理</a><a href="category.html">カテゴリ管理</a><a href="visibility.html">可視性ルール</a><a href="info-page.html">情報ページの作成</a><a href="fuel.html">燃料管理</a><a href="effect.html">ポーション効果</a><a href="recipe-remove.html">レシピ削除</a><a href="arcane-anvil.html">魔術鉄砧</a><a href="commands.html">コマンド早見表</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="チャプターナビゲーションを開く">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">00 / INTRODUCTION</span><h1>紹介とインストール。</h1><p>まず何の位置づけなのか，どのバージョンを入れるのか，誰と一緒に使うのか，を整理してから入れましょう。</p><div class="tags"><span class="tag">1.20.1 Forge</span><span class="tag">1.21.1 NeoForge</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>このページの内容</h2><ol><a href="#what">何なのか</a><a href="#versions">バージョンと依存</a><a href="#install">インストール手順</a><a href="#roles">クライアントとサーバーの役割分担</a></ol><p class="toc-note">各ページで、誰が使えるか・いつ反映されるか・元の JEI とどう違うかを明記しています。</p></nav>
+      <article>
+        <section class="page-section" id="what"><h2><span class="num">01</span>何なのか</h2><p>JEI Commands は新しいアイテムブラウザではありません。[JEI](https://modrinth.com/mod/jei) に外部ツールを足す Mod です。入れるとチャットでコマンドを1行打つだけで JEI のページを開けます。設定画面を開けば，JEI の挙動を自分のサーバーに欲しい形に変えられます。</p>
+<div class="grid-3"><div class="mini-card"><b>プレイヤー向け</b><span>コマンド1行でレシピページがドンと出てきます。JEI を探しまわる必要はありません。</span></div><div class="mini-card"><b>サーバー管理者向け</b><span>進捗でレシピを隠す，アイテムに説明を書く，出したくないレシピを削除。</span></div><div class="mini-card"><b>Mod パック作者向け</b><span>設定画面で管理すれば，JSON を手で書き換えなくて済みます。</span></div></div>
+<div class="callout warn"><strong>JEI の代わりにはなりません</strong>。JEI Commands の機能はすべて JEI API の上に成り立っています。JEI がなければ何も起きません。</div></section>
+<section class="page-section" id="versions"><h2><span class="num">02</span>バージョンと依存</h2><div class="table-wrap"><table><thead><tr><th>ゲームバージョン</th><th>ローダー</th><th>リポジトリのブランチ</th><th>備考</th></tr></thead><tbody><tr><td>1.20.1</td><td>Forge</td><td><span class="inline-code">1.20.1</span></td><td>安定版。画面も機能も最も揃っている</td></tr><tr><td>1.21.1</td><td>NeoForge</td><td><span class="inline-code">1.21.1</span></td><td>新バージョンライン。連携機能は順次対応中</td></tr></tbody></table></div>
+<p>今遊んでいるバージョンラインに合わせて，対応する jar を用意してください。<strong>1.20.1 の jar を 1.21.1 に入れても動きません</strong>。ローダーが受け付けません。</p>
+<div class="grid-2"><div class="mini-card"><b>JEI（必須）</b><span>クライアントとサーバー両方にインストール。バージョン 19.76 以降は <span class="inline-code">mezz_config</span> も同時に入れてください。</span></div><div class="mini-card"><b>JEED（任意）</b><span>Just Enough Effect Descriptions。ポーション効果の説明ページと効果管理を使いたいなら入れてください。</span></div><div class="mini-card"><b>KubeJS（任意）</b><span>レシピ削除機能を使うなら必要。JEI Commands がスクリプトを書いて実行させます。</span></div><div class="mini-card"><b>鉄魔法（任意）</b><span>魔術鉄砧の早見表ページがほしい場合だけ必要。しかも対応するバージョンに限られます。</span></div></div>
+<div class="callout"><strong>サーバーには JEI を入れなくても動きます</strong>。JEI は純粋なクライアント側のUI Mod なので，サーバー側はコマンドの登録と状態同期のために JEI Commands があれば十分です。ただしプレイヤーがレシピページをちゃんと開けるように，クライアントには JEI が必要です。</div></section>
+<section class="page-section" id="install"><h2><span class="num">03</span>インストール手順</h2><ul class="rules"><li><span class="n">1</span><span><strong>ローダーを入れる</strong>。1.20.1 なら対応版の Forge，1.21.1 なら対応版の NeoForge。</span></li><li><span class="n">2</span><span><strong>クライアントに JEI を入れる</strong>。バージョンはゲームと揃えてください。JEI 19.76 以降は <span class="inline-code">mezz_config</span> も追加で必要です。</span></li><li><span class="n">3</span><span><strong>クライアントに JEI Commands の jar を入れる</strong>。Releases から自分のバージョンラインのをダウンロード。</span></li><li><span class="n">4</span><span><strong>必要なら JEED</strong>。効果説明ページや効果の非表示・無効化を使う場合だけ必要です。</span></li><li><span class="n">5</span><span><strong>サーバーに JEI Commands の jar を入れる</strong>。JEI がなくてもサーバーは起動できます。</span></li><li><span class="n">6</span><span><strong>必要なら KubeJS</strong>。レシピ削除を使う場合だけ必要で，クライアントとサーバー両方に必要です。</span></li></ul>
+<div class="example"><span class="label">フォルダはこうなります</span><p><span class="inline-code">mods/jei-19.76.0.0.jar</span> · <span class="inline-code">mods/mezz_config-…jar</span> · <span class="inline-code">mods/jei_commands-…jar</span> · 任意 <span class="inline-code">mods/jeed-…jar</span></p></div>
+<div class="callout good">入れたらゲームに入って <span class="inline-code">/jeic</span> と入力して Enter。設定画面が開けば正解です。開かない場合は，JEI が入っていないかバージョンが合っていないのがほとんどです。</div></section>
+<section class="page-section" id="roles"><h2><span class="num">04</span>クライアントとサーバーの役割分担</h2><p>自分のPCに何があり，サーバー側に何があるのかを把握しておくと，「なんで他の人にはあるのにないんだ？」という混乱をかなり減らせます。</p>
+<div class="table-wrap"><table><thead><tr><th>機能</th><th>どこに保存されるか</th><th>決めるのは誰か</th></tr></thead><tbody><tr><td>レシピページ／用途ページを開く</td><td>クライアント</td><td>サーバーがコマンドを送り，クライアントが実行</td></tr><tr><td>Alt で ID をコピー</td><td>クライアント</td><td>自分だけに見える</td></tr><tr><td>Tooltip の非表示</td><td>クライアント</td><td>自分だけに見える</td></tr><tr><td>カテゴリの非表示と並び替え</td><td>クライアント</td><td>自分だけに見える</td></tr><tr><td>表示ルール</td><td>サーバー</td><td>サーバーが決める。全員同じ</td></tr><tr><td>情報ページの説明</td><td>サーバー</td><td>サーバーが決める。全員同じ</td></tr><tr><td>燃料の燃焼時間</td><td>サーバー</td><td>サーバーが決める。全員同じ</td></tr><tr><td>ポーション効果の無効化</td><td>サーバー</td><td>サーバーが決める。全員同じ</td></tr><tr><td>レシピ削除</td><td>サーバー</td><td>サーバーが決める。全員同じ</td></tr></tbody></table></div>
+<div class="callout">ひとつだけ覚えてください：<strong>自分のものを隠す，自分の画面を変える，はクライアント。ほかの人に見せる／せないを変える，ルールを変える，はサーバー。</strong></div></section>
+        <footer class="page-footer"><span>JEI Commands · 機能ガイド</span><span>現在のソースに基づいて執筆 · 実際の挙動はサーバー設定に従います</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

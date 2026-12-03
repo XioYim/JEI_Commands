@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>コマンド早見表 · JEI Commands 機能ガイド</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/commands.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/commands.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/commands.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/commands.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/commands.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/commands.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/commands.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>機能ガイド</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="チャプターナビゲーション">
+        <a href="index.html">概要</a><a href="introduction.html">紹介とインストール</a><a href="quick-start.html">はじめかた</a><a href="open-page.html">レシピページを開く</a><a href="copy-id.html">ID をコピー</a><a href="tooltip.html">Tooltip 管理</a><a href="category.html">カテゴリ管理</a><a href="visibility.html">可視性ルール</a><a href="info-page.html">情報ページの作成</a><a href="fuel.html">燃料管理</a><a href="effect.html">ポーション効果</a><a href="recipe-remove.html">レシピ削除</a><a href="arcane-anvil.html">魔術鉄砧</a><a href="commands.html" aria-current="page">コマンド早見表</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="チャプターナビゲーションを開く">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">11 / COMMANDS</span><h1>コマンド早見表。</h1><p>全コマンド一覧。機能ごとにグループ分けして，実行側と権限も明記。</p><div class="tags"><span class="tag">OP レベル2 = 管理者</span><span class="tag">クライアントのコマンドには権限の概念がない</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>このページの内容</h2><ol><a href="#page">JEI ページを開く</a><a href="#effect-cmd">ポーション効果</a><a href="#recipe-cmd">レシピ削除</a><a href="#reload-cmd">再読み込み</a><a href="#client-cmd">クライアントツール</a><a href="#tip-cmd">Tooltip</a></ol><p class="toc-note">各ページで、誰が使えるか・いつ反映されるか・元の JEI とどう違うかを明記しています。</p></nav>
+      <article>
+        <section class="page-section" id="page"><h2><span class="num">01</span>JEI ページを開く</h2><div class="table-wrap"><table><thead><tr><th>コマンド</th><th>実行側</th><th>権限</th><th>作用</th></tr></thead><tbody><tr><td><span class="inline-code">/jeiitemr &lt;アイテム&gt;</span></td><td>サーバー</td><td>全員</td><td>レシピ（R）ページを開きます。<span class="inline-code">category &lt;カテゴリID&gt;</span> を付けられます</td></tr><tr><td><span class="inline-code">/jeiitemu &lt;アイテム&gt;</span></td><td>サーバー</td><td>全員</td><td>用途（U）ページを開きます。<span class="inline-code">category &lt;カテゴリID&gt;</span> を付けられます</td></tr><tr><td><span class="inline-code">/jeiiteme &lt;効果&gt;</span></td><td>サーバー</td><td>全員</td><td>JEED の効果説明ページを開きます</td></tr></tbody></table></div>
+<p>アイテムも効果 ID も Tab 補完に対応しています。</p></section>
+<section class="page-section" id="effect-cmd"><h2><span class="num">02</span>ポーション効果</h2><div class="table-wrap"><table><thead><tr><th>コマンド</th><th>実行側</th><th>権限</th><th>作用</th></tr></thead><tbody><tr><td><span class="inline-code">/jeedeffect hide &lt;効果&gt;</span></td><td>クライアント</td><td>全員</td><td>JEI で非表示（自分だけに影響）</td></tr><tr><td><span class="inline-code">/jeedeffect show &lt;効果&gt;</span></td><td>クライアント</td><td>全員</td><td>非表示を解除</td></tr><tr><td><span class="inline-code">/jeedeffect list</span></td><td>クライアント</td><td>全員</td><td>非表示・無効にした効果の一覧</td></tr><tr><td><span class="inline-code">/jeedeffect remove &lt;効果&gt;</span></td><td>サーバー</td><td>OP2</td><td>この効果をサーバー全体で無効化</td></tr><tr><td><span class="inline-code">/jeedeffect restore &lt;効果&gt;</span></td><td>サーバー</td><td>OP2</td><td>無効化した効果を元に戻す</td></tr></tbody></table></div>
+<div class="callout warn"><strong><span class="inline-code">hide</span> と <span class="inline-code">remove</span> はまったく別のもの</strong>です。前者は表示を隠すだけ，後者は本当に無効化します。権限が1段違うだけで，リスクはずいぶん変わります。</div></section>
+<section class="page-section" id="recipe-cmd"><h2><span class="num">03</span>レシピ削除</h2><div class="table-wrap"><table><thead><tr><th>コマンド</th><th>実行側</th><th>権限</th><th>作用</th></tr></thead><tbody><tr><td><span class="inline-code">/jeicrecipe remove &lt;レシピ&gt;</span></td><td>サーバー</td><td>OP2</td><td>削除をマーク。再読み込み後に反映</td></tr><tr><td><span class="inline-code">/jeicrecipe restore &lt;レシピ&gt;</span></td><td>サーバー</td><td>OP2</td><td>削除マークを取り消し</td></tr><tr><td><span class="inline-code">/jeicrecipe list</span></td><td>サーバー</td><td>OP2</td><td>削除済みのレシピを一覧表示</td></tr></tbody></table></div>
+<p>コマンドでは再読み込みが走らず，応答が自分で再読み込みするよう促してくれます。</p></section>
+<section class="page-section" id="reload-cmd"><h2><span class="num">04</span>再読み込み</h2><div class="table-wrap"><table><thead><tr><th>コマンド</th><th>実行側</th><th>権限</th><th>作用</th></tr></thead><tbody><tr><td><span class="inline-code">/jeireload</span></td><td>クライアント</td><td>全員</td><td>自分の設定をホットリロードし，要約を1行表示</td></tr><tr><td><span class="inline-code">/jeireload silent</span></td><td>クライアント</td><td>全員</td><td>同上。ただしチャットには出力しません</td></tr><tr><td><span class="inline-code">/jeireload server</span></td><td>サーバー</td><td>OP2</td><td>サーバー設定を再読み込みし，スナップショットを再配信</td></tr><tr><td><span class="inline-code">/jeivis status</span></td><td>クライアント</td><td>全員</td><td>表示ルールのランタイム状態を確認</td></tr></tbody></table></div>
+<div class="callout"><strong><span class="inline-code">/jeireload silent</span> の挙動は固定化</strong>されています。静か，通常権限，クライアント側で実行。HD は設定保存後にこれを呼んで自動更新するので，変更はできません。</div></section>
+<section class="page-section" id="client-cmd"><h2><span class="num">05</span>クライアントツール</h2><div class="table-wrap"><table><thead><tr><th>コマンド</th><th>作用</th></tr></thead><tbody><tr><td><span class="inline-code">/jeicopyid [on\|off\|toggle]</span></td><td>Alt で ID をコピーのスイッチ。永続化します</td></tr><tr><td><span class="inline-code">/jeicategory hide &lt;カテゴリ&gt;</span></td><td>カテゴリタブを1つ非表示にする</td></tr><tr><td><span class="inline-code">/jeicategory show &lt;カテゴリ&gt;</span></td><td>カテゴリタブを1つ元に戻す</td></tr><tr><td><span class="inline-code">/jeicategory move &lt;カテゴリ&gt; &lt;位置&gt;</span></td><td>カテゴリの順番を調整します。位置は 1 始まり</td></tr><tr><td><span class="inline-code">/jeicategory list</span></td><td>非表示にしたカテゴリを一覧表示</td></tr><tr><td><span class="inline-code">/jeiexport fuel</span></td><td>燃料の燃焼値をエクスポート（昇順）</td></tr><tr><td><span class="inline-code">/jeiexport lang</span></td><td>現在の言語で翻訳の無いアイテムをエクスポート</td></tr><tr><td><span class="inline-code">/jeiexport missingkey</span></td><td>翻訳キーそのものが無いアイテムをエクスポート</td></tr><tr><td><span class="inline-code">/jeiexport effects</span></td><td>JEED が表示するポーション効果をエクスポート</td></tr><tr><td><span class="inline-code">/jeiinfohide hide &lt;アイテム&gt;</span></td><td>アイテムの情報ページを非表示にする</td></tr><tr><td><span class="inline-code">/jeiinfohide show &lt;アイテム&gt;</span></td><td>情報ページを元に戻す</td></tr><tr><td><span class="inline-code">/jeiinfohide list</span></td><td>情報ページを非表示にしたアイテムを一覧表示</td></tr></tbody></table></div>
+<details><summary>2つのエクスポートコマンドの違い</summary><p><span class="inline-code">/jeiexport lang</span> は<strong>現在の言語</strong>を基準に未翻訳を探します。日本語の場合は表示名に日本語が含まれるかを，他の言語の場合はその言語のリソースキーを調べます。</p>
+<p><span class="inline-code">/jeiexport missingkey</span> が探すのは<strong>翻訳キーそのものが無い</strong>アイテムで，名前は元の内部名しか表示されません。</p>
+<div class="callout"><strong>英語UIでは <span class="inline-code">lang</span> は使えません</strong>。英語が既定のフォールバック言語なので，<span class="inline-code">missingkey</span> を使うよう案内されます。</div></details></section>
+<section class="page-section" id="tip-cmd"><h2><span class="num">06</span>Tooltip</h2><div class="table-wrap"><table><thead><tr><th>コマンド</th><th>作用</th></tr></thead><tbody><tr><td><span class="inline-code">/tooltipdump [アイテムID]</span></td><td>手持ちまたは指定アイテムの Tooltip 全文を行番号付きで表示</td></tr><tr><td><span class="inline-code">/tooltiphide &lt;番号&gt;</span></td><td>番号の行を1行非表示にする</td></tr><tr><td><span class="inline-code">/tooltipshow &lt;番号&gt;</span></td><td>番号の行を1行元に戻す</td></tr><tr><td><span class="inline-code">/tooltiplist</span></td><td>ブラックリスト一覧。各項目に非表示解除ボタン付き</td></tr></tbody></table></div>
+<p>番号は 0 始まりです。<span class="inline-code">/tooltipdump</span> の出力の番号をそのまま写してください。</p>
+<div class="callout good"><strong><span class="inline-code">/jeic</span> は設定画面の入り口</strong>です。画面系の機能はすべてここにあります。コマンドを覚えていなければ，これを直接入力してください。</div></section>
+        <footer class="page-footer"><span>JEI Commands · 機能ガイド</span><span>現在のソースに基づいて執筆 · 実際の挙動はサーバー設定に従います</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

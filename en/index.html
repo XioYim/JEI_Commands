@@ -1,63 +1,52 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JEI Commands · Make JEI easier to use</title>
-<meta name="description" content="Want to see how an item is made or what it can do? No more digging around. Open recipes, check uses, and look up effects right in the game. Server owners can manage effects and recipes for everyone.">
-<link rel="alternate" hreflang="zh-CN" href="../index.html">
-<link rel="alternate" hreflang="en" href="../en/index.html">
-<link rel="alternate" hreflang="zh-Hant" href="../zh-tw/index.html">
-<link rel="alternate" hreflang="ja" href="../ja/index.html">
-<link rel="alternate" hreflang="ko" href="../ko/index.html">
-<link rel="alternate" hreflang="ru" href="../ru/index.html">
-<link rel="alternate" hreflang="x-default" href="./index.html">
-<link rel="stylesheet" href="../assets/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>JEI Commands · Feature Guide</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/index.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/index.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/index.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/index.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/index.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/index.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/index.html">
+  <!-- i18n alternates:end -->
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="brand">JEI Commands</div>
-    <label class="switch">Language
-      <select id="langSwitch" aria-label="Language">
-<option value="zh-CN">简体中文</option>
-<option value="en" selected>English</option>
-<option value="zh-Hant">繁體中文</option>
-<option value="ja">日本語</option>
-<option value="ko">한국어</option>
-<option value="ru">Русский</option>
-      </select>
-    </label>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>FEATURE GUIDE</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="Chapter navigation">
+        <a href="index.html" aria-current="page">Overview</a><a href="introduction.html">Intro &amp; Install</a><a href="quick-start.html">Getting Started</a><a href="open-page.html">Open Recipe Page</a><a href="copy-id.html">Copy ID</a><a href="tooltip.html">Tooltip Management</a><a href="category.html">Category Management</a><a href="visibility.html">Visibility Rules</a><a href="info-page.html">Info Pages</a><a href="fuel.html">Fuel Management</a><a href="effect.html">Potion Effects</a><a href="recipe-remove.html">Recipe Removal</a><a href="arcane-anvil.html">Arcane Anvil</a><a href="commands.html">Command Reference</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="Open chapter navigation">☰</button>
+    </div>
   </header>
-  <div class="hero">
-    <span class="tag">A few handy commands for JEI</span>
-    <h1>Make JEI easier to use</h1>
-    <p>Want to see how an item is made or what it can do? No more digging around. Open recipes, check uses, and look up effects right in the game. Server owners can manage effects and recipes for everyone.</p>
-    <a class="cta" href="#features">See what it can do</a>
-  </div>
-  <section id="features">
-    <h2>What it can do</h2>
-    <div class="grid">
-      <div class="card"><h3>Open recipes and uses</h3><p>Type an item name to jump straight to its recipe (R) or usage (U) page. You can even pick a category.</p></div>
-      <div class="card"><h3>Effects get a page too</h3><p>With JEED installed, type an effect to open its description page. No more hunting through wikis.</p></div>
-      <div class="card"><h3>Server owners stay in charge</h3><p>Server-side commands disable or restore effects and remove or restore recipes. Changes are synced to everyone.</p></div>
-      <div class="card"><h3>No restart for config changes</h3><p>Use /jeireload server on the server, or /jeireload for your own client. Changes apply right away.</p></div>
-      <div class="card"><h3>Tidy up your own view</h3><p>Hide categories, effects, or info pages. It only changes what you see, not anyone else&#x27;s game.</p></div>
-      <div class="card"><h3>A few handy tools</h3><p>Export fuel values, find items missing translations, copy an item ID with Alt, or hide annoying tooltip lines.</p></div>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">JEI COMMANDS / FEATURE GUIDE</span><h1>The JEI Commands guide.</h1><p>Everything JEI can find, hide, explain and manage, now driven by commands and a config screen. Read it by feature: how players use it, how server owners run it, and when each part kicks in.</p><div class="tags"><span class="tag">Minecraft 1.20.1 / 1.21.1</span><span class="tag">Forge / NeoForge</span><span class="tag">7 languages</span><span class="tag">MIT licensed</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>On this page</h2><ol></ol><p class="toc-note">Every page states who can use it, when it takes effect, and how it differs from vanilla JEI.</p></nav>
+      <article>
+        <section class="page-section" id="map"><h2><span class="num">MAP</span>Chapter map</h2><div class="chapter-grid"><a class="chapter ready" href="introduction.html"><span class="kicker">00 / INTRODUCTION</span><h3>Intro &amp; install</h3><p>What it is, which version to grab, what it needs, and how it sits next to vanilla JEI.</p><span class="status">Start here →</span></a><a class="chapter ready" href="quick-start.html"><span class="kicker">00 / QUICK START</span><h3>Player quick start</h3><p>The three commands you will use most. Share recipe links in chat in a minute.</p><span class="status">Start with commands →</span></a><a class="chapter ready" href="open-page.html"><span class="kicker">01 / OPEN PAGE</span><h3>Open JEI pages</h3><p>Open JEI's recipe, usage and effect description pages straight from a command.</p><span class="status">See how it works →</span></a><a class="chapter ready" href="copy-id.html"><span class="kicker">02 / COPY ID</span><h3>Alt to copy IDs</h3><p>Hold Alt over an item to copy its full ID in one click.</p><span class="status">See how →</span></a><a class="chapter ready" href="tooltip.html"><span class="kicker">03 / TOOLTIP</span><h3>Tooltip control</h3><p>Hide the tooltip line you cannot make sense of, or the whole block for an item.</p><span class="status">See how it works →</span></a><a class="chapter ready" href="category.html"><span class="kicker">04 / CATEGORY</span><h3>Category control</h3><p>Hide the category tabs you never use, and move the good ones to the front.</p><span class="status">See how it works →</span></a><a class="chapter ready" href="visibility.html"><span class="kicker">05 / VISIBILITY</span><h3>Visibility rules</h3><p>Use tag or scoreboard conditions to decide what shows up in JEI.</p><span class="status">Server side →</span></a><a class="chapter ready" href="info-page.html"><span class="kicker">06 / INFO PAGE</span><h3>Info pages</h3><p>Write your own item descriptions: hide, append or replace.</p><span class="status">Server side →</span></a><a class="chapter ready" href="fuel.html"><span class="kicker">07 / FUEL</span><h3>Fuel control</h3><p>Change burn times and hide fuel entries you never want.</p><span class="status">Server side →</span></a><a class="chapter ready" href="effect.html"><span class="kicker">08 / EFFECT</span><h3>Potion effects</h3><p>Three levels of control: hide it, hide it for yourself, or ban it server-wide.</p><span class="status">Server side →</span></a><a class="chapter ready" href="recipe-remove.html"><span class="kicker">09 / RECIPE REMOVE</span><h3>Remove recipes</h3><p>Click once in-game and a recipe is gone from the server.</p><span class="status">Server side →</span></a><a class="chapter ready" href="arcane-anvil.html"><span class="kicker">10 / ARCANE ANVIL</span><h3>Arcane anvil cheat sheet</h3><p>A recipe cheat sheet for Iron's Spellbooks players. 8 pages cover every upgrade path.</p><span class="status">Mod integration →</span></a><a class="chapter ready" href="commands.html"><span class="kicker">11 / COMMANDS</span><h3>Command reference</h3><p>Every command in one place, grouped by feature, with side and permission marked.</p><span class="status">Look it up →</span></a></div></section>
+<section class="page-section" id="quick-view"><h2><span class="num">QUICK</span>The 30-second version</h2><div class="grid-3"><div class="mini-card"><b>One command opens a recipe</b><span><span class="inline-code">/jeiitemr minecraft:diamond</span> jumps straight to diamond's crafting page.</span></div><div class="mini-card"><b>Alt grabs the ID</b><span>Hover anything and hold Alt. The ID lands in your clipboard on its own.</span></div><div class="mini-card"><b>Hide the noisy tooltip</b><span><span class="inline-code">/tooltiphide 3</span> kills the third line. Out of sight, out of mind.</span></div><div class="mini-card"><b>Server owners control visibility</b><span>Write one rule and only players holding the legendary cloak can see that item.</span></div><div class="mini-card"><b>Write item descriptions</b><span>Type a description for a custom item in the config screen and JEI shows it right there.</span></div><div class="mini-card"><b>Remove recipes you don't want</b><span>Click the button in creative mode and that recipe vanishes from the whole server.</span></div></div>
+<div class="callout good"><strong>In one line</strong>: JEI Commands gives JEI a set of commands and a config screen. You can use it just to share recipe links, or turn JEI into a recipe book that unlocks as players progress.</div></section>
+<section class="page-section" id="divider"><h2><span class="num">NOTE</span>Before you read on</h2><ul class="rules"><li><span class="n">1</span><span><strong>It is an add-on for JEI.</strong> Without JEI installed, nothing works. JEI Commands does not ship an item database of its own.</span></li><li><span class="n">2</span><span><strong>Client side and server side are different things.</strong> Opening pages, copying IDs and hiding tooltips are client side. Hiding items and changing burn times are the server's call.</span></li><li><span class="n">3</span><span><strong>Most features need you to rejoin the world.</strong> <span class="inline-code">/jeireload</span> refreshes some of them, but writing descriptions or changing visibility means rejoining.</span></li><li><span class="n">4</span><span><strong>Server-owner features need OP level 2.</strong> Follow the permission tags in the command reference.</span></li></ul>
+<div class="demo-card"><div><b>Repo &amp; downloads</b><span>The source is split by branch: <span class="inline-code">1.20.1</span> is Forge, <span class="inline-code">1.21.1</span> is NeoForge. Grab the jar from Releases.</span></div><a href="https://github.com/XioYim/JEI_Commands">Open the repo →</a></div></section>
+        <footer class="page-footer"><span>JEI Commands · Feature Guide</span><span>Written from the current source · actual behaviour depends on your server config</span></footer>
+      </article>
     </div>
-  </section>
-  <section>
-    <h2>Who does what</h2>
-    <div class="who">
-      <div><b>Players</b>Players: recipes, uses, and your own view — all local.</div>
-      <div><b>Server owners</b>Server owners: effects, recipes, and server config — affects everyone.</div>
-    </div>
-  </section>
-  <footer>
-    <a href="https://github.com/XioYim/JEI_Commands">Repository</a>
-    <a href="https://github.com/XioYim/JEI_Commands/wiki">More details</a>
-  </footer>
-</div>
-<script src="../assets/app.js"></script>
+  </main>
+
+  <script src="../assets/guide.js"></script>
 </body>
 </html>

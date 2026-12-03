@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Recipe Removal · JEI Commands Feature Guide</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/recipe-remove.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/recipe-remove.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/recipe-remove.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/recipe-remove.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/recipe-remove.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/recipe-remove.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/recipe-remove.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>FEATURE GUIDE</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="Chapter navigation">
+        <a href="index.html">Overview</a><a href="introduction.html">Intro &amp; Install</a><a href="quick-start.html">Getting Started</a><a href="open-page.html">Open Recipe Page</a><a href="copy-id.html">Copy ID</a><a href="tooltip.html">Tooltip Management</a><a href="category.html">Category Management</a><a href="visibility.html">Visibility Rules</a><a href="info-page.html">Info Pages</a><a href="fuel.html">Fuel Management</a><a href="effect.html">Potion Effects</a><a href="recipe-remove.html" aria-current="page">Recipe Removal</a><a href="arcane-anvil.html">Arcane Anvil</a><a href="commands.html">Command Reference</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="Open chapter navigation">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">09 / RECIPE REMOVE</span><h1>Recipe removal.</h1><p>Click once in-game and a recipe is gone from the whole server.</p><div class="tags"><span class="tag">Needs KubeJS</span><span class="tag">Needs OP 2</span><span class="tag">Creative mode</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>On this page</h2><ol><a href="#idea">What it does</a><a href="#button">The button in the UI</a><a href="#state">The four states</a><a href="#cmd">Doing it with commands</a><a href="#how">The actual flow</a></ol><p class="toc-note">Every page states who can use it, when it takes effect, and how it differs from vanilla JEI.</p></nav>
+      <article>
+        <section class="page-section" id="idea"><h2><span class="num">01</span>What it does</h2><p>It turns "edit a recipe" from "edit datapacks and restart the server" into "click once in game". A server owner opens JEI in creative mode, clicks a recipe they would rather players did not craft, and that recipe is gone.</p>
+<div class="grid-2"><div class="mini-card"><b>Actually deleted</b><span>The recipe disappears from players' crafting lists — it is not just hidden.</span></div><div class="mini-card"><b>Script written for you</b><span>JEI Commands generates a KubeJS script that takes effect permanently, with nothing to maintain by hand.</span></div><div class="mini-card"><b>Visible feedback</b><span>Removed recipes keep a greyed-out placeholder in JEI so you know what you took out.</span></div><div class="mini-card"><b>You can undo it</b><span>Click again to bring it back, and the script is rewritten to match.</span></div></div>
+<div class="callout warn"><strong>This feature needs KubeJS.</strong> Without it the button never shows up and the command answers "recipe not found".</div></section>
+<section class="page-section" id="button"><h2><span class="num">02</span>The button in the UI</h2><p>On JEI recipe pages a small 13×13 button appears in the top-right of every recipe. Only players in <strong>creative mode with OP 2</strong> can see it.</p>
+<div class="mock-panel"><div class="mock-head"><b>Recipe button</b><span>Top right</span></div><div class="mock-rows"><div class="mock-row" style="--c:#3FB950;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">Stick recipe</span><span class="mock-track"><span class="mock-fill" style="--gradient:linear-gradient(90deg,#3FB950,#3FB950)"></span><span class="mock-seg" title="Normal"></span></span><span class="mock-pct">Green</span></div><div class="mock-row" style="--c:#E3802A;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">Diamond recipe</span><span class="mock-track"><span class="mock-fill" style="--gradient:linear-gradient(90deg,#E3802A,#E3802A)"></span><span class="mock-seg" title="Pending removal"></span></span><span class="mock-pct">Orange</span></div><div class="mock-row" style="--c:#D24B3E;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">Iron block recipe</span><span class="mock-track"><span class="mock-fill" style="--gradient:linear-gradient(90deg,#D24B3E,#D24B3E)"></span><span class="mock-seg" title="Removed"></span></span><span class="mock-pct">Red</span></div></div></div>
+<ul class="rules"><li><span class="n">1</span><span><strong>Left click</strong> — toggles this recipe's removal state.</span></li><li><span class="n">2</span><span><strong>Right click</strong> — runs the reload so your change actually takes effect. It has a 3 second cooldown.</span></li><li><span class="n">3</span><span><strong>How it looks</strong> — a thin black frame around a 9×9 colour block for the state; the outer frame turns white on hover.</span></li></ul>
+<div class="callout"><strong>Left click has no cooldown, right click does.</strong> Right click rebuilds the whole recipe table while left click just flips a state, so click away.</div></section>
+<section class="page-section" id="state"><h2><span class="num">03</span>The four states</h2><p>The button's colour is the recipe's current state. Learn the four colours and you have learned the whole feature.</p>
+<div class="table-wrap"><table><thead><tr><th>Colour</th><th>State</th><th>What it means</th></tr></thead><tbody><tr><td>Green</td><td>Normal</td><td>The recipe is still there and craftable</td></tr><tr><td>Orange</td><td>Pending removal</td><td>Already marked, it disappears after the reload; you can still craft it for now</td></tr><tr><td>Red</td><td>Removed</td><td>Gone for good, with a placeholder left in its slot</td></tr><tr><td>Blue</td><td>Pending restore</td><td>Already marked to come back, it returns after the reload; not craftable yet</td></tr></tbody></table></div>
+<p>Orange means "not in effect yet", red means "already in effect". Look before you click.</p>
+<details><summary>Hovering tells you what happens next</summary><p>The tooltip spells out the current state, the state after a reload, what left click switches to, and what right click does.</p>
+<div class="example"><span class="label">Tooltip text</span><p>Click to toggle state / Current state: Pending removal · still craftable / After reload: Removed · reference only / Left click switches to: Normal · craftable / Right click runs the reload (3 second cooldown)</p></div></details></section>
+<section class="page-section" id="cmd"><h2><span class="num">04</span>Doing it with commands</h2><p>If you would rather not click buttons, the server has matching commands.</p>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><span class="inline-code">/jeicrecipe remove &lt;recipe ID&gt;</span></td><td>Marks a recipe for removal</td></tr><tr><td><span class="inline-code">/jeicrecipe restore &lt;recipe ID&gt;</span></td><td>Cancels the removal</td></tr><tr><td><span class="inline-code">/jeicrecipe list</span></td><td>Lists the removed recipes</td></tr></tbody></table></div>
+<div class="callout warn"><strong>The commands do not trigger a reload.</strong> Reloading datapacks kicks players, so the script is written first and the removal takes effect on the next reload. The reply reminds you to reload.</div>
+<p><span class="inline-code">ALREADY_REMOVED</span> and <span class="inline-code">NOT_REMOVED</span> in the reply are idempotent results, not errors — running the same command twice is supposed to end up there.</p></section>
+<section class="page-section" id="how"><h2><span class="num">05</span>The actual flow</h2><div class="flow"><div class="flow-node"><b>Mark</b>Creative mode + OP, left click or a command</div><div class="flow-arrow">→</div><div class="flow-node"><b>Write script</b>The server writes the KubeJS removal script</div><div class="flow-arrow">→</div><div class="flow-node"><b>Reload</b>Right-click the button or run a server reload</div><div class="flow-arrow">→</div><div class="flow-node"><b>In effect</b>The recipe is gone, with a red marker left in JEI</div></div>
+<p>The whole thing is stored in two places:</p>
+<div class="table-wrap"><table><thead><tr><th>File</th><th>Holds</th></tr></thead><tbody><tr><td><span class="inline-code">config/jei_command/removed_recipes.json</span></td><td>A snapshot of the removals (the full recipe data)</td></tr><tr><td><span class="inline-code">kubejs/server_scripts/jeic_removals_generated_do_not_edit_a7f3c9/jeic_removals.js</span></td><td>The generated script, one removal per line</td></tr></tbody></table></div>
+<div class="callout warn"><strong>That script directory is deliberately long-named.</strong> The <span class="inline-code">do_not_edit</span> part is there to stop you touching it by accident, and if you do, the next reload overwrites it.</div>
+<p>One more thing: <strong>recipes that are merely hidden get protected first.</strong> If a visibility rule already hides a recipe, this feature will not treat it as "pending removal".</p></section>
+        <footer class="page-footer"><span>JEI Commands · Feature Guide</span><span>Written from the current source · actual behaviour depends on your server config</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

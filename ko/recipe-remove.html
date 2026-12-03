@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>레시피 제거 · JEI Commands 기능 가이드</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/recipe-remove.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/recipe-remove.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/recipe-remove.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/recipe-remove.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/recipe-remove.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/recipe-remove.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/recipe-remove.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>기능 안내서</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="챕터 탐색">
+        <a href="index.html">개요</a><a href="introduction.html">소개와 설치</a><a href="quick-start.html">시작하기</a><a href="open-page.html">레시피 페이지 열기</a><a href="copy-id.html">ID 복사</a><a href="tooltip.html">Tooltip 관리</a><a href="category.html">카테고리 관리</a><a href="visibility.html">가시성 규칙</a><a href="info-page.html">정보 페이지 작성</a><a href="fuel.html">연료 관리</a><a href="effect.html">물약 효과</a><a href="recipe-remove.html" aria-current="page">레시피 제거</a><a href="arcane-anvil.html">비전 대장간</a><a href="commands.html">명령어 요약</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="챕터 탐색 열기">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">09 / RECIPE REMOVE</span><h1>레시피 제거.</h1><p>게임에서 한 번 클릭하면 그 레시피가 서버 전체에서 삭제됩니다.</p><div class="tags"><span class="tag">KubeJS 필요</span><span class="tag">OP 2 필요</span><span class="tag">크리에이티브</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>이 페이지의 목차</h2><ol><a href="#idea">뭘 하는 기능이냐면</a><a href="#button">화면의 버튼</a><a href="#state">네 가지 상태</a><a href="#cmd">명령어로 조작하기</a><a href="#how">실제 흐름</a></ol><p class="toc-note">각 페이지는 누가 쓸 수 있는지, 언제 적용되는지, 기본 JEI와 어떻게 다른지 알려줍니다.</p></nav>
+      <article>
+        <section class="page-section" id="idea"><h2><span class="num">01</span>뭘 하는 기능이냐면</h2><p>이 기능은 「레시피 수정」을 「데이터팩 수정 + 서버 재시작」에서 「게임에서 클릭 한 번」으로 바꿔 줍니다. 서버주가 크리에이티브로 JEI를 열어놓고, 플레이어가 만들면 안 되는 레시피를 클릭하면 그 레시피가 사라집니다.</p>
+<div class="grid-2"><div class="mini-card"><b>진짜 삭제</b><span>플레이어의 제작 목록에서 레시피가 사라집니다. 그저 숨기는 게 아닙니다.</span></div><div class="mini-card"><b>스크립트 자동 생성</b><span>JEI Commands가 KubeJS 스크립트를 만들어서 영구 적용, 수동 관리 필요 없음.</span></div><div class="mini-card"><b>실시간으로 확인</b><span>삭제된 레시피는 JEI에 회색 마스크로 남아서 뭘 지웠는지 보임.</span></div><div class="mini-card"><b>되돌릴 수 있음</b><span>한 번 더 클릭하면 복구되고, 스크립트도 다시 써짐.</span></div></div>
+<div class="callout warn"><strong>이 기능은 KubeJS가 필요합니다</strong>. 안 깔았으면 버튼이 안 뜨고, 명령어도 「레시피를 찾을 수 없습니다」라고 뜹니다.</div></section>
+<section class="page-section" id="button"><h2><span class="num">02</span>화면의 버튼</h2><p>JEI 레시피 페이지에서 레시피마다 오른쪽 위에 13×13 버튼이 생깁니다. 이 버튼은 <strong>크리에이티브 + OP 2 권한</strong>인 플레이어만 보입니다.</p>
+<div class="mock-panel"><div class="mock-head"><b>레시피 버튼</b><span>오른쪽 위</span></div><div class="mock-rows"><div class="mock-row" style="--c:#3FB950;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">막대기 레시피</span><span class="mock-track"><span class="mock-fill" style="--gradient:linear-gradient(90deg,#3FB950,#3FB950)"></span><span class="mock-seg" title="정상"></span></span><span class="mock-pct">초록</span></div><div class="mock-row" style="--c:#E3802A;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">다이아몬드 레시피</span><span class="mock-track"><span class="mock-fill" style="--gradient:linear-gradient(90deg,#E3802A,#E3802A)"></span><span class="mock-seg" title="제거 대기"></span></span><span class="mock-pct">주황</span></div><div class="mock-row" style="--c:#D24B3E;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">철 블록 레시피</span><span class="mock-track"><span class="mock-fill" style="--gradient:linear-gradient(90deg,#D24B3E,#D24B3E)"></span><span class="mock-seg" title="제거됨"></span></span><span class="mock-pct">빨강</span></div></div></div>
+<ul class="rules"><li><span class="n">1</span><span><strong>좌클릭</strong> — 이 레시피의 제거 상태를 전환.</span></li><li><span class="n">2</span><span><strong>우클릭</strong> — 리로드 실행해서 방금 바꾼 걸 실제로 적용. 3초 쿨다운.</span></li><li><span class="n">3</span><span><strong>버튼 모양</strong> — 검은 얇은 테두리에 9×9 상태 색 블록, 마우스를 올리면 바깥 테두리가 하얘짐.</span></li></ul>
+<div class="callout"><strong>좌클릭엔 쿨다운 없고 우클릭에만 있습니다</strong>. 우클릭은 레시피 테이블 전체를 다시 만들어야 하니까, 좌클릭은 상태만 바꾸니까 아무 때나 눌러도 됩니다.</div></section>
+<section class="page-section" id="state"><h2><span class="num">03</span>네 가지 상태</h2><p>버튼 색이 그 레시피의 현재 상태를 나타냅니다. 네 가지 색만 이해하면 이 기능 전체가 이해됩니다.</p>
+<div class="table-wrap"><table><thead><tr><th>색</th><th>상태</th><th>무슨 뜻인지</th></tr></thead><tbody><tr><td>초록</td><td>정상</td><td>레시피가 그대로 있고, 정상적으로 제작 가능</td></tr><tr><td>주황</td><td>제거 대기</td><td>이미 표시만 해둔 상태, 리로드 후 사라짐. 지금은 아직 제작 가능</td></tr><tr><td>빨강</td><td>제거됨</td><td>이미 사라짐, 자리에 마스크 표시만 남아 있음</td></tr><tr><td>파랑</td><td>복구 대기</td><td>복구 표시가 되어 있고, 리로드 후 돌아옴. 지금은 아직 제작 불가</td></tr></tbody></table></div>
+<p>주황은 「아직 안 적용됨」, 빨강은 「이미 적용됨」. 확실히 보고 클릭하세요.</p>
+<details><summary>마우스를 올리면 다음이 뭘까 알려줌</summary><p>버튼 툴팁에 현재 상태, 리로드 후 상태, 좌클릭하면 뭐로 바뀌는지, 우클릭은 뭘 하는지가 다 적혀 있습니다.</p>
+<div class="example"><span class="label">툴팁 내용</span><p>클릭하면 상태 전환 / 현재 상태: 제거 대기 · 아직 제작 가능 / 리로드 후: 제거됨 · 참조용 / 좌클릭 시 전환: 정상 · 제작 가능 / 우클릭으로 리로드 실행 (3초 쿨다운)</p></div></details></section>
+<section class="page-section" id="cmd"><h2><span class="num">04</span>명령어로 조작하기</h2><p>버튼 클릭이 싫으면 서버에도 대응하는 명령어가 있습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>명령어</th><th>용도</th></tr></thead><tbody><tr><td><span class="inline-code">/jeicrecipe remove &lt;레시피ID&gt;</span></td><td>레시피 하나 제거 표시</td></tr><tr><td><span class="inline-code">/jeicrecipe restore &lt;레시피ID&gt;</span></td><td>제거 표시 취소</td></tr><tr><td><span class="inline-code">/jeicrecipe list</span></td><td>제거된 레시피 목록</td></tr></tbody></table></div>
+<div class="callout warn"><strong>명령어 자체는 리로드를 안 건드려요.</strong> 데이터팩 리로드는 사람들을 튕겨내니까, 스크립트는 먼저 다 써놓고 제거는 다음 리로드 때 적용됩니다. 회신에 리로드하라고 알려줍니다.</div>
+<p>회신에 나오는 <span class="inline-code">ALREADY_REMOVED</span>, <span class="inline-code">NOT_REMOVED</span>는 멱등 결과지 고장이 아닙니다 — 같은 명령어를 반복하면 원래 이 결과가 나와야 정상이니까.</p></section>
+<section class="page-section" id="how"><h2><span class="num">05</span>실제 흐름</h2><div class="flow"><div class="flow-node"><b>표시</b>크리에이티브 + OP로 좌클릭하거나 명령어 사용</div><div class="flow-arrow">→</div><div class="flow-node"><b>스크립트 작성</b>서버가 KubeJS 제거 스크립트를 자동 생성</div><div class="flow-arrow">→</div><div class="flow-node"><b>리로드</b>우클릭하거나 서버 리로드 실행</div><div class="flow-arrow">→</div><div class="flow-node"><b>적용</b>레시피 사라지고 JEI에 빨간 테두리 표시</div></div>
+<p>전체 과정이 두 곳에 저장됩니다:</p>
+<div class="table-wrap"><table><thead><tr><th>파일</th><th>저장하는 것</th></tr></thead><tbody><tr><td><span class="inline-code">config/jei_command/removed_recipes.json</span></td><td>제거 스냅샷 (레시피 전체 데이터)</td></tr><tr><td><span class="inline-code">kubejs/server_scripts/jeic_removals_generated_do_not_edit_a7f3c9/jeic_removals.js</span></td><td>생성된 제거 스크립트, 한 줄에 하나씩</td></tr></tbody></table></div>
+<div class="callout warn"><strong>그 스크립트 디렉터리 이름이 일부러 이렇게 긴 겁니다</strong>. <span class="inline-code">do_not_edit</span>가 들어있는 건 손으로 건드리지 말라고 표시한 거고, 고치면 다음 리로드 때 덮어써집니다.</div>
+<p>그리고 하나 더: <strong>숨겨야 할 건데 숨기면 안 되는 레시피는 우선 보호됩니다</strong>. 이미 가시성 규칙으로 숨긴 레시피는 이 기능이 「제거 대기」로 취급하지 않습니다.</p></section>
+        <footer class="page-footer"><span>JEI Commands · 기능 안내서</span><span>현재 소스를 기준으로 정리 · 실제 동작은 서버 설정에 따릅니다</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

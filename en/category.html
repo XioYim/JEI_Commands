@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Category Control · JEI Commands Feature Guide</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/category.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/category.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/category.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/category.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/category.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/category.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/category.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>FEATURE GUIDE</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="Chapter navigation">
+        <a href="index.html">Overview</a><a href="introduction.html">Intro &amp; Install</a><a href="quick-start.html">Getting Started</a><a href="open-page.html">Open Recipe Page</a><a href="copy-id.html">Copy ID</a><a href="tooltip.html">Tooltip Management</a><a href="category.html" aria-current="page">Category Management</a><a href="visibility.html">Visibility Rules</a><a href="info-page.html">Info Pages</a><a href="fuel.html">Fuel Management</a><a href="effect.html">Potion Effects</a><a href="recipe-remove.html">Recipe Removal</a><a href="arcane-anvil.html">Arcane Anvil</a><a href="commands.html">Command Reference</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="Open chapter navigation">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">04 / CATEGORY</span><h1>Category control.</h1><p>Hide the category tabs you never use, and move the ones you do to the front.</p><div class="tags"><span class="tag">Client side</span><span class="tag">Only affects you</span><span class="tag">Survives restarts</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>On this page</h2><ol><a href="#hide">Hide a category</a><a href="#move">Reorder them</a><a href="#list">See what you hid</a><a href="#file">Where the file lives</a></ol><p class="toc-note">Every page states who can use it, when it takes effect, and how it differs from vanilla JEI.</p></nav>
+      <article>
+        <section class="page-section" id="hide"><h2><span class="num">01</span>Hide a category</h2><p>Those category tabs across the top of JEI — blocks, items, recipes, fluids — some of them you never touch. Hide them and the screen gets a lot cleaner.</p>
+<div class="example"><span class="label">Command</span><p><span class="inline-code">/jeicategory hide minecraft:plugins</span> hides the plugins category; <span class="inline-code">/jeicategory show minecraft:plugins</span> brings it back.</p></div>
+<p>You can see category IDs right in JEI: open it, hover a category tab, and JEI shows its full ID. Or run <span class="inline-code">/jeicategory list</span> to see them all.</p>
+<div class="callout good"><strong>It replays every time you join a world.</strong> Your hidden list is stored locally and applied again each time you load the game, so nothing resets it.</div></section>
+<section class="page-section" id="move"><h2><span class="num">02</span>Reorder them</h2><p>Your favourite tabs ended up at the back? Just move them.</p>
+<div class="example"><span class="label">Command</span><p><span class="inline-code">/jeicategory move minecraft:crafting 1</span> puts crafting in first place. Positions start at 1.</p></div>
+<ul class="rules"><li><span class="n">1</span><span><strong>Positions start at 1</strong>, not 0.</span></li><li><span class="n">2</span><span><strong>The order persists</strong> — it goes into JEI's own sort order file and is still there after a restart.</span></li><li><span class="n">3</span><span><strong>You get a message if the write fails</strong>, for example "Order changed, but writing the config file failed; it will revert after rejoining the world".</span></li></ul>
+<div class="callout">This command writes JEI's own <span class="inline-code">recipe-category-sort-order.ini</span>. Reordering by hand inside JEI writes the same file, so the two never fight.</div></section>
+<section class="page-section" id="list"><h2><span class="num">03</span>See what you hid</h2><p><span class="inline-code">/jeicategory list</span> shows every category you hid.</p>
+<p>Each entry has two buttons: <strong>"Unhide"</strong> drops the restore command into your chat box so you can hit Enter, and <strong>"Copy File Path"</strong> copies the location of the list file.</p>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><span class="inline-code">/jeicategory hide &lt;category ID&gt;</span></td><td>Hides one category</td></tr><tr><td><span class="inline-code">/jeicategory show &lt;category ID&gt;</span></td><td>Restores one category</td></tr><tr><td><span class="inline-code">/jeicategory move &lt;category ID&gt; &lt;position&gt;</span></td><td>Reorders a category</td></tr><tr><td><span class="inline-code">/jeicategory list</span></td><td>Lists the hidden categories</td></tr></tbody></table></div></section>
+<section class="page-section" id="file"><h2><span class="num">04</span>Where the file lives</h2><p>The hidden list lives in <span class="inline-code">config/jei_command/hidden-categories.txt</span>, one category ID per line.</p>
+<div class="example"><span class="label">File contents</span><p><span class="inline-code">minecraft:plugins</span>
+<span class="inline-code">minecraft:vanilla</span></p></div>
+<p>Want to preset it for a whole group? Send players this file and tell them to drop it in the right folder.</p>
+<div class="callout"><strong>Only you.</strong> Hide a category and everyone else still sees it.</div></section>
+        <footer class="page-footer"><span>JEI Commands · Feature Guide</span><span>Written from the current source · actual behaviour depends on your server config</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

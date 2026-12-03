@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Intro &amp; Install · JEI Commands Feature Guide</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/introduction.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/introduction.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/introduction.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/introduction.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/introduction.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/introduction.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/introduction.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>FEATURE GUIDE</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="Chapter navigation">
+        <a href="index.html">Overview</a><a href="introduction.html" aria-current="page">Intro &amp; Install</a><a href="quick-start.html">Getting Started</a><a href="open-page.html">Open Recipe Page</a><a href="copy-id.html">Copy ID</a><a href="tooltip.html">Tooltip Management</a><a href="category.html">Category Management</a><a href="visibility.html">Visibility Rules</a><a href="info-page.html">Info Pages</a><a href="fuel.html">Fuel Management</a><a href="effect.html">Potion Effects</a><a href="recipe-remove.html">Recipe Removal</a><a href="arcane-anvil.html">Arcane Anvil</a><a href="commands.html">Command Reference</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="Open chapter navigation">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">00 / INTRODUCTION</span><h1>Intro &amp; install.</h1><p>Work out where it sits, which version to grab and what to bring along before you start.</p><div class="tags"><span class="tag">1.20.1 Forge</span><span class="tag">1.21.1 NeoForge</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>On this page</h2><ol><a href="#what">What it is</a><a href="#versions">Versions &amp; dependencies</a><a href="#install">Install steps</a><a href="#roles">Client vs. server</a></ol><p class="toc-note">Every page states who can use it, when it takes effect, and how it differs from vanilla JEI.</p></nav>
+      <article>
+        <section class="page-section" id="what"><h2><span class="num">01</span>What it is</h2><p>JEI Commands is not a new item browser. It is a mod that bolts extras onto [JEI](https://modrinth.com/mod/jei). Once it is installed you can type one command and JEI opens the page you want, or open a config screen and bend JEI's behaviour into the shape your server needs.</p>
+<div class="grid-3"><div class="mini-card"><b>For players</b><span>One command slaps the recipe page in your face. No more digging through JEI.</span></div><div class="mini-card"><b>For server owners</b><span>Hide recipes by progress, write item descriptions, delete recipes you would rather not have.</span></div><div class="mini-card"><b>For pack authors</b><span>Manage it all from a config screen instead of hand-editing a pile of JSON.</span></div></div>
+<div class="callout warn"><strong>It does not replace JEI.</strong> Everything JEI Commands does sits on top of the JEI API. Without JEI, nothing happens at all.</div></section>
+<section class="page-section" id="versions"><h2><span class="num">02</span>Versions &amp; dependencies</h2><div class="table-wrap"><table><thead><tr><th>Game version</th><th>Loader</th><th>Repo branch</th><th>Notes</th></tr></thead><tbody><tr><td>1.20.1</td><td>Forge</td><td><span class="inline-code">1.20.1</span></td><td>Stable, with the most complete UI and feature set</td></tr><tr><td>1.21.1</td><td>NeoForge</td><td><span class="inline-code">1.21.1</span></td><td>Newer line, with some integrations still being filled in</td></tr></tbody></table></div>
+<p>Pick the branch you actually play and take the matching jar. <strong>Do not drop a 1.20.1 jar into 1.21.1</strong>, the loader will not accept it.</p>
+<div class="grid-2"><div class="mini-card"><b>JEI (required)</b><span>Install it on the client and the server. From version 19.76 you also need <span class="inline-code">mezz_config</span>.</span></div><div class="mini-card"><b>JEED (optional)</b><span>Just Enough Effect Descriptions. Install it if you want the effect description page and effect management.</span></div><div class="mini-card"><b>KubeJS (optional)</b><span>Needed for recipe removal. JEI Commands writes a script for KubeJS to run.</span></div><div class="mini-card"><b>Iron's Spellbooks (optional)</b><span>Only needed for the arcane anvil cheat sheet, and only certain versions work.</span></div></div>
+<div class="callout"><strong>The server does not need JEI.</strong> JEI is purely a client-side UI mod, and the server only needs JEI Commands itself to register the commands and sync state. Clients still need JEI though, otherwise players cannot open recipe pages.</div></section>
+<section class="page-section" id="install"><h2><span class="num">03</span>Install steps</h2><ul class="rules"><li><span class="n">1</span><span><strong>Install the loader.</strong> Forge for 1.20.1, NeoForge for 1.21.1, matching versions.</span></li><li><span class="n">2</span><span><strong>Install JEI on the client</strong>, with a version that matches your game. After JEI 19.76 you also need a <span class="inline-code">mezz_config</span>.</span></li><li><span class="n">3</span><span><strong>Install the JEI Commands jar on the client</strong>, downloaded from Releases for your branch.</span></li><li><span class="n">4</span><span><strong>Install JEED if you want it.</strong> Only needed for the effect description page and for hiding or disabling effects.</span></li><li><span class="n">5</span><span><strong>Install the JEI Commands jar on the server.</strong> The server starts fine without JEI.</span></li><li><span class="n">6</span><span><strong>Install KubeJS if you want it.</strong> Only needed for recipe removal, and you need it on both sides.</span></li></ul>
+<div class="example"><span class="label">Your mods folder</span><p><span class="inline-code">mods/jei-19.76.0.0.jar</span> · <span class="inline-code">mods/mezz_config-…jar</span> · <span class="inline-code">mods/jei_commands-…jar</span> · optional <span class="inline-code">mods/jeed-…jar</span></p></div>
+<div class="callout good">Install it, launch the game, type <span class="inline-code">/jeic</span> and hit Enter. If the config screen opens, you are good. If it does not, JEI is probably missing or on the wrong version.</div></section>
+<section class="page-section" id="roles"><h2><span class="num">04</span>Client vs. server</h2><p>Knowing what lives on your machine and what lives on the server saves you a lot of "why does everyone else have this?" confusion.</p>
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>Lives on</th><th>Who decides</th></tr></thead><tbody><tr><td>Open recipe / usage pages</td><td>Client</td><td>Server sends the command, client runs it</td></tr><tr><td>Alt to copy ID</td><td>Client</td><td>Only you see it</td></tr><tr><td>Hide tooltips</td><td>Client</td><td>Only you see it</td></tr><tr><td>Hide &amp; reorder categories</td><td>Client</td><td>Only you see it</td></tr><tr><td>Visibility rules</td><td>Server</td><td>The server decides, same for everyone</td></tr><tr><td>Info page text</td><td>Server</td><td>The server decides, same for everyone</td></tr><tr><td>Fuel burn time</td><td>Server</td><td>The server decides, same for everyone</td></tr><tr><td>Disable potion effects</td><td>Server</td><td>The server decides, same for everyone</td></tr><tr><td>Recipe removal</td><td>Server</td><td>The server decides, same for everyone</td></tr></tbody></table></div>
+<div class="callout">One rule to remember: <strong>hiding things for yourself and tweaking your own UI is client side. Hiding things from others and changing the rules is server side.</strong></div></section>
+        <footer class="page-footer"><span>JEI Commands · Feature Guide</span><span>Written from the current source · actual behaviour depends on your server config</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

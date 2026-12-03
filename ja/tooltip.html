@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Tooltip 管理 · JEI Commands 機能ガイド</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/tooltip.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/tooltip.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/tooltip.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/tooltip.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/tooltip.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/tooltip.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/tooltip.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>機能ガイド</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="チャプターナビゲーション">
+        <a href="index.html">概要</a><a href="introduction.html">紹介とインストール</a><a href="quick-start.html">はじめかた</a><a href="open-page.html">レシピページを開く</a><a href="copy-id.html">ID をコピー</a><a href="tooltip.html" aria-current="page">Tooltip 管理</a><a href="category.html">カテゴリ管理</a><a href="visibility.html">可視性ルール</a><a href="info-page.html">情報ページの作成</a><a href="fuel.html">燃料管理</a><a href="effect.html">ポーション効果</a><a href="recipe-remove.html">レシピ削除</a><a href="arcane-anvil.html">魔術鉄砧</a><a href="commands.html">コマンド早見表</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="チャプターナビゲーションを開く">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">03 / TOOLTIP</span><h1>Tooltip 管理。</h1><p>あるアイテムの Tooltip は長くて読みにくいことがあります。わからない行は，そのまま隠せます。</p><div class="tags"><span class="tag">クライアント機能</span><span class="tag">自分だけに影響</span><span class="tag">行単位で制御</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>このページの内容</h2><ol><a href="#dump">まず行を確認する</a><a href="#hide">1行だけ隠す</a><a href="#list">ブラックリスト一覧</a><a href="#ui">画面から操作する</a></ol><p class="toc-note">各ページで、誰が使えるか・いつ反映されるか・元の JEI とどう違うかを明記しています。</p></nav>
+      <article>
+        <section class="page-section" id="dump"><h2><span class="num">01</span>まず行を確認する</h2><p>隠す前に，どの行を隠したいか，先に確認ですよね。<span class="inline-code">/tooltipdump</span> は手持ちのアイテムの Tooltip を全部表示して，各行に番号を振ってくれます。</p>
+<div class="example"><span class="label">コマンド</span><p><span class="inline-code">/tooltipdump</span> で手持ちのアイテム，<span class="inline-code">/tooltipdump minecraft:diamond</span> で指定のアイテム。</p></div>
+<div class="mock-panel"><div class="mock-head"><b>出力例</b><span>ダイヤモンド</span></div><div class="mock-rows"><div class="mock-row" style="--c:#7f849c;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">[0]</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#a6e3a1;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">ダイヤモンド</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#7f849c;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">[2]</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#cba6f7;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">きらめく</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#7f849c;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">[4]</span><span class="mock-track"></span><span class="mock-pct"></span></div></div></div>
+<p>出力の1行ずつに番号がついていて，<strong>この番号が後で隠すときの番号</strong>になります。アイテムに紐づいた番号なので，同じアイテムなら毎回同じ番号です。</p>
+<div class="callout"><strong>手に何も持っていないと</strong>「手にアイテムがありません」と表示されます。そのときは <span class="inline-code">/tooltipdump &lt;アイテムID&gt;</span> で指定してください。</div></section>
+<section class="page-section" id="hide"><h2><span class="num">02</span>1行だけ隠す</h2><p>番号を確認したら，コマンド1行で隠せます。</p>
+<div class="example"><span class="label">コマンド</span><p><span class="inline-code">/tooltiphide 2</span> で2行目を隠し，<span class="inline-code">/tooltipshow 2</span> で元に戻します。</p></div>
+<ul class="rules"><li><span class="n">1</span><span><strong>すぐに反映</strong>。ゲームに入り直さなくても，隠した瞬間に表示されなくなります。</span></li><li><span class="n">2</span><span><strong>自分だけに影響</strong>。他のプレイヤーには普通に見えます。</span></li><li><span class="n">3</span><span><strong>後悔しても大丈夫</strong>。<span class="inline-code">/tooltipshow &lt;番号&gt;</span> でいつでも戻せます。</span></li><li><span class="n">4</span><span><strong>永続保存</strong>。<span class="inline-code">config/tooltip_blacklist.json</span> に保存されるので，再起動しても残ります。</span></li></ul>
+<p>番号は 0 始まりです。<span class="inline-code">/tooltipdump</span> の出力をそのまま写せばOK。</p>
+<div class="callout warn"><strong><span class="inline-code">tooltip_blacklist.json</span> は <span class="inline-code">/jeireload</span> の再読み込み対象に入っていません</strong>。このファイルの変更は即時に反映されてそのまま保存されるので，再読み込みで更新することはできません。</div></section>
+<section class="page-section" id="list"><h2><span class="num">03</span>ブラックリスト一覧</h2><p>隠しすぎて何を隠したか忘れた？<span class="inline-code">/tooltiplist</span> で一覧を確認できます。</p>
+<div class="example"><span class="label">コマンド</span><p><span class="inline-code">/tooltiplist</span></p></div>
+<p>出力される各項目には「非表示を解除」ボタンがあります。クリックでコマンドがチャット欄に填まるので，Enter で元に戻せます。ID 部分もクリックでコピーできます。</p>
+<div class="table-wrap"><table><thead><tr><th>コマンド</th><th>作用</th></tr></thead><tbody><tr><td><span class="inline-code">/tooltipdump [アイテムID]</span></td><td>Tooltip の行を番号付きで表示</td></tr><tr><td><span class="inline-code">/tooltiphide &lt;番号&gt;</span></td><td>番号の行を1行非表示にする</td></tr><tr><td><span class="inline-code">/tooltipshow &lt;番号&gt;</span></td><td>番号の行を1行元に戻す</td></tr><tr><td><span class="inline-code">/tooltiplist</span></td><td>ブラックリスト一覧。ワンクリックで解除</td></tr></tbody></table></div></section>
+<section class="page-section" id="ui"><h2><span class="num">04</span>画面から操作する</h2><p>コマンドを覚えてたくないなら，<span class="inline-code">/jeic</span> の設定画面の「Tooltip 管理」グループで同じことができます。</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>「＋ アイテムを追加／検索」</strong>——インベントリからアイテムを選ぶと，そのすべての Tooltip 行が一覧表示されます。</span></li><li><span class="n">2</span><span><strong>「非表示」ボタン</strong>——クリックですぐにその行が隠れます。反映は即時です。</span></li><li><span class="n">3</span><span><strong>「表示」ボタン</strong>——もう一度クリックで元に戻ります。</span></li><li><span class="n">4</span><span><strong>「↻ 再取得」</strong>——現在のアイテムの Tooltip 行リストを読み直します。</span></li><li><span class="n">5</span><span><strong>「－ 選択中のものを削除」</strong>——アイテム全体を管理リストから外し，隠していた行もまとめて元に戻します。</span></li></ul>
+<div class="callout"><strong>Shift を押しながら「再取得」をクリック</strong>すると，通常は Shift 押しでないと出ない Tooltip 行も表示されます。たとえば Shift 押しで耐久値やデバッグ情報が見られるアイテムもあります。</div>
+<div class="flow"><div class="flow-node"><b>設定画面を開く</b><span class="inline-code">/jeic</span> と入力</div><div class="flow-arrow">→</div><div class="flow-node"><b>Tooltip 管理へ</b>左メニューから選択</div><div class="flow-arrow">→</div><div class="flow-node"><b>アイテムを追加</b>インベントリから選ぶ</div><div class="flow-arrow">→</div><div class="flow-node"><b>非表示をクリック</b>行ごとに処理。即時に反映</div></div></section>
+        <footer class="page-footer"><span>JEI Commands · 機能ガイド</span><span>現在のソースに基づいて執筆 · 実際の挙動はサーバー設定に従います</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

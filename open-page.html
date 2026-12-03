@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>打开配方页 · JEI Commands 功能指南</title>
+  <link rel="stylesheet" href="assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/open-page.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/open-page.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/open-page.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/open-page.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/open-page.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/open-page.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/open-page.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>功能指南</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="章节导航">
+        <a href="index.html">总览</a><a href="introduction.html">介绍与安装</a><a href="quick-start.html">玩家入门</a><a href="open-page.html" aria-current="page">打开配方页</a><a href="copy-id.html">复制 ID</a><a href="tooltip.html">Tooltip 管理</a><a href="category.html">分类管理</a><a href="visibility.html">可见性规则</a><a href="info-page.html">信息页编写</a><a href="fuel.html">燃料管理</a><a href="effect.html">药水效果</a><a href="recipe-remove.html">配方移除</a><a href="arcane-anvil.html">奥术铁砧</a><a href="commands.html">指令速查</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="打开章节导航">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">01 / OPEN PAGE</span><h1>打开配方页。</h1><p>三个命令，三个 JEI 页面，加上一个大家都会踩的坑。</p><div class="tags"><span class="tag">服务端注册</span><span class="tag">客户端执行</span><span class="tag">全员可用</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>本页目录</h2><ol><a href="#recipe">配方页 —— 这个东西怎么做的</a><a href="#usage">用途页 —— 这个东西能做什么</a><a href="#effect-page">效果描述页 —— 这个药水干嘛的</a><a href="#pitfall">点了没反应？</a></ol><p class="toc-note">每页都标明谁能用、什么时候生效、和原版 JEI 的区别。</p></nav>
+      <article>
+        <section class="page-section" id="recipe"><h2><span class="num">01</span>配方页 —— 这个东西怎么做的</h2><p>JEI 的配方页（也就是按 R 打开的那一页）告诉你<strong>一个物品由什么合成出来</strong>。<span class="inline-code">/jeiitemr</span> 就是直接打开这一页。</p>
+<div class="example"><span class="label">命令</span><p><span class="inline-code">/jeiitemr minecraft:diamond</span> → 打开钻石的合成页。</p></div>
+<div class="mock-panel"><div class="mock-head"><b>JEI 配方页</b><span>示意</span></div><div class="mock-rows"><div class="mock-row" style="--c:#89b4fa;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">钻石</span><span class="mock-track"><span class="mock-fill" style="--gradient:linear-gradient(90deg,#89b4fa,#cba6f7)"></span><span class="mock-seg" title="熔炉"></span><span class="mock-seg" title="压缩"></span><span class="mock-seg" title="切石"></span></span><span class="mock-pct">1</span></div></div></div>
+<p>一个物品有多个配方分类时，JEI 会把分类做成页签。命令默认打开第一个页签。</p>
+<details><summary>指定页签</summary><p>命令末尾加 <span class="inline-code">category &lt;分类ID&gt;</span> 就能跳到指定的页签。</p>
+<div class="example"><span class="label">例子</span><p><span class="inline-code">/jeiitemr minecraft:iron_ingot category minecraft:smelting</span></p></div></details></section>
+<section class="page-section" id="usage"><h2><span class="num">02</span>用途页 —— 这个东西能做什么</h2><p>按 U 打开的那一页告诉你<strong>这个物品可以用来干嘛</strong>——能做哪些工具、能合成哪些东西。对成品和原料都有用。</p>
+<div class="example"><span class="label">命令</span><p><span class="inline-code">/jeiitemu minecraft:diamond</span> → 打开钻石的用途页。</p></div>
+<p>配方页和用途页能配对用：<span class="inline-code">-r</span> 告诉你怎么来，<span class="inline-code">-u</span> 告诉你能往哪去。做流程规划的时候特别顺手。</p></section>
+<section class="page-section" id="effect-page"><h2><span class="num">03</span>效果描述页 —— 这个药水干嘛的</h2><p>装了 JEED（Just Enough Effect Descriptions）之后，JEI 会多出一页药水效果说明。<span class="inline-code">/jeiiteme</span> 打开的就是它。</p>
+<div class="example"><span class="label">命令</span><p><span class="inline-code">/jeiiteme minecraft:speed</span> → 打开速度效果的说明页。</p></div>
+<div class="callout warn"><strong>没装 JEED 的话这个命令用不了</strong>。JEED 是可选依赖，JEI Commands 会在检测到它之后才注册这个命令。</div>
+<p>效果 ID 同样支持 Tab 补全。</p></section>
+<section class="page-section" id="pitfall"><h2><span class="num">04</span>点了没反应？</h2><p>这个命令在服务端注册、由客户端执行，所以有几个常见的失败原因。</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>没装 JEI</strong>。服务端能收到指令，但客户端没有 JEI 就打不开页面。</span></li><li><span class="n">2</span><span><strong>物品 ID 打错</strong>。指令会回你「未找到物品：xxx」，检查一下拼写。</span></li><li><span class="n">3</span><span><strong>服务端没装 JEI Commands</strong>。指令是在服务端注册的，服务端没装就没人处理这条指令。</span></li><li><span class="n">4</span><span><strong>多人服上客户端版本太老</strong>。服务端是新版本而客户端是旧版本时，同步不上就会卡住。</span></li></ul>
+<div class="callout">报错信息会直接告诉你原因，比如「未找到物品：minecraft:diamnod」——拼写错误一眼就能看出来。</div></section>
+        <footer class="page-footer"><span>JEI Commands · 功能指南</span><span>基于当前源码整理 · 具体行为以你的服务器配置为准</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="assets/guide.js"></script>
+</body>
+</html>

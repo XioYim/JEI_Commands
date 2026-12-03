@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Открыть страницы JEI · Гайд по JEI Commands</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/open-page.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/open-page.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/open-page.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/open-page.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/open-page.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/open-page.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/open-page.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>РУКОВОДСТВО</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="Навигация по разделам">
+        <a href="index.html">Обзор</a><a href="introduction.html">Описание и установка</a><a href="quick-start.html">Быстрый старт</a><a href="open-page.html" aria-current="page">Открыть страницу рецепта</a><a href="copy-id.html">Копирование ID</a><a href="tooltip.html">Управление Tooltip</a><a href="category.html">Управление категориями</a><a href="visibility.html">Правила видимости</a><a href="info-page.html">Страницы информации</a><a href="fuel.html">Управление топливом</a><a href="effect.html">Эффекты зелий</a><a href="recipe-remove.html">Удаление рецептов</a><a href="arcane-anvil.html">Арканная наковальня</a><a href="commands.html">Сводка команд</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="Открыть навигацию по разделам">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">01 / OPEN PAGE</span><h1>Открыть страницы JEI.</h1><p>Три команды, три страницы JEI и одна ловушка, в которую попадают все.</p><div class="tags"><span class="tag">Регистрируется на сервере</span><span class="tag">Выполняется на клиенте</span><span class="tag">Доступно всем</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>На этой странице</h2><ol><a href="#recipe">Страница рецепта — как это делается</a><a href="#usage">Страница применений — для чего это</a><a href="#effect-page">Страница эффекта — что это зелье делает</a><a href="#pitfall">Кликнул — и ничего</a></ol><p class="toc-note">На каждой странице указано, кто может использовать функцию, когда она действует и чем отличается от ванильного JEI.</p></nav>
+      <article>
+        <section class="page-section" id="recipe"><h2><span class="num">01</span>Страница рецепта — как это делается</h2><p>Страница рецепта в JEI (та, что открывается на R) показывает, <strong>из чего собирается предмет</strong>. <span class="inline-code">/jeiitemr</span> открывает именно её.</p>
+<div class="example"><span class="label">Команда</span><p><span class="inline-code">/jeiitemr minecraft:diamond</span> → открывает страницу крафта алмаза.</p></div>
+<div class="mock-panel"><div class="mock-head"><b>Страница рецепта JEI</b><span>Схема</span></div><div class="mock-rows"><div class="mock-row" style="--c:#89b4fa;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">Алмаз</span><span class="mock-track"><span class="mock-fill" style="--gradient:linear-gradient(90deg,#89b4fa,#cba6f7)"></span><span class="mock-seg" title="Плавка"></span><span class="mock-seg" title="Сжатие"></span><span class="mock-seg" title="Резка камня"></span></span><span class="mock-pct">1</span></div></div></div>
+<p>Если у предмета несколько категорий рецептов, JEI делает из них вкладки. По умолчанию команда открывает первую.</p>
+<details><summary>Выбор вкладки</summary><p>Добавь в конце команды <span class="inline-code">category &lt;ID категории&gt;</span> — и попадёшь на нужную вкладку.</p>
+<div class="example"><span class="label">Пример</span><p><span class="inline-code">/jeiitemr minecraft:iron_ingot category minecraft:smelting</span></p></div></details></section>
+<section class="page-section" id="usage"><h2><span class="num">02</span>Страница применений — для чего это</h2><p>Страница, что открывается на U, показывает, <strong>для чего годится предмет</strong>: какие из него делают инструменты, что из него крафтится. Полезна и для готовых штук, и для сырья.</p>
+<div class="example"><span class="label">Команда</span><p><span class="inline-code">/jeiitemu minecraft:diamond</span> → открывает страницу применений алмаза.</p></div>
+<p>Страницы рецепта и применений идут в паре: <span class="inline-code">-r</span> расскажет, откуда предмет, <span class="inline-code">-u</span> — куда он годится. Для планирования цепочек самое удобное.</p></section>
+<section class="page-section" id="effect-page"><h2><span class="num">03</span>Страница эффекта — что это зелье делает</h2><p>После установки JEED (Just Enough Effect Descriptions) в JEI появляется страница с описанием эффектов зелий. Её и открывает <span class="inline-code">/jeiiteme</span>.</p>
+<div class="example"><span class="label">Команда</span><p><span class="inline-code">/jeiiteme minecraft:speed</span> → открывает описание эффекта Скорость.</p></div>
+<div class="callout warn"><strong>Без JEED команда не работает</strong>. JEED — необязательная зависимость, JEI Commands регистрирует эту команду только когда находит JEED.</div>
+<p>ID эффектов тоже дописываются по Tab.</p></section>
+<section class="page-section" id="pitfall"><h2><span class="num">04</span>Кликнул — и ничего</h2><p>Команда регистрируется на сервере, а выполняется на клиенте, так что есть несколько типичных причин, почему ничего не вышло.</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>Не установлен JEI</strong>. Сервер команду примет, но без JEI на клиенте страница не откроется.</span></li><li><span class="n">2</span><span><strong>Опечатка в ID предмета</strong>. Команда ответит «Предмет не найден: xxx» — проверь написание.</span></li><li><span class="n">3</span><span><strong>На сервере нет JEI Commands</strong>. Команда регистрируется на сервере — нет мода, некому её обработать.</span></li><li><span class="n">4</span><span><strong>На мультиплеерном сервере слишком старый клиент</strong>. Сервер новый, клиент старый — синхронизация не проходит и всё зависает.</span></li></ul>
+<div class="callout">В сообщении об ошибке сразу видно причину, например «Предмет не найден: minecraft:diamnod» — опечатку видно сразу.</div></section>
+        <footer class="page-footer"><span>JEI Commands · Руководство</span><span>Составлено по текущему исходному коду · реальное поведение зависит от настроек сервера</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

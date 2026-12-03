@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>플레이어 입문 · JEI Commands 기능 가이드</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/quick-start.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/quick-start.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/quick-start.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/quick-start.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/quick-start.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/quick-start.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/quick-start.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>기능 안내서</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="챕터 탐색">
+        <a href="index.html">개요</a><a href="introduction.html">소개와 설치</a><a href="quick-start.html" aria-current="page">시작하기</a><a href="open-page.html">레시피 페이지 열기</a><a href="copy-id.html">ID 복사</a><a href="tooltip.html">Tooltip 관리</a><a href="category.html">카테고리 관리</a><a href="visibility.html">가시성 규칙</a><a href="info-page.html">정보 페이지 작성</a><a href="fuel.html">연료 관리</a><a href="effect.html">물약 효과</a><a href="recipe-remove.html">레시피 제거</a><a href="arcane-anvil.html">비전 대장간</a><a href="commands.html">명령어 요약</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="챕터 탐색 열기">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">00 / QUICK START</span><h1>플레이어 입문.</h1><p>명령어 3개, 1분 만에 단톡방에 레시피 링크 쏘는 법.</p><div class="tags"><span class="tag">누구나 사용 가능</span><span class="tag">권한 불필요</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>이 페이지의 목차</h2><ol><a href="#three">핵심 명령어 3개</a><a href="#in-chat">단톡방에 클릭 가능한 링크 보내기</a><a href="#where">아이템은 어디서 찾지</a></ol><p class="toc-note">각 페이지는 누가 쓸 수 있는지, 언제 적용되는지, 기본 JEI와 어떻게 다른지 알려줍니다.</p></nav>
+      <article>
+        <section class="page-section" id="three"><h2><span class="num">01</span>핵심 명령어 3개</h2><p>JEI Commands에서 제일 많이 쓰는 건 하나입니다: <strong>JEI 페이지를 바로 여는 것</strong>. 인벤토리에서 뒤질 필요 없어요. 이 명령어 3개가 90%는 커버합니다.</p>
+<div class="table-wrap"><table><thead><tr><th>명령어</th><th>무엇을 여는지</th><th>예시</th></tr></thead><tbody><tr><td>/jeiitemr</td><td>이 아이템 어떻게 만드는지 (레시피 페이지)</td><td><span class="inline-code">/jeiitemr minecraft:diamond</span></td></tr><tr><td>/jeiitemu</td><td>이 아이템으로 뭘 만들 수 있는지 (용도 페이지)</td><td><span class="inline-code">/jeiitemu minecraft:diamond</span></td></tr><tr><td>/jeiiteme</td><td>이 물약 효과 설명</td><td><span class="inline-code">/jeiiteme minecraft:speed</span></td></tr></tbody></table></div>
+<p>아이템 ID는 외울 필요 없습니다. 명령어가 <strong>자동 완성</strong>해줍니다 — <span class="inline-code">/jeiitemr minecraft:dia</span> 까지 치고 Tab 누르면 JEI Commands가 <span class="inline-code">minecraft:diamond</span>로 맞춰 줍니다.</p>
+<div class="example"><span class="label">실전</span><p>누군가 다이아몬드 어떻게 얻냐고 물으면 <span class="inline-code">/jeiitemr minecraft:diamond</span> 한 줄만 보내면 됩니다. 그쪽 화면에 제작표가 바로 뜹니다.</p></div>
+<div class="callout good">이 세 명령어는 <strong>누구나 쓸 수 있고</strong> OP도 필요 없습니다. 서버주도 쓸 수 있지만, 명령 블록이나 <span class="inline-code">tellraw</span>로 남들 화면에 자동 띄우는 게 더 편합니다.</div></section>
+<section class="page-section" id="in-chat"><h2><span class="num">02</span>단톡방에 클릭 가능한 링크 보내기</h2><p>명령어 자체를 채팅 메시지에 넣을 수 있고, 클릭하면 그대로 실행됩니다. 튜토리얼 영상, 퀘스트 안내, 뉴비한테 공략 줄 때 특히 유용.</p>
+<div class="example"><span class="label">tellraw 예시</span><p>명령 블록이나 <span class="inline-code">/tellraw @a</span> 안에 <span class="inline-code">{"text":"点击查看钻石来源","clickEvent":{"action":"run_command","value":"/jeiitemr minecraft:diamond"}}</span></p></div>
+<p>글자를 누르면 레시피 페이지가 뜹니다. 직접 입력하는 거랑 똑같음. 서버주가 온보딩 만들 때도 최고.</p>
+<details><summary>어떤 카테고리 탭을 열지 지정하기</summary><p>아이템에 레시피 카테고리가 여러 개면 명령어 뒤에 <span class="inline-code">category</span> 파라미터를 붙여서 원하는 탭으로 바로 이동할 수 있습니다.</p>
+<div class="example"><span class="label">카테고리 지정</span><p><span class="inline-code">/jeiitemr minecraft:diamond category minecraft:smithing</span></p></div>
+<p>카테고리 ID가 기억나지 않으면? JEI에서 해당 탭을 열고 <span class="inline-code">/jeicategory list</span>로 전체 카테고리 ID를 볼 수 있습니다.</p></details></section>
+<section class="page-section" id="where"><h2><span class="num">03</span>아이템은 어디서 찾지</h2><p>아이템 ID를 모르겠으면? JEI Commands가 두 가지 방법을 준비해뒀습니다.</p>
+<div class="grid-2"><div class="mini-card"><b>JEI에서 가져오기</b><span>JEI 검색창에 아이템 이름을 쳐서 찾고, 그 아이템에 Alt 누른 채 올리면 ID가 클립보드로 복사됨.</span></div><div class="mini-card"><b>인벤토리에서 가져오기</b><span>아이템을 채팅창으로 끌어다 놓으면 ID가 자동으로 채워집니다. 아니면 Alt 누른 채 올려도 되고요.</span></div></div>
+<div class="callout">Alt로 ID 복사하는 기능은 <strong>기본으로 꺼져 있습니다</strong>. <span class="inline-code">/jeicopyid on</span>으로 켜거나 <span class="inline-code">/jeic</span> 설정 화면에서 켜야 합니다. 자세한 건 「ID 복사」 페이지 참고.</div>
+<div class="demo-card"><div><b>다음 단계</b><span>페이지 열기 동작의 디테일, 가끔 안 반응할 때 왜 그런지까지 알고 싶으면 「레시피 페이지 열기」를 보세요.</span></div><a href="open-page.html">레시피 페이지 열기 →</a></div></section>
+        <footer class="page-footer"><span>JEI Commands · 기능 안내서</span><span>현재 소스를 기준으로 정리 · 실제 동작은 서버 설정에 따릅니다</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

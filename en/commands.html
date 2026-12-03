@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Command Reference · JEI Commands Feature Guide</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/commands.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/commands.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/commands.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/commands.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/commands.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/commands.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/commands.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>FEATURE GUIDE</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="Chapter navigation">
+        <a href="index.html">Overview</a><a href="introduction.html">Intro &amp; Install</a><a href="quick-start.html">Getting Started</a><a href="open-page.html">Open Recipe Page</a><a href="copy-id.html">Copy ID</a><a href="tooltip.html">Tooltip Management</a><a href="category.html">Category Management</a><a href="visibility.html">Visibility Rules</a><a href="info-page.html">Info Pages</a><a href="fuel.html">Fuel Management</a><a href="effect.html">Potion Effects</a><a href="recipe-remove.html">Recipe Removal</a><a href="arcane-anvil.html">Arcane Anvil</a><a href="commands.html" aria-current="page">Command Reference</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="Open chapter navigation">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">11 / COMMANDS</span><h1>Command reference.</h1><p>Every command in one place, grouped by feature, with side and permission.</p><div class="tags"><span class="tag">Permission OP 2 = admin</span><span class="tag">Client commands have no permission level</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>On this page</h2><ol><a href="#page">Open JEI pages</a><a href="#effect-cmd">Potion effects</a><a href="#recipe-cmd">Recipe removal</a><a href="#reload-cmd">Reload</a><a href="#client-cmd">Client tools</a><a href="#tip-cmd">Tooltip</a></ol><p class="toc-note">Every page states who can use it, when it takes effect, and how it differs from vanilla JEI.</p></nav>
+      <article>
+        <section class="page-section" id="page"><h2><span class="num">01</span>Open JEI pages</h2><div class="table-wrap"><table><thead><tr><th>Command</th><th>Side</th><th>Permission</th><th>What it does</th></tr></thead><tbody><tr><td><span class="inline-code">/jeiitemr &lt;item&gt;</span></td><td>Server</td><td>Everyone</td><td>Opens the recipe (R) page, add <span class="inline-code">category &lt;category ID&gt;</span> to pick a tab</td></tr><tr><td><span class="inline-code">/jeiitemu &lt;item&gt;</span></td><td>Server</td><td>Everyone</td><td>Opens the usage (U) page, add <span class="inline-code">category &lt;category ID&gt;</span> to pick a tab</td></tr><tr><td><span class="inline-code">/jeiiteme &lt;effect&gt;</span></td><td>Server</td><td>Everyone</td><td>Opens the JEED effect description page</td></tr></tbody></table></div>
+<p>Items and effects both autocomplete with Tab.</p></section>
+<section class="page-section" id="effect-cmd"><h2><span class="num">02</span>Potion effects</h2><div class="table-wrap"><table><thead><tr><th>Command</th><th>Side</th><th>Permission</th><th>What it does</th></tr></thead><tbody><tr><td><span class="inline-code">/jeedeffect hide &lt;effect&gt;</span></td><td>Client</td><td>Everyone</td><td>Hides it in JEI (affects only you)</td></tr><tr><td><span class="inline-code">/jeedeffect show &lt;effect&gt;</span></td><td>Client</td><td>Everyone</td><td>Unhides it</td></tr><tr><td><span class="inline-code">/jeedeffect list</span></td><td>Client</td><td>Everyone</td><td>Lists the hidden and disabled effects</td></tr><tr><td><span class="inline-code">/jeedeffect remove &lt;effect&gt;</span></td><td>Server</td><td>OP2</td><td>Disables this effect server-wide</td></tr><tr><td><span class="inline-code">/jeedeffect restore &lt;effect&gt;</span></td><td>Server</td><td>OP2</td><td>Restores a disabled effect</td></tr></tbody></table></div>
+<div class="callout warn"><strong><span class="inline-code">hide</span> and <span class="inline-code">remove</span> are completely different things.</strong> The first only hides the display, the second genuinely disables it. One permission level apart means a lot more risk.</div></section>
+<section class="page-section" id="recipe-cmd"><h2><span class="num">03</span>Recipe removal</h2><div class="table-wrap"><table><thead><tr><th>Command</th><th>Side</th><th>Permission</th><th>What it does</th></tr></thead><tbody><tr><td><span class="inline-code">/jeicrecipe remove &lt;recipe&gt;</span></td><td>Server</td><td>OP2</td><td>Marks it for removal, takes effect after a reload</td></tr><tr><td><span class="inline-code">/jeicrecipe restore &lt;recipe&gt;</span></td><td>Server</td><td>OP2</td><td>Cancels the removal</td></tr><tr><td><span class="inline-code">/jeicrecipe list</span></td><td>Server</td><td>OP2</td><td>Lists the removed recipes</td></tr></tbody></table></div>
+<p>The commands do not trigger a reload, the reply reminds you to run it yourself.</p></section>
+<section class="page-section" id="reload-cmd"><h2><span class="num">04</span>Reload</h2><div class="table-wrap"><table><thead><tr><th>Command</th><th>Side</th><th>Permission</th><th>What it does</th></tr></thead><tbody><tr><td><span class="inline-code">/jeireload</span></td><td>Client</td><td>Everyone</td><td>Hot-reloads your local config and prints a one-line summary</td></tr><tr><td><span class="inline-code">/jeireload silent</span></td><td>Client</td><td>Everyone</td><td>Same thing, but without any chat output</td></tr><tr><td><span class="inline-code">/jeireload server</span></td><td>Server</td><td>OP2</td><td>Reloads the server config and pushes a fresh snapshot</td></tr><tr><td><span class="inline-code">/jeivis status</span></td><td>Client</td><td>Everyone</td><td>Shows the runtime state of the visibility rules</td></tr></tbody></table></div>
+<div class="callout"><strong><span class="inline-code">/jeireload silent</span> has locked-in behaviour</strong>: silent, normal permission, client side only. HD calls it after saving its config to refresh things automatically, so it cannot be changed.</div></section>
+<section class="page-section" id="client-cmd"><h2><span class="num">05</span>Client tools</h2><div class="table-wrap"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><span class="inline-code">/jeicopyid [on\|off\|toggle]</span></td><td>Alt to copy ID toggle, persisted</td></tr><tr><td><span class="inline-code">/jeicategory hide &lt;category&gt;</span></td><td>Hides one category tab</td></tr><tr><td><span class="inline-code">/jeicategory show &lt;category&gt;</span></td><td>Restores one category tab</td></tr><tr><td><span class="inline-code">/jeicategory move &lt;category&gt; &lt;position&gt;</span></td><td>Reorders a category, positions start at 1</td></tr><tr><td><span class="inline-code">/jeicategory list</span></td><td>Lists the hidden categories</td></tr><tr><td><span class="inline-code">/jeiexport fuel</span></td><td>Exports the fuel burn values (ascending)</td></tr><tr><td><span class="inline-code">/jeiexport lang</span></td><td>Exports items missing a translation in the current language</td></tr><tr><td><span class="inline-code">/jeiexport missingkey</span></td><td>Exports items with no translation key at all</td></tr><tr><td><span class="inline-code">/jeiexport effects</span></td><td>Exports the potion effects JEED will show</td></tr><tr><td><span class="inline-code">/jeiinfohide hide &lt;item&gt;</span></td><td>Hides an item's info page</td></tr><tr><td><span class="inline-code">/jeiinfohide show &lt;item&gt;</span></td><td>Restores the info page</td></tr><tr><td><span class="inline-code">/jeiinfohide list</span></td><td>Lists the items whose info page is hidden</td></tr></tbody></table></div>
+<details><summary>The two export commands</summary><p><span class="inline-code">/jeiexport lang</span> looks for missing translations in the <strong>current language</strong>: for Chinese it checks whether the display name contains Chinese characters, for other languages it looks up that language's resource key.</p>
+<p><span class="inline-code">/jeiexport missingkey</span> finds items with <strong>no translation key at all</strong> — their names can only show up as raw IDs.</p>
+<div class="callout"><strong><span class="inline-code">lang</span> does not work on the English UI.</strong> English is the fallback language, so it tells you to use <span class="inline-code">missingkey</span> instead.</div></details></section>
+<section class="page-section" id="tip-cmd"><h2><span class="num">06</span>Tooltip</h2><div class="table-wrap"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><span class="inline-code">/tooltipdump [item ID]</span></td><td>Prints the full tooltip of the held or given item, with line numbers</td></tr><tr><td><span class="inline-code">/tooltiphide &lt;line number&gt;</span></td><td>Hides one tooltip line by number</td></tr><tr><td><span class="inline-code">/tooltipshow &lt;line number&gt;</span></td><td>Restores one tooltip line by number</td></tr><tr><td><span class="inline-code">/tooltiplist</span></td><td>The full blacklist, each entry with an unhide button</td></tr></tbody></table></div>
+<p>Numbers start at 0, just copy the number from the <span class="inline-code">/tooltipdump</span> output.</p>
+<div class="callout good"><strong><span class="inline-code">/jeic</span> is the main door to the config screen.</strong> Everything with a GUI lives in there, so if you would rather not memorise commands, just type it.</div></section>
+        <footer class="page-footer"><span>JEI Commands · Feature Guide</span><span>Written from the current source · actual behaviour depends on your server config</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

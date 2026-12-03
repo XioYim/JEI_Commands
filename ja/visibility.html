@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>表示ルール · JEI Commands 機能ガイド</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/visibility.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/visibility.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/visibility.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/visibility.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/visibility.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/visibility.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/visibility.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>機能ガイド</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="チャプターナビゲーション">
+        <a href="index.html">概要</a><a href="introduction.html">紹介とインストール</a><a href="quick-start.html">はじめかた</a><a href="open-page.html">レシピページを開く</a><a href="copy-id.html">ID をコピー</a><a href="tooltip.html">Tooltip 管理</a><a href="category.html">カテゴリ管理</a><a href="visibility.html" aria-current="page">可視性ルール</a><a href="info-page.html">情報ページの作成</a><a href="fuel.html">燃料管理</a><a href="effect.html">ポーション効果</a><a href="recipe-remove.html">レシピ削除</a><a href="arcane-anvil.html">魔術鉄砧</a><a href="commands.html">コマンド早見表</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="チャプターナビゲーションを開く">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">05 / VISIBILITY</span><h1>表示ルール。</h1><p>アイテムやレシピを，プレイヤーの進捗に合わせて自動で表示・非表示に。どの段階でレシピが解放されるかは自分で決められます。</p><div class="tags"><span class="tag">サーバーが正</span><span class="tag">OP レベル2 が必要</span><span class="tag">サーバー全体で有効</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>このページの内容</h2><ol><a href="#idea">何ができるか</a><a href="#condition">条件は2種類</a><a href="#target">対象の範囲</a><a href="#howto">設定方法</a><a href="#status">状態を確認する</a></ol><p class="toc-note">各ページで、誰が使えるか・いつ反映されるか・元の JEI とどう違うかを明記しています。</p></nav>
+      <article>
+        <section class="page-section" id="idea"><h2><span class="num">01</span>何ができるか</h2><p>通常の進捗プラグインでは「ある段階に達したらアイテムのまとまりを解放する」ということをやります。JEI Commands の表示ルールもやることは同じですが，JEI に直接つながっているので，個々のアイテム，個々のレシピ，カテゴリタブ単位まで指定できます。</p>
+<div class="grid-2"><div class="mini-card"><b>タグで解放</b><span>プレイヤーのインベントリに特定タグのアイテムがあるときだけ，対応するレシピが見えます。</span></div><div class="mini-card"><b>スコアボードで解放</b><span>プレイヤーが指定のスコアボードで条件を達成したときだけ解放。クエストのポイント，討伐数，探索度などに便利です。</span></div><div class="mini-card"><b>カテゴリタブごと非表示</b><span>条件を満たさないときは，カテゴリタブごと表示されません。</span></div><div class="mini-card"><b>アイテムを強制的に使えなくする</b><span>条件を満たさないときは，そのアイテムはサバイバルモードでまったく使えず，手に持っていても無効な状態です。</span></div><div class="mini-card"><b>説明文を添える</b><span>アイテムの Tooltip に自分のコメントを1行追加できます。たとえば「先に本編クエストを完了してください」など。</span></div><div class="mini-card"><b>レシピ1件を非表示</b><span>アイテムを隠すのではなく，特定のレシピを隠します。</span></div></div>
+<div class="callout good"><strong>ルールはサーバーで判定</strong>されます。クライアントは結果を受け取るだけなので，改ざんも回避もできません。</div></section>
+<section class="page-section" id="condition"><h2><span class="num">02</span>条件は2種類</h2><p>どのルールにも条件が1つ必要です。条件を満たさない場合，ルールの対象は隠れます。条件は2種類あります。</p>
+<div class="table-wrap"><table><thead><tr><th>条件の種類</th><th>満たしているかの判定</th><th>よくある用途</th></tr></thead><tbody><tr><td>タグ</td><td>プレイヤーが指定タグのアイテムを持っている（または持っていない）</td><td>特定の装備を装備してから初めてレシピが解放される</td></tr><tr><td>スコアボード</td><td>プレイヤーが指定スコアボードの目標値で比較条件を満たす</td><td>クエストポイント，討伐数，探索進度</td></tr></tbody></table></div>
+<details><summary>タグ条件</summary><p>タグはバニラ版のタグシステムそのものです。たとえば「伝説のケープを入手済み」に対してタグを付けておき，ルールには「<span class="inline-code">has_legendary_cloak</span> タグがあるときだけ表示」と書きます。</p>
+<p>タグは他のプラグインやコマンドで付けられます。JEI Commands は読み取りが仕事で，タグを付ける担当ではありません。</p></details>
+<details><summary>スコアボード条件</summary><p>スコアボード条件は5種類の比較に対応しています。<span class="inline-code">&gt;=</span>（以上），<span class="inline-code">&gt;</span>（より大きい），<span class="inline-code">==</span>（等しい），<span class="inline-code">&lt;</span>（未満），<span class="inline-code">&lt;=</span>（以下）。</p>
+<div class="example"><span class="label">例</span><p>スコアボード <span class="inline-code">quests</span> の目標 <span class="inline-code">points</span> が 100 以上になったら解放，という条件は「スコアボード <span class="inline-code">quests</span> / 目標 <span class="inline-code">points</span> / <span class="inline-code">&gt;=</span> / 100」になります。</p></div>
+<p>スコアボードの目標が存在しない場合，このルールは成立せず，アイテムは非表示のままです。</p></details></section>
+<section class="page-section" id="target"><h2><span class="num">03</span>対象の範囲</h2><p>1つのルールで4種類の対象をまとめて管理できます。設定画面の4つのタブに対応しています。</p>
+<div class="table-wrap"><table><thead><tr><th>タブ</th><th>管理対象</th><th>効果</th></tr></thead><tbody><tr><td>アイテム</td><td>個別のアイテム ID</td><td>JEI にアイテムを出るか</td></tr><tr><td>レシピ</td><td>個別のレシピ ID</td><td>JEI にレシピを出るか</td></tr><tr><td>情報行</td><td>自分で書いた Tooltip テキスト</td><td>アイテムの Tooltip に添える説明</td></tr><tr><td>カテゴリ</td><td>JEI のカテゴリタブ</td><td>タブごと表示するか</td></tr></tbody></table></div>
+<div class="callout warn"><strong>「強制削除」は重めのオプション</strong>です。有効にすると，条件を満たさないアイテムはサバイバルモードでまったく使えません。手に持っているだけでも無効状態になります。「未解放の装備を先に使えないようにしたい」場合向けなので，わかった上で有効にしてください。</div>
+<div class="flow"><div class="flow-node"><b>条件を判定</b>サーバーがタグやスコアボードを確認</div><div class="flow-arrow">→</div><div class="flow-node accent"><b>満たさない</b>ルール内のアイテム・レシピ・カテゴリがすべて非表示</div><div class="flow-arrow">→</div><div class="flow-node"><b>満たす</b>通常表示。説明行も追加できる</div></div></section>
+<section class="page-section" id="howto"><h2><span class="num">04</span>設定方法</h2><p>方法は2つ。画面から設定するか，ファイルを直接編集するか。</p>
+<p><strong>画面から</strong>：ゲームに入って <span class="inline-code">/jeic</span> を入力し，「表示ルール」を選んで「＋ 新規ルール」をクリック。ルール名を入力し，条件の種類と値を選んで，4つのタブでアイテムやレシピを追加，最後に保存をクリックします。</p>
+<div class="example"><span class="label">ファイル方式</span><p>ルールは <span class="inline-code">config/jei_command/jei_visibility/</span> フォルダに保存されます。<strong>1ルール1つの toml ファイル</strong>で，ファイル名がそのままルール名になります。</p></div>
+<div class="rule-mock"><h4>ルールファイルはこうなります</h4><div class="rule-line"><span class="rule-chip cond">condition.type</span><span class="rule-chip ">= scoreboard</span></div><div class="rule-line"><span class="rule-chip cond">condition.value</span><span class="rule-chip ">= quests</span><span class="rule-chip sep">AND</span></div><div class="rule-line"><span class="rule-chip cond">condition.operator</span><span class="rule-chip ">= &gt;=</span></div><div class="rule-line"><span class="rule-chip cond">condition.score</span><span class="rule-chip ">= 100</span></div><div class="rule-line"><span class="rule-chip target">items</span><span class="rule-chip ">= minecraft:diamond</span></div></div>
+<p>ファイルを編集したら，<strong>サーバーで <span class="inline-code">/jeireload server</span> を実行</strong>します。ルールがサーバー全体へ配信されます。</p>
+<div class="callout"><strong>ルール名には <span class="inline-code">\ / : * ? " &lt; &gt; |</span> これらの文字は使えません</strong>が，日本語は使えます。</div></section>
+<section class="page-section" id="status"><h2><span class="num">05</span>状態を確認する</h2><p>ルールを設定したら実際に効いているか知りたいですね。<span class="inline-code">/jeivis status</span> が完全なランタイムレポートを出します。</p>
+<div class="example"><span class="label">コマンド</span><p><span class="inline-code">/jeivis status</span></p></div>
+<div class="table-wrap"><table><thead><tr><th>レポート項目</th><th>説明</th></tr></thead><tbody><tr><td>ランタイム</td><td>いま実際に効いているのがローカルのルールか，サーバーから同期してきたルールか</td></tr><tr><td>非表示</td><td>何個のアイテム，レシピ，特殊カテゴリのレシピを隠しているか</td></tr><tr><td>ルール数</td><td>何本のルールを読み込んだか</td></tr><tr><td>スコアボード</td><td>各スコアボード目標の現在値。存在しない目標は明示されます</td></tr></tbody></table></div>
+<div class="callout"><strong>サーバーから送られたルールが優先</strong>されます。ローカルとサーバーが食い違う場合，レポートに現在どちらが使われているかが記載されます。</div></section>
+        <footer class="page-footer"><span>JEI Commands · 機能ガイド</span><span>現在のソースに基づいて執筆 · 実際の挙動はサーバー設定に従います</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

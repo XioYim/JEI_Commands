@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Tooltip 관리 · JEI Commands 기능 가이드</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/tooltip.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/tooltip.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/tooltip.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/tooltip.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/tooltip.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/tooltip.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/tooltip.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>기능 안내서</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="챕터 탐색">
+        <a href="index.html">개요</a><a href="introduction.html">소개와 설치</a><a href="quick-start.html">시작하기</a><a href="open-page.html">레시피 페이지 열기</a><a href="copy-id.html">ID 복사</a><a href="tooltip.html" aria-current="page">Tooltip 관리</a><a href="category.html">카테고리 관리</a><a href="visibility.html">가시성 규칙</a><a href="info-page.html">정보 페이지 작성</a><a href="fuel.html">연료 관리</a><a href="effect.html">물약 효과</a><a href="recipe-remove.html">레시피 제거</a><a href="arcane-anvil.html">비전 대장간</a><a href="commands.html">명령어 요약</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="챕터 탐색 열기">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">03 / TOOLTIP</span><h1>Tooltip 관리.</h1><p>어떤 아이템의 툴팁은 길고 지저분하죠. 이해 안 되는 그 몇 줄은 그냥 숨길 수 있습니다.</p><div class="tags"><span class="tag">클라이언트 기능</span><span class="tag">본인만 영향</span><span class="tag">줄 단위 제어</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>이 페이지의 목차</h2><ol><a href="#dump">어떤 줄이 있는지 먼저 보기</a><a href="#hide">한 줄 숨기기</a><a href="#list">블랙리스트 한눈에</a><a href="#ui">화면에서 하기</a></ol><p class="toc-note">각 페이지는 누가 쓸 수 있는지, 언제 적용되는지, 기본 JEI와 어떻게 다른지 알려줍니다.</p></nav>
+      <article>
+        <section class="page-section" id="dump"><h2><span class="num">01</span>어떤 줄이 있는지 먼저 보기</h2><p>숨기기 전에 뭘 숨길지 알아야죠. <span class="inline-code">/tooltipdump</span>이 손에 든 아이템의 툴팁 전체를 출력해줍니다. 줄마다 번호가 붙어요.</p>
+<div class="example"><span class="label">명령어</span><p><span class="inline-code">/tooltipdump</span>은 손에 든 아이템, <span class="inline-code">/tooltipdump minecraft:diamond</span>는 지정한 아이템.</p></div>
+<div class="mock-panel"><div class="mock-head"><b>출력 예시</b><span>다이아몬드</span></div><div class="mock-rows"><div class="mock-row" style="--c:#7f849c;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">[0]</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#a6e3a1;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">다이아몬드</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#7f849c;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">[2]</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#cba6f7;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">「반짝반짝 빛난다」</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#7f849c;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">[4]</span><span class="mock-track"></span><span class="mock-pct"></span></div></div></div>
+<p>출력의 모든 줄에 번호가 붙는데, <strong>그 번호가 나중에 줄 숨길 때 쓰는 번호</strong>입니다. 아이템에 고정이라 같은 아이템은 매번 같은 번호가 나와요.</p>
+<div class="callout"><strong>손에 아무것도 없으면</strong> 「손에 아이템이 없습니다」라고 떠요. 그때는 <span class="inline-code">/tooltipdump &lt;아이템ID&gt;</span>로 지정하세요.</div></section>
+<section class="page-section" id="hide"><h2><span class="num">02</span>한 줄 숨기기</h2><p>번호만 확인하면 명령어 한 줄로 숨길 수 있습니다.</p>
+<div class="example"><span class="label">명령어</span><p><span class="inline-code">/tooltiphide 2</span>는 2번째 줄 숨기고, <span class="inline-code">/tooltipshow 2</span>는 다시 꺼내옴.</p></div>
+<ul class="rules"><li><span class="n">1</span><span><strong>즉시 적용</strong>. 게임 재시작 필요 없고, 숨기자마자 안 보임.</span></li><li><span class="n">2</span><span><strong>본인한테만 영향</strong>. 다른 플레이어는 원래대로 보임.</span></li><li><span class="n">3</span><span><strong>되돌릴 수 있음</strong>. <span class="inline-code">/tooltipshow &lt;번호&gt;</span>로 언제든 복구.</span></li><li><span class="n">4</span><span><strong>영구 저장</strong>. <span class="inline-code">config/tooltip_blacklist.json</span>에 저장돼서 재시작해도 유지.</span></li></ul>
+<p>번호는 0부터 시작합니다. <span class="inline-code">/tooltipdump</span> 출력된 번호 그대로 쓰면 됩니다.</p>
+<div class="callout warn"><strong><span class="inline-code">tooltip_blacklist.json</span>은 <span class="inline-code">/jeireload</span> 갱신 범위에 안 들어갑니다</strong>. 이 파일의 변경은 즉시 적용되고 바로 디스크에 쓰이기 때문에, 리로드로 갱신되는 게 아니라 리로드로는 애초에 안 됩니다.</div></section>
+<section class="page-section" id="list"><h2><span class="num">03</span>블랙리스트 한눈에</h2><p>너무 많이 숨겨서 뭐 숨겼는지 잊었으면? <span class="inline-code">/tooltiplist</span>가 총표를 줍니다.</p>
+<div class="example"><span class="label">명령어</span><p><span class="inline-code">/tooltiplist</span></p></div>
+<p>출력되는 항목마다 「숨기기 취소」 버튼이 붙습니다. 누르면 그 명령어가 채팅창에 채워지고, 엔터 치면 복구됩니다. ID 쪽도 클릭하면 복사됩니다.</p>
+<div class="table-wrap"><table><thead><tr><th>명령어</th><th>용도</th></tr></thead><tbody><tr><td><span class="inline-code">/tooltipdump [아이템ID]</span></td><td>툴팁 줄을 번호 붙여 출력</td></tr><tr><td><span class="inline-code">/tooltiphide &lt;번호&gt;</span></td><td>번호로 한 줄 숨기기</td></tr><tr><td><span class="inline-code">/tooltipshow &lt;번호&gt;</span></td><td>번호로 한 줄 복구</td></tr><tr><td><span class="inline-code">/tooltiplist</span></td><td>블랙리스트 총표, 빠른 복구 버튼 포함</td></tr></tbody></table></div></section>
+<section class="page-section" id="ui"><h2><span class="num">04</span>화면에서 하기</h2><p>명령어 외우고 싶지 않으면 <span class="inline-code">/jeic</span> 설정 화면의 「Tooltip 관리」 그룹에서 클릭으로 같은 걸 할 수 있습니다.</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>「＋ 추가/조회 아이템」</strong> — 인벤토리에서 아이템 하나 골라서 툴팁 줄 목록을 띄움.</span></li><li><span class="n">2</span><span><strong>「숨기기」 버튼</strong> — 누르면 그 줄이 바로 사라지고 즉시 적용.</span></li><li><span class="n">3</span><span><strong>「표시」 버튼</strong> — 한 번 더 누르면 다시 나옴.</span></li><li><span class="n">4</span><span><strong>「↻ 다시 수집」</strong> — 현재 아이템의 툴팁 줄 목록을 새로고침.</span></li><li><span class="n">5</span><span><strong>「－ 선택 항목 제거」</strong> — 아이템을 관리 목록에서 통째로 빼고, 숨겨둔 줄도 함께 복구.</span></li></ul>
+<div class="callout"><strong>Shift 누르고 「다시 수집」을 누르면</strong> 평소엔 Shift를 눌러야 보이는 툴팁 줄도 볼 수 있습니다. 내구도나 디버그 정보가 그런 식인 아이템들이요.</div>
+<div class="flow"><div class="flow-node"><b>설정 화면 열기</b><span class="inline-code">/jeic</span> 입력</div><div class="flow-arrow">→</div><div class="flow-node"><b>Tooltip 관리로 이동</b>왼쪽에서 이 항목 선택</div><div class="flow-arrow">→</div><div class="flow-node"><b>아이템 추가</b>인벤토리에서 하나 고르기</div><div class="flow-arrow">→</div><div class="flow-node"><b>숨기기 클릭</b>줄 단위로 처리, 즉시 적용</div></div></section>
+        <footer class="page-footer"><span>JEI Commands · 기능 안내서</span><span>현재 소스를 기준으로 정리 · 실제 동작은 서버 설정에 따릅니다</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

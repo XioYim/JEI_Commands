@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Potion Effects · JEI Commands Feature Guide</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/effect.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/effect.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/effect.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/effect.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/effect.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/effect.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/effect.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>FEATURE GUIDE</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="Chapter navigation">
+        <a href="index.html">Overview</a><a href="introduction.html">Intro &amp; Install</a><a href="quick-start.html">Getting Started</a><a href="open-page.html">Open Recipe Page</a><a href="copy-id.html">Copy ID</a><a href="tooltip.html">Tooltip Management</a><a href="category.html">Category Management</a><a href="visibility.html">Visibility Rules</a><a href="info-page.html">Info Pages</a><a href="fuel.html">Fuel Management</a><a href="effect.html" aria-current="page">Potion Effects</a><a href="recipe-remove.html">Recipe Removal</a><a href="arcane-anvil.html">Arcane Anvil</a><a href="commands.html">Command Reference</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="Open chapter navigation">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">08 / EFFECT</span><h1>Potion effects.</h1><p>Three levels of control over potion effects: hide them, hide them for yourself only, or ban them server-wide.</p><div class="tags"><span class="tag">Needs JEED</span><span class="tag">Server authoritative</span><span class="tag">Three states</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>On this page</h2><ol><a href="#three-states">The three states</a><a href="#manage">Managing them</a><a href="#page">The potion effect page</a><a href="#edit">Editing the descriptions</a></ol><p class="toc-note">Every page states who can use it, when it takes effect, and how it differs from vanilla JEI.</p></nav>
+      <article>
+        <section class="page-section" id="three-states"><h2><span class="num">01</span>The three states</h2><p>The same potion effect can be managed into three states. Once those are clear, the rest is easy.</p>
+<div class="table-wrap"><table><thead><tr><th>State</th><th>Shown in JEI</th><th>Usable in game</th><th>Affects</th></tr></thead><tbody><tr><td>Normal</td><td>Shown</td><td>Yes</td><td>Everyone</td></tr><tr><td>Hidden</td><td>Not shown</td><td>Yes</td><td>Only you</td></tr><tr><td>Disabled</td><td>Not shown</td><td><strong>No</strong></td><td><strong>Everyone</strong></td></tr></tbody></table></div>
+<div class="callout warn"><strong>"Disabled" really means disabled.</strong> Potions, food, commands — all of it stops working, and no route gives you the effect. It applies server-wide and you cannot un-ban it for a single player.</div>
+<p>Disabling has a side effect: JEED will not register the effect the next time it starts, so it disappears from JEI as well. Use <span class="inline-code">restore</span> to bring it back.</p></section>
+<section class="page-section" id="manage"><h2><span class="num">02</span>Managing them</h2><p>Two ways: commands if you are scripting, the config screen if you prefer clicking.</p>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>Permission</th><th>What it does</th></tr></thead><tbody><tr><td><span class="inline-code">/jeedeffect hide &lt;effect&gt;</span></td><td>Everyone</td><td>Hide this effect in JEI (affects only you)</td></tr><tr><td><span class="inline-code">/jeedeffect show &lt;effect&gt;</span></td><td>Everyone</td><td>Unhide it</td></tr><tr><td><span class="inline-code">/jeedeffect list</span></td><td>Everyone</td><td>List the hidden and disabled effects</td></tr><tr><td><span class="inline-code">/jeedeffect remove &lt;effect&gt;</span></td><td>OP2</td><td><strong>Disable this effect server-wide</strong></td></tr><tr><td><span class="inline-code">/jeedeffect restore &lt;effect&gt;</span></td><td>OP2</td><td>Restore a disabled effect</td></tr></tbody></table></div>
+<p>Note the difference between <span class="inline-code">hide</span> and <span class="inline-code">remove</span>: <span class="inline-code">hide</span> is client side and only affects the display, <span class="inline-code">remove</span> is server side and genuinely disables. The names look alike, but the permissions are nothing alike.</p>
+<details><summary>Managing them in the GUI</summary><p>Open the <span class="inline-code">/jeic</span> config screen and find the "Potion Effect Management" group.</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>"＋ Select Effect"</strong> — opens a picker where you can search by translated name, English name or effect ID. Separate multiple words with spaces; all of them have to match.</span></li><li><span class="n">2</span><span><strong>Click the toggle</strong> — switch between "Hidden" and "Disabled". A newly added effect is hidden in your own JEI only.</span></li><li><span class="n">3</span><span><strong>Save</strong> — disabling needs OP 2, and once saved the server broadcasts it to everyone.</span></li></ul>
+<div class="callout"><strong>New effects start as "Hidden", not "Disabled".</strong> That is the safe default, so do not disable a pile of them on day one.</div></details>
+<p>The picker also shows a "N total" count; hit "Refresh list" to pull the effects and their descriptions again.</p></section>
+<section class="page-section" id="page"><h2><span class="num">03</span>The potion effect page</h2><p>With JEED installed, JEI gains a "Potion Effects" category tab. JEI Commands can take that page over and make it a lot nicer to use.</p>
+<div class="mock-panel"><div class="mock-head"><b>Potion effect page</b><span>One effect per row</span></div><div class="mock-rows"><div class="mock-row" style="--c:#a6e3a1;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">Speed</span><span class="mock-track"></span><span class="mock-pct">Normal</span></div><div class="mock-row" style="--c:#7f849c;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">Slowness</span><span class="mock-track"></span><span class="mock-pct">Hidden</span></div><div class="mock-row" style="--c:#f38ba8;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">Poison</span><span class="mock-track"></span><span class="mock-pct">Disabled</span></div></div></div>
+<p>The proxied page is a bit nicer:</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>One effect per row</strong>, each row independent, with a tidy icon and text layout.</span></li><li><span class="n">2</span><span><strong>Colour coded by state</strong> — normal, hidden and disabled each get their own colour, so you can read the state at a glance.</span></li><li><span class="n">3</span><span><strong>A state button at the end of each row</strong> — green / orange / red, click to cycle the state. The buttons only appear in creative mode with OP.</span></li><li><span class="n">4</span><span><strong>Effect names use JEED's own colours</strong>, matching the look of the vanilla potion screen.</span></li><li><span class="n">5</span><span><strong>How many rows fit on screen is JEI's own call</strong> — resize the window and it reflows instantly, no restart needed.</span></li></ul>
+<details><summary>Turning the takeover on</summary><p><span class="inline-code">/jeic</span> config screen → find the "Proxy potion effect page" toggle and turn it on.</p>
+<p>The config file is <span class="inline-code">config/jei_command/jei_jeed_page.toml</span>, with a single <span class="inline-code">proxy</span> field: <span class="inline-code">true</span> takes the page over, <span class="inline-code">false</span> hands it back to JEED.</p>
+<div class="callout"><strong>Only two states</strong>: on / off. There is no "remove" option — JEED registers that page itself and there is no way to intercept it before registration.</div></details></section>
+<section class="page-section" id="edit"><h2><span class="num">04</span>Editing the descriptions</h2><p>JEED's effect descriptions are sometimes long and rambly, and sometimes you just want your server's own wording. <strong>Right-click</strong> on the effect page to edit.</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>Right-click</strong> the effect icon or its name on the effect page.</span></li><li><span class="n">2</span><span><strong>An edit window pops up</strong> with the current language key and the text content.</span></li><li><span class="n">3</span><span><strong>One line per entry</strong>, blank lines are ignored.</span></li><li><span class="n">4</span><span><strong>Click save</strong> and it applies immediately, no rejoin needed.</span></li><li><span class="n">5</span><span><strong>"Reset to default"</strong> puts JEED's original wording back in one click.</span></li></ul>
+<div class="callout good"><strong>You are editing a local override layer</strong>, stored in <span class="inline-code">config/jei_commands_desc_overrides.json</span>. Other players are unaffected and your original files stay untouched.</div>
+<p>The same trick works on vanilla anvil enchantment descriptions — right-click an enchantment entry on the anvil cheat sheet.</p></section>
+        <footer class="page-footer"><span>JEI Commands · Feature Guide</span><span>Written from the current source · actual behaviour depends on your server config</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

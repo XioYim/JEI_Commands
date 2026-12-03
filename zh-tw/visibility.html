@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>可見性規則 · JEI Commands 功能指南</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/visibility.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/visibility.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/visibility.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/visibility.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/visibility.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/visibility.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/visibility.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>功能指南</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="章節導覽">
+        <a href="index.html">總覽</a><a href="introduction.html">介紹與安裝</a><a href="quick-start.html">玩家入門</a><a href="open-page.html">開啟配方頁</a><a href="copy-id.html">複製 ID</a><a href="tooltip.html">Tooltip 管理</a><a href="category.html">分類管理</a><a href="visibility.html" aria-current="page">可見性規則</a><a href="info-page.html">資訊頁撰寫</a><a href="fuel.html">燃料管理</a><a href="effect.html">藥水效果</a><a href="recipe-remove.html">配方移除</a><a href="arcane-anvil.html">奧術鐵砧</a><a href="commands.html">指令速查</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="開啟章節導覽">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">05 / VISIBILITY</span><h1>可見性規則。</h1><p>讓物品、配方依玩家的進度自動顯隱。要做到什麼程度才解鎖配方，自己定義。</p><div class="tags"><span class="tag">伺服器端權威</span><span class="tag">需要 OP 2</span><span class="tag">全服生效</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>本頁目錄</h2><ol><a href="#idea">它能做什麼</a><a href="#condition">兩種條件</a><a href="#target">作用範圍</a><a href="#howto">怎麼設定</a><a href="#status">查狀態</a></ol><p class="toc-note">每頁都標明誰能用、什麼時候生效、和原版 JEI 的差別。</p></nav>
+      <article>
+        <section class="page-section" id="idea"><h2><span class="num">01</span>它能做什麼</h2><p>一般的進度外掛做法是「到了某個階段就解鎖某批物品」。JEI Commands 的可見性規則做的是同一件事，但接在 JEI 上，所以能精確到單一物品、單一配方，甚至某個分類頁籤。</p>
+<div class="grid-2"><div class="mini-card"><b>依標籤解鎖</b><span>玩家背包裡有某個標籤的物品時，才看得到對應的配方。</span></div><div class="mini-card"><b>依計分板解鎖</b><span>玩家在某個計分板上的分數達標，才解鎖。適合做任務點數、擊殺數、探索度。</span></div><div class="mini-card"><b>藏掉整頁分類</b><span>條件不滿足時，整個分類頁籤都不顯示。</span></div><div class="mini-card"><b>強制刪除物品</b><span>條件不滿足時，該物品在生存模式下直接不能用，連拿在手裡都算無效。</span></div><div class="mini-card"><b>附加說明文字</b><span>在物品的提示框上加一行自己的話，例如「需要先完成主線任務」。</span></div><div class="mini-card"><b>隱藏整條配方</b><span>不是藏物品，是藏某條特定的配方。</span></div></div>
+<div class="callout good"><strong>規則是伺服器端算的</strong>。客戶端只是收到結果，所以改不了、繞不過。</div></section>
+<section class="page-section" id="condition"><h2><span class="num">02</span>兩種條件</h2><p>每條規則都要有一個條件，條件不滿足時規則裡的東西就藏起來。條件有兩種。</p>
+<div class="table-wrap"><table><thead><tr><th>條件類型</th><th>怎麼判斷滿足</th><th>典型用途</th></tr></thead><tbody><tr><td>標籤</td><td>玩家身上有（或沒有）指定標籤的物品</td><td>裝備了某件裝備才解鎖配方</td></tr><tr><td>計分板</td><td>玩家在指定計分板上的分數滿足比較條件</td><td>任務點數、擊殺數、探索進度</td></tr></tbody></table></div>
+<details><summary>標籤條件</summary><p>標籤就是原版那套標籤系統。例如替「已經拿到過傳奇披風」打一個標籤，規則就寫成「有 <span class="inline-code">has_legendary_cloak</span> 標籤時才顯示」。</p>
+<p>標籤可以由別的外掛或指令打上。JEI Commands 只負責讀它，不負責打。</p></details>
+<details><summary>計分板條件</summary><p>計分板條件支援五種比較：<span class="inline-code">&gt;=</span>（大於等於）、<span class="inline-code">&gt;</span>（大於）、<span class="inline-code">==</span>（等於）、<span class="inline-code">&lt;</span>（小於）、<span class="inline-code">&lt;=</span>（小於等於）。</p>
+<div class="example"><span class="label">範例</span><p>計分板 <span class="inline-code">quests</span> 裡的 <span class="inline-code">points</span> 目標 ≥ 100 時解鎖，就是條件「計分板 <span class="inline-code">quests</span>／目標 <span class="inline-code">points</span>／<span class="inline-code">&gt;=</span>／100」。</p></div>
+<p>計分板目標不存在的時候，這條規則不會成立，物品保持隱藏。</p></details></section>
+<section class="page-section" id="target"><h2><span class="num">03</span>作用範圍</h2><p>一條規則能同時管四類東西，全部都在設定介面的四個頁籤裡。</p>
+<div class="table-wrap"><table><thead><tr><th>頁籤</th><th>管什麼</th><th>效果</th></tr></thead><tbody><tr><td>物品</td><td>特定物品 ID</td><td>物品在 JEI 裡隱不顯示</td></tr><tr><td>配方</td><td>特定配方 ID</td><td>配方在 JEI 裡隱不顯示</td></tr><tr><td>資訊行</td><td>自訂的提示文字</td><td>附加在物品提示上的說明</td></tr><tr><td>分類</td><td>JEI 分類頁籤</td><td>整個頁籤顯不顯示</td></tr></tbody></table></div>
+<div class="callout warn"><strong>「強制刪除」是個重選項</strong>。打開之後，條件不滿足時該物品在生存模式裡直接無法使用——連拿在手裡都是無效狀態。這個是給「未解鎖裝備不能先用著」的情境準備的，別亂開。</div>
+<div class="flow"><div class="flow-node"><b>條件判定</b>伺服器端檢查標籤或計分板</div><div class="flow-arrow">→</div><div class="flow-node accent"><b>不滿足</b>規則裡的物品、配方、分類全部隱藏</div><div class="flow-arrow">→</div><div class="flow-node"><b>滿足</b>正常顯示，還能附加說明行</div></div></section>
+<section class="page-section" id="howto"><h2><span class="num">04</span>怎麼設定</h2><p>兩種方式：圖形介面，或直接改檔案。</p>
+<p><strong>介面</strong>：進遊戲輸入 <span class="inline-code">/jeic</span>，選「可見性規則」，點「＋ 新增規則」。填規則名、選條件類型和值，然後在四個頁籤裡加物品或配方，最後點儲存。</p>
+<div class="example"><span class="label">檔案方式</span><p>規則存在 <span class="inline-code">config/jei_command/jei_visibility/</span> 目錄，<strong>一個規則一個 toml 檔案</strong>，檔名就是規則名。</p></div>
+<div class="rule-mock"><h4>規則檔案長這樣</h4><div class="rule-line"><span class="rule-chip cond">condition.type</span><span class="rule-chip ">= scoreboard</span></div><div class="rule-line"><span class="rule-chip cond">condition.value</span><span class="rule-chip ">= quests</span><span class="rule-chip sep">AND</span></div><div class="rule-line"><span class="rule-chip cond">condition.operator</span><span class="rule-chip ">= &gt;=</span></div><div class="rule-line"><span class="rule-chip cond">condition.score</span><span class="rule-chip ">= 100</span></div><div class="rule-line"><span class="rule-chip target">items</span><span class="rule-chip ">= minecraft:diamond</span></div></div>
+<p>改完檔案之後，<strong>伺服器端執行 <span class="inline-code">/jeireload server</span></strong>，規則會推送到全服。</p>
+<div class="callout"><strong>規則名不能含 <span class="inline-code">\ / : * ? " &lt; &gt; |</span> 這些字元</strong>，但可以用中文。</div></section>
+<section class="page-section" id="status"><h2><span class="num">05</span>查狀態</h2><p>規則設完想知道生效了沒，<span class="inline-code">/jeivis status</span> 會給一份完整的執行時報告。</p>
+<div class="example"><span class="label">指令</span><p><span class="inline-code">/jeivis status</span></p></div>
+<div class="table-wrap"><table><thead><tr><th>報告項目</th><th>說明</th></tr></thead><tbody><tr><td>執行時</td><td>目前實際生效的是本機規則還是伺服器端同步來的規則</td></tr><tr><td>已隱藏</td><td>藏了多少物品、多少配方、多少特殊分類配方</td></tr><tr><td>規則數</td><td>載入了幾條規則</td></tr><tr><td>計分板</td><td>各計分板目標目前的值，目標不存在會標出來</td></tr></tbody></table></div>
+<div class="callout"><strong>伺服器送來的規則優先</strong>。如果本機和伺服器端不一致，報告裡會寫明目前用的是哪一邊。</div></section>
+        <footer class="page-footer"><span>JEI Commands · 功能指南</span><span>根據目前原始碼整理 · 實際行為以你的伺服器設定為準</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>레시피 페이지 열기 · JEI Commands 기능 가이드</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/open-page.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/open-page.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/open-page.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/open-page.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/open-page.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/open-page.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/open-page.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>기능 안내서</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="챕터 탐색">
+        <a href="index.html">개요</a><a href="introduction.html">소개와 설치</a><a href="quick-start.html">시작하기</a><a href="open-page.html" aria-current="page">레시피 페이지 열기</a><a href="copy-id.html">ID 복사</a><a href="tooltip.html">Tooltip 관리</a><a href="category.html">카테고리 관리</a><a href="visibility.html">가시성 규칙</a><a href="info-page.html">정보 페이지 작성</a><a href="fuel.html">연료 관리</a><a href="effect.html">물약 효과</a><a href="recipe-remove.html">레시피 제거</a><a href="arcane-anvil.html">비전 대장간</a><a href="commands.html">명령어 요약</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="챕터 탐색 열기">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">01 / OPEN PAGE</span><h1>레시피 페이지 열기.</h1><p>명령어 3개, JEI 페이지 3개, 그리고 다들 한 번씩 빠지는 함정 하나.</p><div class="tags"><span class="tag">서버에서 등록</span><span class="tag">클라이언트가 실행</span><span class="tag">전원 사용 가능</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>이 페이지의 목차</h2><ol><a href="#recipe">레시피 페이지 — 이거 어떻게 만드냐</a><a href="#usage">용도 페이지 — 이거로 뭘 할 수 있냐</a><a href="#effect-page">효과 설명 페이지 — 이 물약은 뭘 하는 거냐</a><a href="#pitfall">눌러도 반응 없으면?</a></ol><p class="toc-note">각 페이지는 누가 쓸 수 있는지, 언제 적용되는지, 기본 JEI와 어떻게 다른지 알려줍니다.</p></nav>
+      <article>
+        <section class="page-section" id="recipe"><h2><span class="num">01</span>레시피 페이지 — 이거 어떻게 만드냐</h2><p>JEI의 레시피 페이지(R 키 누르면 뜨는 그 페이지)는 <strong>아이템을 뭘로 만드는지</strong> 알려줍니다. <span class="inline-code">/jeiitemr</span>가 바로 이 페이지를 엽니다.</p>
+<div class="example"><span class="label">명령어</span><p><span class="inline-code">/jeiitemr minecraft:diamond</span> → 다이아몬드 제작 페이지가 열립니다.</p></div>
+<div class="mock-panel"><div class="mock-head"><b>JEI 레시피 페이지</b><span>예시</span></div><div class="mock-rows"><div class="mock-row" style="--c:#89b4fa;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">다이아몬드</span><span class="mock-track"><span class="mock-fill" style="--gradient:linear-gradient(90deg,#89b4fa,#cba6f7)"></span><span class="mock-seg" title="용광로"></span><span class="mock-seg" title="압축"></span><span class="mock-seg" title="석재 절단"></span></span><span class="mock-pct">1</span></div></div></div>
+<p>아이템에 레시피 카테고리가 여러 개면 JEI가 카테고리를 탭으로 만들어요. 명령어는 기본으로 첫 번째 탭을 엽니다.</p>
+<details><summary>탭 지정</summary><p>명령어 끝에 <span class="inline-code">category &lt;카테고리ID&gt;</span>를 붙이면 원하는 탭으로 이동합니다.</p>
+<div class="example"><span class="label">예시</span><p><span class="inline-code">/jeiitemr minecraft:iron_ingot category minecraft:smelting</span></p></div></details></section>
+<section class="page-section" id="usage"><h2><span class="num">02</span>용도 페이지 — 이거로 뭘 할 수 있냐</h2><p>U 키로 여는 그 페이지가 <strong>이 아이템을 뭘 만드는 데 쓸 수 있는지</strong> 알려줍니다. 어떤 도구를 만들 수 있고, 뭘 조합할 수 있는지. 완성품이든 재료든 다 쓰입니다.</p>
+<div class="example"><span class="label">명령어</span><p><span class="inline-code">/jeiitemu minecraft:diamond</span> → 다이아몬드 용도 페이지가 열립니다.</p></div>
+<p>레시피 페이지랑 용도 페이지는 짝꿍으로 쓰세요: <span class="inline-code">-r</span>은 어디서 왔는지, <span class="inline-code">-u</span>는 어디로 갈 수 있는지 알려줍니다. 공정 정리할 때 진짜 편합니다.</p></section>
+<section class="page-section" id="effect-page"><h2><span class="num">03</span>효과 설명 페이지 — 이 물약은 뭘 하는 거냐</h2><p>JEED(Just Enough Effect Descriptions)를 깔면 JEI에 물약 효과 설명 페이지가 하나 더 생깁니다. <span class="inline-code">/jeiiteme</span>가 여는 게 그거예요.</p>
+<div class="example"><span class="label">명령어</span><p><span class="inline-code">/jeiiteme minecraft:speed</span> → 속도 효과 설명 페이지가 열립니다.</p></div>
+<div class="callout warn"><strong>JEED가 없으면 이 명령어는 못 써요</strong>. JEED는 선택 의존성이라, JEI Commands가 JEED를 찾은 다음에야 이 명령어를 등록합니다.</div>
+<p>효과 ID도 Tab 자동 완성이 됩니다.</p></section>
+<section class="page-section" id="pitfall"><h2><span class="num">04</span>눌러도 반응 없으면?</h2><p>이 명령어는 서버에서 등록하고 클라이언트가 실행하기 때문에, 실패 원인이 몇 가지 정해져 있습니다.</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>JEI가 안 깔림</strong>. 서버는 명령어를 받는데 클라이언트에 JEI가 없으면 페이지가 안 열립니다.</span></li><li><span class="n">2</span><span><strong>아이템 ID 오타</strong>. 명령어가 「아이템을 찾을 수 없음: xxx」라고 답해줍니다. 철자 좀 확인.</span></li><li><span class="n">3</span><span><strong>서버에 JEI Commands가 안 깔림</strong>. 명령어는 서버에서 등록되는 거라 서버에 없으면 아무도 처리 안 합니다.</span></li><li><span class="n">4</span><span><strong>멀티 서버에서 클라이언트 버전이 너무 오래됨</strong>. 서버는 새 버전, 클라이언트는 구버전이면 동기화가 안 돼서 멈칫합니다.</span></li></ul>
+<div class="callout">에러 메시지가 원인을 바로 알려줍니다. 예를 들어 「아이템을 찾을 수 없음: minecraft:diamnod」 — 철자 오류가 한눈에 보입니다.</div></section>
+        <footer class="page-footer"><span>JEI Commands · 기능 안내서</span><span>현재 소스를 기준으로 정리 · 실제 동작은 서버 설정에 따릅니다</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

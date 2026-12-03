@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Info Pages · JEI Commands Feature Guide</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/info-page.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/info-page.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/info-page.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/info-page.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/info-page.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/info-page.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/info-page.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>FEATURE GUIDE</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="Chapter navigation">
+        <a href="index.html">Overview</a><a href="introduction.html">Intro &amp; Install</a><a href="quick-start.html">Getting Started</a><a href="open-page.html">Open Recipe Page</a><a href="copy-id.html">Copy ID</a><a href="tooltip.html">Tooltip Management</a><a href="category.html">Category Management</a><a href="visibility.html">Visibility Rules</a><a href="info-page.html" aria-current="page">Info Pages</a><a href="fuel.html">Fuel Management</a><a href="effect.html">Potion Effects</a><a href="recipe-remove.html">Recipe Removal</a><a href="arcane-anvil.html">Arcane Anvil</a><a href="commands.html">Command Reference</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="Open chapter navigation">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">06 / INFO PAGE</span><h1>Writing info pages.</h1><p>Write your own description for an item and have JEI's info page show exactly that.</p><div class="tags"><span class="tag">Server authoritative</span><span class="tag">Three modes</span><span class="tag">Needs a world rejoin</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>On this page</h2><ol><a href="#what">What an info page is</a><a href="#modes">Three modes</a><a href="#howto">Writing them</a><a href="#hd">How it plays with HD</a></ol><p class="toc-note">Every page states who can use it, when it takes effect, and how it differs from vanilla JEI.</p></nav>
+      <article>
+        <section class="page-section" id="what"><h2><span class="num">01</span>What an info page is</h2><p>Every item in JEI can have an "Information" page holding the mod author's notes. JEI Commands lets you add <strong>your own</strong> text to <strong>any</strong> item, including items from other mods.</p>
+<p>Typical uses: explaining how to obtain the custom items in your pack, adding a hint about a mechanic, or replacing the original author's text with your own version.</p>
+<div class="mock-panel"><div class="mock-head"><b>JEI info page</b><span>Mock-up</span></div><div class="mock-rows"><div class="mock-row" style="--c:#89b4fa;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">Diamond</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#a6adc8;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">In this modpack,</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#a6adc8;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">you need to finish chapter three</span><span class="mock-track"></span><span class="mock-pct"></span></div><div class="mock-row" style="--c:#a6adc8;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">of the "Abyss Exploration" quest.</span><span class="mock-track"></span><span class="mock-pct"></span></div></div></div></section>
+<section class="page-section" id="modes"><h2><span class="num">02</span>Three modes</h2><p>Each item's info page picks one of three modes. Switching modes never deletes the text you wrote — you can flip back any time.</p>
+<div class="table-wrap"><table><thead><tr><th>Mode</th><th>Effect</th><th>Good for</th></tr></thead><tbody><tr><td>Hide</td><td>The item's info page is invisible in JEI</td><td>Vanilla text that is long and rambling</td></tr><tr><td>Append</td><td>The author's text stays, yours is added after it</td><td>Adding notes without overwriting the original</td></tr><tr><td>Replace</td><td>Only your text shows, the author's is hidden</td><td>Swapping in the pack's own description entirely</td></tr></tbody></table></div>
+<div class="callout good"><strong>Your text is always kept.</strong> Whatever mode you pick, what you wrote stays in the <span class="inline-code">jei_info/</span> directory and changing mode never wipes it.</div></section>
+<section class="page-section" id="howto"><h2><span class="num">03</span>Writing them</h2><ul class="rules"><li><span class="n">1</span><span><strong>Type <span class="inline-code">/jeic</span> in game</strong>, then pick "Info Page Management".</span></li><li><span class="n">2</span><span><strong>Click "＋ Add / Look Up Item"</strong> and pick an item from your inventory.</span></li><li><span class="n">3</span><span><strong>Click "＋ Add Line"</strong> and start typing, one line per entry. Blank lines are ignored.</span></li><li><span class="n">4</span><span><strong>Pick a mode</strong>: Hide / Append / Replace.</span></li><li><span class="n">5</span><span><strong>Click save.</strong></span></li></ul>
+<div class="callout warn"><strong>Descriptions only show after you rejoin the world.</strong> Once you save, the screen tells you "Info text requires rejoining the world" — and it means it. Refreshing will not do. The hidden list, on the other hand, applies straight away.</div>
+<p>Finished descriptions live in <span class="inline-code">config/jei_command/jei_info/</span>, one json file per item. The modes are kept separately in <span class="inline-code">jeic_info_state.json</span>.</p>
+<details><summary>Editing files by hand</summary><p>Each json in that folder is one item, named after the item ID. Edit, save, rejoin the world.</p>
+<div class="callout"><strong>Every file in this folder is loaded and merged in filename order</strong>, so you can drop your own files in there — just do not use a file name another mod already claims.</div></details></section>
+<section class="page-section" id="hd"><h2><span class="num">04</span>How it plays with HD</h2><p>Healthy Diets (HD) writes to JEI info pages too. JEI Commands follows a fixed convention when working with it, so the two never clash.</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>HD names its files with an <span class="inline-code">hd_</span> prefix</strong>, and JEI Commands recognises that convention.</span></li><li><span class="n">2</span><span><strong>HD's "unpin config" undoes everything</strong>, because JEI Commands merges the old non-<span class="inline-code">hd_</span> files into a single <span class="inline-code">jeic_custom.json</span> and then deletes the originals.</span></li><li><span class="n">3</span><span><strong>HD calls <span class="inline-code">/jeireload silent</span></strong> after saving — a quiet reload of your client config. That command's behaviour is locked in and cannot be changed.</span></li><li><span class="n">4</span><span><strong>Want to add something HD does not touch?</strong> Just write it in the config screen, HD's files stay as they are.</span></li></ul>
+<div class="callout"><strong>Both sets of files can live side by side.</strong> HD owns <span class="inline-code">hd_*.json</span>, your text goes into <span class="inline-code">jeic_custom.json</span>, and they merge when everything is loaded.</div></section>
+        <footer class="page-footer"><span>JEI Commands · Feature Guide</span><span>Written from the current source · actual behaviour depends on your server config</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>药水效果 · JEI Commands 功能指南</title>
+  <link rel="stylesheet" href="assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/effect.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/effect.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/effect.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/effect.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/effect.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/effect.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/effect.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>功能指南</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="章节导航">
+        <a href="index.html">总览</a><a href="introduction.html">介绍与安装</a><a href="quick-start.html">玩家入门</a><a href="open-page.html">打开配方页</a><a href="copy-id.html">复制 ID</a><a href="tooltip.html">Tooltip 管理</a><a href="category.html">分类管理</a><a href="visibility.html">可见性规则</a><a href="info-page.html">信息页编写</a><a href="fuel.html">燃料管理</a><a href="effect.html" aria-current="page">药水效果</a><a href="recipe-remove.html">配方移除</a><a href="arcane-anvil.html">奥术铁砧</a><a href="commands.html">指令速查</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="打开章节导航">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">08 / EFFECT</span><h1>药水效果。</h1><p>三种力度管理药水效果：只藏起来、只给自己、全服禁用。</p><div class="tags"><span class="tag">需要 JEED</span><span class="tag">服务端权威</span><span class="tag">三态管理</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>本页目录</h2><ol><a href="#three-states">三个状态</a><a href="#manage">怎么管理</a><a href="#page">药水效果页</a><a href="#edit">改说明文字</a></ol><p class="toc-note">每页都标明谁能用、什么时候生效、和原版 JEI 的区别。</p></nav>
+      <article>
+        <section class="page-section" id="three-states"><h2><span class="num">01</span>三个状态</h2><p>同一种药水效果，可以被管理成三种状态。分清楚这三种，别的都好说。</p>
+<div class="table-wrap"><table><thead><tr><th>状态</th><th>JEI 里显示</th><th>游戏里能用吗</th><th>影响谁</th></tr></thead><tbody><tr><td>正常</td><td>显示</td><td>能</td><td>所有人</td></tr><tr><td>隐藏中</td><td>不显示</td><td>能</td><td>只有你自己</td></tr><tr><td>禁用中</td><td>不显示</td><td><strong>不能</strong></td><td><strong>全服</strong></td></tr></tbody></table></div>
+<div class="callout warn"><strong>「禁用」是真的禁用</strong>。药水、食物、命令全部失效，任何途径都拿不到这个效果。全服生效，不能撤销单个玩家的。</div>
+<p>禁用之后还有个副作用：JEED 下次启动时不会再注册这个效果，所以 JEI 里也一并看不到了。想恢复的话用 <span class="inline-code">restore</span>。</p></section>
+<section class="page-section" id="manage"><h2><span class="num">02</span>怎么管理</h2><p>两种方式：指令适合脚本化，配置界面适合点点点。</p>
+<div class="table-wrap"><table><thead><tr><th>指令</th><th>权限</th><th>作用</th></tr></thead><tbody><tr><td><span class="inline-code">/jeedeffect hide &lt;效果&gt;</span></td><td>全员</td><td>在 JEI 里隐藏这个效果（只影响自己）</td></tr><tr><td><span class="inline-code">/jeedeffect show &lt;效果&gt;</span></td><td>全员</td><td>取消隐藏</td></tr><tr><td><span class="inline-code">/jeedeffect list</span></td><td>全员</td><td>列出已隐藏 / 已禁用的效果</td></tr><tr><td><span class="inline-code">/jeedeffect remove &lt;效果&gt;</span></td><td>OP2</td><td><strong>全服禁用</strong>这个效果</td></tr><tr><td><span class="inline-code">/jeedeffect restore &lt;效果&gt;</span></td><td>OP2</td><td>恢复被禁用的效果</td></tr></tbody></table></div>
+<p>注意 <span class="inline-code">hide</span> 和 <span class="inline-code">remove</span> 的区别：<span class="inline-code">hide</span> 是客户端行为，只藏显示；<span class="inline-code">remove</span> 是服务端行为，真禁用。指令名很像，但权限完全不同。</p>
+<details><summary>配置界面里管理</summary><p>进 <span class="inline-code">/jeic</span> 配置界面，找「药水效果管理」分组。</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>「＋ 选择效果」</strong>——打开效果选择器，可以按中文名、英文名或效果 ID 搜索。多个词用空格隔开，需要全部匹配。</span></li><li><span class="n">2</span><span><strong>点开关</strong>——在「隐藏中」和「禁用中」之间切换。新加的效果默认只在你自己的 JEI 里隐藏。</span></li><li><span class="n">3</span><span><strong>保存</strong>——禁用需要 OP 2 权限，保存后服务端会广播给全服。</span></li></ul>
+<div class="callout"><strong>新加的效果默认是「隐藏」不是「禁用」</strong>。这是安全默认值，别一上来就禁用一堆。</div></details>
+<p>效果选择器里还能看到「共 N 项」的数量，点「刷新列表」重新拉取效果和说明。</p></section>
+<section class="page-section" id="page"><h2><span class="num">03</span>药水效果页</h2><p>装了 JEED 之后，JEI 会多一个「药水效果」分类页。JEI Commands 能把这个页接管过来，做成更好用的样子。</p>
+<div class="mock-panel"><div class="mock-head"><b>药水效果页</b><span>一条效果一行</span></div><div class="mock-rows"><div class="mock-row" style="--c:#a6e3a1;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">速度</span><span class="mock-track"></span><span class="mock-pct">正常</span></div><div class="mock-row" style="--c:#7f849c;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">缓慢</span><span class="mock-track"></span><span class="mock-pct">隐藏</span></div><div class="mock-row" style="--c:#f38ba8;--text-color:#cdd6f4"><span class="mock-icon"></span><span class="mock-name">中毒</span><span class="mock-track"></span><span class="mock-pct">禁用</span></div></div></div>
+<p>接管之后的效果页有几个改进：</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>一个效果一行</strong>，每行独立，图标和文字排布整齐。</span></li><li><span class="n">2</span><span><strong>颜色按状态区分</strong>——正常、隐藏、禁用各有各的颜色，一眼能看出状态。</span></li><li><span class="n">3</span><span><strong>行尾有状态按钮</strong>——绿 / 橙 / 红三色，点一下切换状态。按钮只在创造模式 + OP 权限时出现。</span></li><li><span class="n">4</span><span><strong>效果名颜色和 JEED 一致</strong>，跟原版药水界面观感统一。</span></li><li><span class="n">5</span><span><strong>一屏显示几条由 JEI 自己算</strong>，拖动窗口即时重排，不用重开游戏。</span></li></ul>
+<details><summary>怎么打开这个接管</summary><p><span class="inline-code">/jeic</span> 配置界面 → 找到「代理药水效果页」开关，打开。</p>
+<p>配置文件在 <span class="inline-code">config/jei_command/jei_jeed_page.toml</span>，里面一个 <span class="inline-code">proxy</span> 字段，<span class="inline-code">true</span> 是接管，<span class="inline-code">false</span> 是交还给 JEED。</p>
+<div class="callout"><strong>只有两态</strong>：开启 / 关闭。没有「移除」选项——药水页是 JEED 自己注册的，没法在注册前拦掉。</div></details></section>
+<section class="page-section" id="edit"><h2><span class="num">04</span>改说明文字</h2><p>JEED 写的效果说明有时候太长太啰嗦，或者你想改成自己服的说法。在效果页上<strong>右键</strong>就能改。</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>在效果页上右键</strong>效果图标或者名字。</span></li><li><span class="n">2</span><span><strong>弹出编辑窗</strong>，里面是当前的语言键和文本内容。</span></li><li><span class="n">3</span><span><strong>一行一条</strong>修改，空行忽略。</span></li><li><span class="n">4</span><span><strong>点保存</strong>立即生效，不用重进游戏。</span></li><li><span class="n">5</span><span><strong>「重置为默认」</strong>可以一键还原成 JEED 原本的文案。</span></li></ul>
+<div class="callout good"><strong>改的是你本机的覆盖层</strong>，存 <span class="inline-code">config/jei_commands_desc_overrides.json</span>。别的玩家不受影响，你的原版文件也不会被动。</div>
+<p>原版铁砧的附魔说明也能用同样的方式改——在铁砧速查页上右键附魔条目。</p></section>
+        <footer class="page-footer"><span>JEI Commands · 功能指南</span><span>基于当前源码整理 · 具体行为以你的服务器配置为准</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="assets/guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Player Quick Start · JEI Commands Feature Guide</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/quick-start.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/quick-start.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/quick-start.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/quick-start.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/quick-start.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/quick-start.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/quick-start.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>FEATURE GUIDE</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="Chapter navigation">
+        <a href="index.html">Overview</a><a href="introduction.html">Intro &amp; Install</a><a href="quick-start.html" aria-current="page">Getting Started</a><a href="open-page.html">Open Recipe Page</a><a href="copy-id.html">Copy ID</a><a href="tooltip.html">Tooltip Management</a><a href="category.html">Category Management</a><a href="visibility.html">Visibility Rules</a><a href="info-page.html">Info Pages</a><a href="fuel.html">Fuel Management</a><a href="effect.html">Potion Effects</a><a href="recipe-remove.html">Recipe Removal</a><a href="arcane-anvil.html">Arcane Anvil</a><a href="commands.html">Command Reference</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="Open chapter navigation">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">00 / QUICK START</span><h1>Player quick start.</h1><p>Three commands. Learn to drop recipe links in chat in a minute.</p><div class="tags"><span class="tag">Any player</span><span class="tag">No permission needed</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>On this page</h2><ol><a href="#three">The three core commands</a><a href="#in-chat">Post a clickable link in chat</a><a href="#where">Where to find the IDs</a></ol><p class="toc-note">Every page states who can use it, when it takes effect, and how it differs from vanilla JEI.</p></nav>
+      <article>
+        <section class="page-section" id="three"><h2><span class="num">01</span>The three core commands</h2><p>The thing people want from JEI Commands most often is simple: <strong>open a JEI page directly</strong>, without digging through your inventory. These three commands cover about 90% of cases.</p>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>Opens</th><th>Example</th></tr></thead><tbody><tr><td>/jeiitemr</td><td>How this item is made (recipe page)</td><td><span class="inline-code">/jeiitemr minecraft:diamond</span></td></tr><tr><td>/jeiitemu</td><td>What this item is used for (usage page)</td><td><span class="inline-code">/jeiitemu minecraft:diamond</span></td></tr><tr><td>/jeiiteme</td><td>The description of this potion effect</td><td><span class="inline-code">/jeiiteme minecraft:speed</span></td></tr></tbody></table></div>
+<p>You do not have to memorise item IDs. The commands <strong>autocomplete</strong> — type <span class="inline-code">/jeiitemr minecraft:dia</span>, press Tab, and JEI Commands finishes it as <span class="inline-code">minecraft:diamond</span>.</p>
+<div class="example"><span class="label">In practice</span><p>Someone asks how to get diamonds? You reply with <span class="inline-code">/jeiitemr minecraft:diamond</span> and the crafting table pops open on their screen.</p></div>
+<div class="callout good"><strong>Any player</strong> can run these three commands, no OP needed. Server owners use them too, but putting the command into a command block or <span class="inline-code">tellraw</span> so it fires for someone else is even slicker.</div></section>
+<section class="page-section" id="in-chat"><h2><span class="num">02</span>Post a clickable link in chat</h2><p>The commands can go straight into a chat message and one click runs them. That is handy in tutorial videos, quest guides, or when onboarding new players.</p>
+<div class="example"><span class="label">tellraw example</span><p>In a command block or <span class="inline-code">/tellraw @a</span>, write <span class="inline-code">{"text":"Click to see where diamonds come from","clickEvent":{"action":"run_command","value":"/jeiitemr minecraft:diamond"}}</span></p></div>
+<p>One click on the text and the recipe page opens, exactly like typing the command. Good for server owners building an onboarding flow too.</p>
+<details><summary>Open a specific category tab</summary><p>If an item has several recipe categories, add the <span class="inline-code">category</span> argument and jump straight to the tab you want.</p>
+<div class="example"><span class="label">With a category</span><p><span class="inline-code">/jeiitemr minecraft:diamond category minecraft:smithing</span></p></div>
+<p>Cannot remember the category IDs? Open the tab in JEI and you will see its full ID, while <span class="inline-code">/jeicategory list</span> shows every one of them.</p></details></section>
+<section class="page-section" id="where"><h2><span class="num">03</span>Where to find the IDs</h2><p>Do not know an item's ID? JEI Commands has prepared two ways to get it.</p>
+<div class="grid-2"><div class="mini-card"><b>From JEI</b><span>Search the item name in JEI's search box, then hold Alt over it. The ID copies straight to your clipboard.</span></div><div class="mini-card"><b>From your inventory</b><span>Drag the item into the chat box and the ID fills itself in. Or hold Alt over it.</span></div></div>
+<div class="callout">Alt to copy ID is <strong>off by default</strong>. Turn it on with <span class="inline-code">/jeicopyid on</span> or in the <span class="inline-code">/jeic</span> config screen. The "Copy ID" page has the details.</div>
+<div class="demo-card"><div><b>Next up</b><span>Want the details on opening pages, including why it sometimes does nothing? Head to "Open JEI pages".</span></div><a href="open-page.html">Open JEI pages →</a></div></section>
+        <footer class="page-footer"><span>JEI Commands · Feature Guide</span><span>Written from the current source · actual behaviour depends on your server config</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

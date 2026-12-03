@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>奥术铁砧速查 · JEI Commands 功能指南</title>
+  <link rel="stylesheet" href="assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/arcane-anvil.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/arcane-anvil.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/arcane-anvil.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/arcane-anvil.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/arcane-anvil.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/arcane-anvil.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/arcane-anvil.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>功能指南</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="章节导航">
+        <a href="index.html">总览</a><a href="introduction.html">介绍与安装</a><a href="quick-start.html">玩家入门</a><a href="open-page.html">打开配方页</a><a href="copy-id.html">复制 ID</a><a href="tooltip.html">Tooltip 管理</a><a href="category.html">分类管理</a><a href="visibility.html">可见性规则</a><a href="info-page.html">信息页编写</a><a href="fuel.html">燃料管理</a><a href="effect.html">药水效果</a><a href="recipe-remove.html">配方移除</a><a href="arcane-anvil.html" aria-current="page">奥术铁砧</a><a href="commands.html">指令速查</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="打开章节导航">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">10 / ARCANE ANVIL</span><h1>奥术铁砧速查。</h1><p>给铁魔法玩家做的 8 页速查表，把升级路径一次讲清。</p><div class="tags"><span class="tag">需要铁魔法</span><span class="tag">1.20.1 功能最全</span><span class="tag">8 页分类</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>本页目录</h2><ol><a href="#what">这功能干嘛的</a><a href="#pages">8 页分别是什么</a><a href="#proxy">代理开关</a><a href="#require">使用条件</a></ol><p class="toc-note">每页都标明谁能用、什么时候生效、和原版 JEI 的区别。</p></nav>
+      <article>
+        <section class="page-section" id="what"><h2><span class="num">01</span>这功能干嘛的</h2><p>铁魔法的奥术铁砧升级系统很复杂：墨水要几级、卷轴要几级、升级球能加什么属性、装备之间能不能互相修复……翻原版配方页翻到吐。</p>
+<p>这个功能给铁砧做了一套<strong>速查页</strong>，把「这个东西怎么升到下一级」直接摆在你面前。</p>
+<div class="grid-3"><div class="mini-card"><b>省翻页</b><span>8 个分类页签，按升级方式分开，不用在原版铁砧页里一个个找。</span></div><div class="mini-card"><b>省算等级</b><span>每个格子里直接告诉你用什么墨水、什么卷轴，升到几级。</span></div><div class="mini-card"><b>反向查询</b><span>对着装备按 U，直接看有哪些卷轴和装备支持它。</span></div></div></section>
+<section class="page-section" id="pages"><h2><span class="num">02</span>8 页分别是什么</h2><p>速查页是一个页签下面的 8 个分类。</p>
+<div class="table-wrap"><table><thead><tr><th>页</th><th>内容</th></tr></thead><tbody><tr><td>墨水页 ×5</td><td>五种墨水各一页，写清楚每种墨水能把卷轴升几级</td></tr><tr><td>戒指 &amp; 全系列卷轴</td><td>怎么把法术绑到戒指上，各个等级的卷轴长什么样</td></tr><tr><td>升级球 &amp; 兼容装备</td><td>哪些升级球能给哪些装备加属性</td></tr><tr><td>互相支持的装备 &amp; 卷轴</td><td>反向查询：对着装备或卷轴按 U，看它支持谁</td></tr></tbody></table></div>
+<details><summary>墨水页怎么用</summary><p>格子里写的是「用低一级的同法术卷轴加此墨水，在奥术铁砧上升 1 级」。也就是升级是<strong>逐级叠</strong>的，卷轴 2 级要靠 1 级的卷轴加墨水升上去。</p>
+<p>页签的顺序不是随便排的——<strong>已认领的升级产物会优先出现在第一格</strong>，不用在一堆配方里找。</p></details>
+<details><summary>戒指页怎么用</summary><p>大槽是空戒 + 9 个学派示例戒（示例戒只有贴图，加成是 0，不带实际效果，纯给你看外观）。</p>
+<p>格子里轮播显示所有等级的卷轴。绑好之后，<strong>左键 R 就能在速查页看到那枚戒指</strong>。</p>
+<p>规则很简单：任意亲和之戒 + 任意等级卷轴 = 绑定该法术，等级 +1。旧绑定会被覆盖。</p></details>
+<details><summary>支持页（反向查询）怎么用</summary><p><strong>这是最省事的一页</strong>。拿着一个卷轴或者一件装备，按 U，直接跳到支持页。</p>
+<p>支持关系是从<strong>真实的铁砧配方</strong>里读出来的，不是硬编码的。查装备时按法术分组，同一个法术的各级卷轴会一起显示；查卷轴时，每件装备各有各的格子。</p>
+<div class="callout"><strong>受损装备、已注魔装备也能查</strong>。按物品 ID 找，不受装备身上带的法术数据影响。</div></details></section>
+<section class="page-section" id="proxy"><h2><span class="num">03</span>代理开关</h2><p>速查页做好了，原版铁砧配方页有时候反而碍事。代理开关能决定它俩怎么共处。</p>
+<div class="table-wrap"><table><thead><tr><th>状态</th><th>原版页</th><th>速查页</th></tr></thead><tbody><tr><td>关闭</td><td>正常显示</td><td>仍然可以用，只是跟原版页并存</td></tr><tr><td>开启</td><td><strong>藏起来</strong></td><td>正常显示</td></tr><tr><td>开启并移除</td><td><strong>藏起来，下次启动就不再注册</strong></td><td>正常显示</td></tr></tbody></table></div>
+<p>在 <span class="inline-code">/jeic</span> 配置界面里点一下就能切。<strong>左键</strong>切开关状态，<strong>右键</strong>切换显示模式（高亮 / 独显）。</p>
+<div class="grid-2"><div class="mini-card"><b>高亮模式</b><span>速查页覆盖到的配方会在原版页里高亮出来，方便对照。</span></div><div class="mini-card"><b>独显模式</b><span>只显示速查页覆盖到的那些配方，别的都藏起来，界面干净。</span></div></div>
+<div class="callout"><strong>「开启并移除」在下次启动才彻底生效</strong>。它需要在 JEI 注册配方的时候就拦下来，不然原版页会先注册一遍造成卡顿。</div>
+<p>配置文件是 <span class="inline-code">config/jei_command/jei_arcane_anvil_page.toml</span>，里面三个字段：<span class="inline-code">proxy</span>、<span class="inline-code">remove_registered</span>、<span class="inline-code">display_mode</span>。</p></section>
+<section class="page-section" id="require"><h2><span class="num">04</span>使用条件</h2><ul class="rules"><li><span class="n">1</span><span><strong>必须装铁魔法（Iron's Spellbooks）</strong>。没装的话这 8 页根本不存在，其他功能照常。</span></li><li><span class="n">2</span><span><strong>1.20.1 功能最全</strong>，1.21.1 版本线还在补齐中。</span></li><li><span class="n">3</span><span><strong>铁魔法的版本要对</strong>。某些版本的配方数据结构不一样，会导致页签建不出来。</span></li></ul>
+<div class="callout"><strong>速查页只显示速查页能完整表达的内容</strong>。像「附加墨水」「混合法术戒」「多原料升级」这种配方留在原版页，不会被藏掉——两边都不显示反而更糟。</div>
+<p>还有一类情况：配方本身的数据有缺陷，JEI 只能画一个红色的「该配方已崩溃」。这些坏配方在「开启」状态下会被一起藏掉，因为它们在两页里都显示不了。</p></section>
+        <footer class="page-footer"><span>JEI Commands · 功能指南</span><span>基于当前源码整理 · 具体行为以你的服务器配置为准</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="assets/guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>燃料管理 · JEI Commands 機能ガイド</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/fuel.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/fuel.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/fuel.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/fuel.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/fuel.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/fuel.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/fuel.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>機能ガイド</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="チャプターナビゲーション">
+        <a href="index.html">概要</a><a href="introduction.html">紹介とインストール</a><a href="quick-start.html">はじめかた</a><a href="open-page.html">レシピページを開く</a><a href="copy-id.html">ID をコピー</a><a href="tooltip.html">Tooltip 管理</a><a href="category.html">カテゴリ管理</a><a href="visibility.html">可視性ルール</a><a href="info-page.html">情報ページの作成</a><a href="fuel.html" aria-current="page">燃料管理</a><a href="effect.html">ポーション効果</a><a href="recipe-remove.html">レシピ削除</a><a href="arcane-anvil.html">魔術鉄砧</a><a href="commands.html">コマンド早見表</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="チャプターナビゲーションを開く">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">07 / FUEL</span><h1>燃料管理。</h1><p>燃料の燃焼時間を変え，使わない燃料の項目を燃料ページから隠します。</p><div class="tags"><span class="tag">燃焼値はサーバーが正</span><span class="tag">表示フィルタはクライアント</span><span class="tag">2つに分かれている</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>このページの内容</h2><ol><a href="#split">2つの違いを押さえる</a><a href="#burn">燃焼時間を変える</a><a href="#hide">燃料の項目を隠す</a><a href="#export">燃料表をエクスポート</a></ol><p class="toc-note">各ページで、誰が使えるか・いつ反映されるか・元の JEI とどう違うかを明記しています。</p></nav>
+      <article>
+        <section class="page-section" id="split"><h2><span class="num">01</span>2つの違いを押さえる</h2><p>燃料には独立した2つの機能があります。1つは <strong>ゲーム内での実際の燃焼時間</strong>（サーバーが正），もう1つは <strong>JEI の画面に何を表示するか</strong>（表示だけ）です。</p>
+<div class="table-wrap"><table><thead><tr><th>機能</th><th>影響</th><th>保存場所</th><th>ファイル</th></tr></thead><tbody><tr><td>燃焼時間のカスタム</td><td>実際にどれくらい燃えるか</td><td>サーバー</td><td><span class="inline-code">jei_burn_times.toml</span></td></tr><tr><td>燃料ページの表示フィルタ</td><td>JEI で何が見えるかだけ</td><td>クライアント</td><td><span class="inline-code">jei_fuel_hide.toml</span></td></tr></tbody></table></div>
+<div class="callout warn"><strong>表示フィルタは実際の燃焼時間を変えません</strong>。石炭ブロックを燃料ページから隠しても，実際は 1600 tick 燃えます。だからこそこの2つを別ファイルに分けています。</div></section>
+<section class="page-section" id="burn"><h2><span class="num">02</span>燃焼時間を変える</h2><p>バニラにはサーバーのペースに合わない燃料もあります。たとえば廃料バケットも燃やしたいけど少しだけ，というとき。設定画面で変更できます。</p>
+<ul class="rules"><li><span class="n">1</span><span><strong><span class="inline-code">/jeic</span> の設定画面</strong>を開いて，「燃料管理」グループを探します。</span></li><li><span class="n">2</span><span><strong>「＋ アイテムを追加／検索」をクリック</strong>して，インベントリから燃料にしたいアイテムを選びます。</span></li><li><span class="n">3</span><span><strong>燃焼時間を入力</strong>します。単位は tick で，20 tick = 1秒 なので 1600 tick なら 80秒です。</span></li><li><span class="n">4</span><span><strong>保存をクリック</strong>すると，サーバーが受け取って全体へ配信します。</span></li></ul>
+<div class="example"><span class="label">tick 換算</span><p>1秒 = 20 tick · 1分 = 1200 tick · 石炭 1600 tick = 80秒 · 木 300 tick = 15秒</p></div>
+<div class="callout"><strong>JEI の燃料ページで比較できます</strong>。燃料にカーソルを合わせると，「サーバーの燃焼値：1600 tick（ローカル：300）。サーバーの値が優先」と表示されます。</div>
+<p>サーバー側の設定を変えたら，サーバーで <span class="inline-code">/jeireload server</span> を実行してスナップショットを再配信します。全員が同期します。</p></section>
+<section class="page-section" id="hide"><h2><span class="num">03</span>燃料の項目を隠す</h2><p>端材みたいな燃料は JEI に見せたくないものです。そのまま隠せます。</p>
+<ul class="rules"><li><span class="n">1</span><span><strong>同じ設定画面</strong>の「燃料管理」グループにあります。</span></li><li><span class="n">2</span><span><strong>「＋ アイテムを追加／検索」をクリック</strong>してリストに追加します。</span></li><li><span class="n">3</span><span><strong>状態を切り替え</strong>：表示中 → 非表示</span></li><li><span class="n">4</span><span><strong>しきい値も設定できます</strong>。燃焼時間が指定値より低いものだけ隠すので，役立たない燃料をまとめて片付けられます。</span></li></ul>
+<div class="callout good"><strong>完全ローカル</strong>。自分が JEI で見る燃料ページにだけ影響し，他人はそのままです。</div></section>
+<section class="page-section" id="export"><h2><span class="num">04</span>燃料表をエクスポート</h2><p>サーバー上の全燃料の燃焼値を知りたい，あるいは表をバックアップしたい，ならエクスポートしてください。</p>
+<div class="example"><span class="label">コマンド</span><p><span class="inline-code">/jeiexport fuel</span> → <span class="inline-code">fuel_values.txt</span> に書き出されます。燃焼値の低い順に並びます。</p></div>
+<p>エクスポート後，チャット欄にメッセージが出ます。「クリックしてエクスポート先パスをコピー」を押すと，ファイル位置をコピーできます。</p>
+<details><summary>設定画面からも可能</summary><p><span class="inline-code">/jeic</span> → 「機能セット」グループ → 「燃料の燃焼時間をエクスポート」。コマンドと同じ挙動で，パスも自動コピーされます。</p></details></section>
+        <footer class="page-footer"><span>JEI Commands · 機能ガイド</span><span>現在のソースに基づいて執筆 · 実際の挙動はサーバー設定に従います</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>魔術鉄砧 早見表 · JEI Commands 機能ガイド</title>
+  <link rel="stylesheet" href="../assets/guide.css">
+  <!-- i18n alternates:start -->
+  <link rel="alternate" hreflang="zh-CN" href="https://xioyim.github.io/JEI_Commands/arcane-anvil.html">
+<link rel="alternate" hreflang="en" href="https://xioyim.github.io/JEI_Commands/en/arcane-anvil.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://xioyim.github.io/JEI_Commands/zh-tw/arcane-anvil.html">
+<link rel="alternate" hreflang="ja" href="https://xioyim.github.io/JEI_Commands/ja/arcane-anvil.html">
+<link rel="alternate" hreflang="ko" href="https://xioyim.github.io/JEI_Commands/ko/arcane-anvil.html">
+<link rel="alternate" hreflang="ru" href="https://xioyim.github.io/JEI_Commands/ru/arcane-anvil.html">
+<link rel="alternate" hreflang="x-default" href="https://xioyim.github.io/JEI_Commands/arcane-anvil.html">
+  <!-- i18n alternates:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JEI Commands<small>機能ガイド</small></span>
+      </a>
+      <nav class="topnav" data-nav aria-label="チャプターナビゲーション">
+        <a href="index.html">概要</a><a href="introduction.html">紹介とインストール</a><a href="quick-start.html">はじめかた</a><a href="open-page.html">レシピページを開く</a><a href="copy-id.html">ID をコピー</a><a href="tooltip.html">Tooltip 管理</a><a href="category.html">カテゴリ管理</a><a href="visibility.html">可視性ルール</a><a href="info-page.html">情報ページの作成</a><a href="fuel.html">燃料管理</a><a href="effect.html">ポーション効果</a><a href="recipe-remove.html">レシピ削除</a><a href="arcane-anvil.html" aria-current="page">魔術鉄砧</a><a href="commands.html">コマンド早見表</a>
+      </nav>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="チャプターナビゲーションを開く">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero"><span class="eyebrow">10 / ARCANE ANVIL</span><h1>魔術鉄砧 早見表。</h1><p>鉄魔法プレイヤー向けの8ページ早見表。アップグレード経路を一気に整理します。</p><div class="tags"><span class="tag">鉄魔法が必要</span><span class="tag">1.20.1 が最も機能が揃っている</span><span class="tag">8ページのカテゴリ</span></div></section>
+    <div class="layout">
+      <nav class="toc" data-toc><h2>このページの内容</h2><ol><a href="#what">何をする機能か</a><a href="#pages">8ページの中身</a><a href="#proxy">代理スイッチ</a><a href="#require">利用条件</a></ol><p class="toc-note">各ページで、誰が使えるか・いつ反映されるか・元の JEI とどう違うかを明記しています。</p></nav>
+      <article>
+        <section class="page-section" id="what"><h2><span class="num">01</span>何をする機能か</h2><p>鉄魔法の魔術鉄砧アップグレードシステムは複雑です。インクはレベルいくつ，スクロールはレベルいくつ，アップグレードオーブで何の属性を足せるのか，装備同士で修復できるのか……バニラのページを延々探すの疲れました。</p>
+<p>この機能は鉄砧に<strong>早見表ページ</strong>を用意して，「これを次のレベルに上げるには？」をまっすぐ見せます。</p>
+<div class="grid-3"><div class="mini-card"><b>ページ捲り不要</b><span>8つのカテゴリタブにアップグレード方式ごとに分けてあるので，バニラ鉄砧ページで1つずつ探す必要がありません。</span></div><div class="mini-card"><b>レベル計算いらず</b><span>各マスに直接，どのインクとどのスクロールで何レベル上がるのかが書かれています。</span></div><div class="mini-card"><b>逆引き検索</b><span>装備にカーソルを合わせて U を押すと，対応するスクロールと装備が一覧で出ます。</span></div></div></section>
+<section class="page-section" id="pages"><h2><span class="num">02</span>8ページの中身</h2><p>早見表は1つのタブの下にある8つのカテゴリです。</p>
+<div class="table-wrap"><table><thead><tr><th>ページ</th><th>内容</th></tr></thead><tbody><tr><td>インクページ ×5</td><td>5種類のインクに1ページずつ。各インクでスクロールが何レベル上がるかを明記</td></tr><tr><td>指輪＆全スクロール</td><td>呪文を指輪にどう紐付けるか，各レベルのスクロールの様子</td></tr><tr><td>アップグレードオーブ＆対応装備</td><td>どのアップグレードオーブがどの装備に属性を足せるか</td></tr><tr><td>相互対応する装備＆スクロール</td><td>逆引き：装備かスクロールに U を押して，対応先を見る</td></tr></tbody></table></div>
+<details><summary>インクページの使い方</summary><p>マスには「同じ呪文で1段階下のスクロールにこのインクを付けて魔術鉄砧で1レベル上げる」と書かれています。つまりアップグレードは<strong>1段ずつ積み上げる</strong>方式なので，レベル2のスクロールはレベル1のスクロールにインクを付けて上げる必要があります。</p>
+<p>タブの並び順はランダムではありません。<strong>取得済みのアップグレード成果物が1マス目に優先して出る</strong>ので，レシピの山から探す必要がありません。</p></details>
+<details><summary>指輪ページの使い方</summary><p>大きめのスロットには空の指輪と9つの学派サンプル指輪が入ります（サンプル指輪はテクスチャだけでボーナス0，実際の効果はありません。見た目確認用です）。</p>
+<p>マスには各レベルのスクロールが順番にに切り替わります。紐付け後は<strong>左クリックして R を押すと，早見表で指輪が見られます</strong>。</p>
+<p>ルールは簡単です。任意の親和の指輪＋任意のレベルのスクロール＝その呪文を紐付け，レベル+1。古い紐付けは上書きされます。</p></details>
+<details><summary>対応ページ（逆引き）の使い方</summary><p><strong>一番手軽なページ</strong>です。スクロールか装備を持って U を押すと，対応ページに直接移動します。</p>
+<p>対応関係は<strong>実際の鉄砧レシピ</strong>から読み取られていて，ハードコードではありません。装備を引くと呪文ごとにまとめられ，同じ呪文の各レベルのスクロールがまとめて表示されます。スクロールを引くと，装備ごとにマスが割り当てられます。</p>
+<div class="callout"><strong>損傷した装備やエンチャント済みの装備も引けます</strong>。アイテム ID で引くので，装備が持っている呪文データの影響は受けません。</div></details></section>
+<section class="page-section" id="proxy"><h2><span class="num">03</span>代理スイッチ</h2><p>早見表があっても，バニラ鉄砧レシピページが邪魔になることがあります。代理スイッチで2つの関係を決められます。</p>
+<div class="table-wrap"><table><thead><tr><th>状態</th><th>バニラページ</th><th>早見表</th></tr></thead><tbody><tr><td>オフ</td><td>通常表示</td><td>引き続き使えます。バニラページと併存するだけです</td></tr><tr><td>オン</td><td><strong>非表示</strong></td><td>通常表示</td></tr><tr><td>オン＋削除</td><td><strong>非表示。次回起動時に登録されなくなる</strong></td><td>通常表示</td></tr></tbody></table></div>
+<p><span class="inline-code">/jeic</span> の設定画面でクリックすれば切り替えられます。<strong>左クリック</strong>でスイッチのオン／オフ，<strong>右クリック</strong>で表示モード（ハイライト／単独表示）を切り替えます。</p>
+<div class="grid-2"><div class="mini-card"><b>ハイライトモード</b><span>早見表が扱うレシピがバニラページでハイライトされるので，対応するレシピを見つけやすくなります。</span></div><div class="mini-card"><b>単独表示モード</b><span>早見表が扱うレシピだけを表示し，それ以外はすべて隠します。画面がすっきりします。</span></div></div>
+<div class="callout"><strong>「オン＋削除」は次回起動時に初めて完全に効きます</strong>。JEI がレシピを登録する段階で止める必要があり，そうしないとバニラページが先に登録されます。重くなります。</div>
+<p>設定ファイルは <span class="inline-code">config/jei_command/jei_arcane_anvil_page.toml</span> で，中に3つのフィールドがあります：<span class="inline-code">proxy</span>、<span class="inline-code">remove_registered</span>、<span class="inline-code">display_mode</span>。</p></section>
+<section class="page-section" id="require"><h2><span class="num">04</span>利用条件</h2><ul class="rules"><li><span class="n">1</span><span><strong>鉄魔法（Iron's Spellbooks）は必須</strong>です。入れていないとこの8ページ自体が存在しません。他の機能には影響しません。</span></li><li><span class="n">2</span><span><strong>1.20.1 の機能が最も揃っています</strong>。1.21.1 のバージョンラインは対応を進めているところです。</span></li><li><span class="n">3</span><span><strong>鉄魔法のバージョンが合っていること</strong>。一部のバージョンではレシピのデータ構造が違い，タブを作れないことがあります。</span></li></ul>
+<div class="callout"><strong>早見表は，早見表で表現できる内容だけを表示します</strong>。「追加インク」「呪文混合指輪」「複数材料のアップグレード」みたいなレシピはバニラページに残り，非表示にはされません。両方で消えるとむしろ困ります。</div>
+<p>もう1つのケースがあります。レシピ自体のデータに不具合があると，JEI は赤い「このレシピは壊れています」しか描けません。このような壊れたレシピは「オン」の状態だと一緒に隠されます。両方のページで表示できないからです。</p></section>
+        <footer class="page-footer"><span>JEI Commands · 機能ガイド</span><span>現在のソースに基づいて執筆 · 実際の挙動はサーバー設定に従います</span></footer>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>
